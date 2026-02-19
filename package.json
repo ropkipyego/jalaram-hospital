@@ -1,0 +1,33 @@
+{
+  "name": "jalaram-react-tailwind",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite --host",
+    "dev:tunnel": "vite --host 0.0.0.0 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "node deploy.js",
+    "deploy:build": "npm run build && npm run deploy",
+    "deploy:cpanel": "node deploy-cpanel.js",
+    "deploy:cpanel:build": "npm run build && npm run deploy:cpanel",
+    "setup:cpanel": "node setup-cpanel.js",
+    "verify:build": "node verify-build.js",
+    "deploy:check": "node -e \"console.log('✅ Deployment script is ready!')\"",
+    "deploy:test": "node test-connection.js",
+    "deploy:detailed": "node deploy-detailed.js"
+  },
+  "dependencies": {
+    "@emailjs/browser": "^4.4.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.14",
+    "baseline-browser-mapping": "^2.9.11",
+    "ftp-deploy": "^2.4.7",
+    "postcss": "^8.4.23",
+    "tailwindcss": "^3.4.7",
+    "vite": "^7.3.0"
+  }
+}
