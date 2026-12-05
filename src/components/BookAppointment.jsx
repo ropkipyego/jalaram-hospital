@@ -1,68 +1,77 @@
-import React, { useState } from 'react'
-import { sendAppointmentEmail, sendToGoogleSheets, sendToWebhook } from '../services/emailService'
+import React, { useState, useEffect } from 'react'
+import appointmentService, { DEPARTMENTS_LIST, DOCTORS_LIST, TIME_SLOTS } from '../services/appointmentService'
 import { trackAppointmentSubmission } from '../services/gtmService'
 
-const departments = [
-  'General Inquiry',
-  'Physician Clinic (General Medicine/Internal Medicine)',
-  'Pediatrics & Child Health',
-  'Obstetrics & Gynecology (Maternity)',
-  'Surgery (General & Specialized)',
-  'Orthopedics & Trauma',
-  'ENT (Ear, Nose & Throat)',
-  'Dental Clinic',
-  'Physiotherapy & Rehabilitation',
-  'Radiology & Imaging (X-ray, Ultrasound, CT, MRI)',
-  'Laboratory & Diagnostics',
-  'Pharmacy',
-  'Emergency & Critical Care (Casualty, ICU, HDU)'
-]
-
-const timeSlots = [
-  '8:00 AM', '8:30 AM', '9:00 AM', '9:30 AM', '10:00 AM', '10:30 AM',
-  '11:00 AM', '11:30 AM', '12:00 PM', '12:30 PM', '1:00 PM', '1:30 PM',
-  '2:00 PM', '2:30 PM', '3:00 PM', '3:30 PM', '4:00 PM', '4:30 PM'
-]
-
-export default function BookAppointment() {
+export default function BookAppointment({ initialDepartment = '', initialDoctor = '' }) {
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
-    email: '',
     phone: '',
-    department: '',
-    preferredDate: '',
-    preferredTime: '',
+    email: '',
+    department: initialDepartment || '',
+    doctor: initialDoctor || 'First Available Specialist',
+    preferredDate: new Date(Date.now() + 86400000).toISOString().split('T')[0], // Defaults to tomorrow
+    preferredTime: '09:00 AM',
     reason: '',
     isEmergency: false
   })
 
   const [errors, setErrors] = useState({})
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const [submitStatus, setSubmitStatus] = useState(null) // 'success', 'error', null
+  const [confirmedBooking, setConfirmedBooking] = useState(null)
+  const [bookedSlots, setBookedSlots] = useState([])
+
+  // Load booked slots whenever date or doctor changes
+  useEffect(() => {
+    if (formData.preferredDate) {
+      const taken = appointmentService.getBookedSlots(formData.preferredDate, formData.doctor)
+      setBookedSlots(taken)
+    }
+  }, [formData.preferredDate, formData.doctor])
+
+  // If initial department/doctor props change
+  useEffect(() => {
+    if (initialDepartment) setFormData(p => ({ ...p, department: initialDepartment }))
+    if (initialDoctor) setFormData(p => ({ ...p, doctor: initialDoctor }))
+  }, [initialDepartment, initialDoctor])
+
+  // Get doctors available for the chosen department
+  const filteredDoctors = formData.department 
+    ? DOCTORS_LIST.filter(d => d.department.toLowerCase().includes(formData.department.toLowerCase()) || formData.department.toLowerCase().includes(d.department.toLowerCase()))
+    : DOCTORS_LIST
 
   const validateForm = () => {
     const newErrors = {}
 
     if (!formData.firstName.trim()) newErrors.firstName = 'First name is required'
     if (!formData.lastName.trim()) newErrors.lastName = 'Last name is required'
-    if (!formData.email.trim()) {
-      newErrors.email = 'Email is required'
-    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      newErrors.email = 'Please enter a valid email address'
-    }
+    
+    // Phone is mandatory; email is strictly optional!
     if (!formData.phone.trim()) {
-      newErrors.phone = 'Phone number is required'
-    } else if (!/^(\+254|0)[17]\d{8}$/.test(formData.phone.replace(/\s/g, ''))) {
-      newErrors.phone = 'Please enter a valid Kenyan phone number'
+      newErrors.phone = 'Kenyan phone number is required'
+    } else {
+      const cleanPhone = formData.phone.replace(/[\s-]/g, '')
+      if (!/^(\+254|0)[17]\d{8}$/.test(cleanPhone)) {
+        newErrors.phone = 'Please enter a valid phone number (e.g., 0722123456 or +254722123456)'
+      }
     }
-    if (!formData.department) newErrors.department = 'Please select a department'
-    if (!formData.preferredDate) newErrors.preferredDate = 'Please select a preferred date'
 
-    // Check if date is not in the past
-    if (formData.preferredDate && new Date(formData.preferredDate) < new Date().setHours(0,0,0,0)) {
-      newErrors.preferredDate = 'Please select a future date'
+    // Email optional validation: only validate syntax if entered
+    if (formData.email.trim() && !/\S+@\S+\.\S+/.test(formData.email.trim())) {
+      newErrors.email = 'Please enter a valid email address or leave blank'
     }
+
+    if (!formData.department) newErrors.department = 'Please select a clinic or department'
+    if (!formData.preferredDate) newErrors.preferredDate = 'Please select your preferred date'
+
+    const chosenDate = new Date(formData.preferredDate)
+    const today = new Date()
+    today.setHours(0, 0, 0, 0)
+    if (chosenDate < today) {
+      newErrors.preferredDate = 'Appointment date cannot be in the past'
+    }
+
+    if (!formData.preferredTime) newErrors.preferredTime = 'Please select an appointment time slot'
 
     setErrors(newErrors)
     return Object.keys(newErrors).length === 0
@@ -75,12 +84,8 @@ export default function BookAppointment() {
       [name]: type === 'checkbox' ? checked : value
     }))
 
-    // Clear error when user starts typing
     if (errors[name]) {
-      setErrors(prev => ({
-        ...prev,
-        [name]: ''
-      }))
+      setErrors(prev => ({ ...prev, [name]: '' }))
     }
   }
 
@@ -92,289 +97,333 @@ export default function BookAppointment() {
     }
 
     setIsSubmitting(true)
-    setSubmitStatus(null)
 
     try {
-      // Track appointment form submission in GTM/GA4
       trackAppointmentSubmission(formData)
-
-      // Option 1: PHP Backend (recommended for full functionality)
-      //const result = await submitToPhpBackend(formData)
-
-      // Option 2: EmailJS (uncomment to use instead)
-      const result = await sendAppointmentEmail(formData)
-
-      // Option 3: Google Sheets (uncomment to use instead)
-      // const result = await sendToGoogleSheets(formData)
-
-      // Option 4: Webhook service (uncomment to use instead)
-      // const result = await sendToWebhook(formData)
-
-      console.log('Appointment submitted successfully:', result)
-      setSubmitStatus('success')
-
-      // Reset form after successful submission
+      const confirmed = await appointmentService.bookAppointment(formData)
+      setConfirmedBooking(confirmed)
+      
+      // Reset form
       setFormData({
         firstName: '',
         lastName: '',
-        email: '',
         phone: '',
+        email: '',
         department: '',
-        preferredDate: '',
-        preferredTime: '',
+        doctor: 'First Available Specialist',
+        preferredDate: new Date(Date.now() + 86400000).toISOString().split('T')[0],
+        preferredTime: '09:00 AM',
         reason: '',
         isEmergency: false
       })
-    } catch (error) {
-      console.error('Error submitting appointment:', error)
-      setSubmitStatus('error')
+    } catch (err) {
+      console.error('Failed to book appointment:', err)
+      alert('Could not complete booking. Please call +254 726 100 462.')
     } finally {
       setIsSubmitting(false)
     }
   }
 
-  // PHP Backend submission
-  const submitToPhpBackend = async (data) => {
-    const response = await fetch('/backend/api/appointments.php', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(data)
-    })
-
-    const result = await response.json()
-
-    if (!response.ok || !result.success) {
-      throw new Error(result.error || 'Failed to submit appointment')
-    }
-
-    return result
+  const openWhatsAppConfirmation = (booking) => {
+    const text = encodeURIComponent(
+      `Hello Jalaram Hospital, I have booked appointment ref *${booking.id}* for *${booking.firstName} ${booking.lastName}* in *${booking.department}* on *${booking.preferredDate}* at *${booking.preferredTime}*. Please confirm.`
+    )
+    window.open(`https://wa.me/254726100462?text=${text}`, '_blank')
   }
 
   return (
-    <section id="book-appointment" className="py-12 sm:py-16 bg-gradient-to-br from-jalaramBlue/5 to-jalaramRed/5">
+    <section id="book-appointment" className="py-16 bg-gradient-to-br from-blue-50/50 via-white to-red-50/30">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
-        <div className="text-center mb-8 sm:mb-12">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-jalaramBlue">Book an Appointment</h2>
-          <p className="mt-3 sm:mt-4 text-base sm:text-lg text-gray-600">Schedule your visit with our expert medical team. We'll confirm your appointment within 24 hours.</p>
+        <div className="text-center mb-10">
+          <span className="px-3 py-1 bg-jalaramBlue/10 text-jalaramBlue text-xs font-bold rounded-full uppercase tracking-wider inline-block mb-3">
+            Real-Time Slot Booking
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-jalaramBlue">Book an Appointment Online</h2>
+          <p className="mt-3 text-base sm:text-lg text-gray-600 max-w-2xl mx-auto">
+            Select your clinical department, preferred specialist, date, and live open slot for instant confirmed appointment booking.
+          </p>
         </div>
 
-        {/* Emergency Notice */}
-        <div className="mb-6 sm:mb-8 p-3 sm:p-4 bg-jalaramRed/10 border border-jalaramRed/20 rounded-xl">
-          <div className="flex items-start sm:items-center gap-3">
-            <span className="text-xl sm:text-2xl">🚨</span>
-            <div>
-              <h3 className="font-semibold text-jalaramRed">Medical Emergency?</h3>
-              <p className="text-sm text-gray-700">For urgent medical situations, call us immediately at <a href="tel:0726100462" className="font-semibold text-jalaramRed hover:underline">0726100462</a> or visit our 24-hour emergency department.</p>
-            </div>
+        {/* 24/7 Emergency Alert Banner */}
+        <div className="mb-8 p-4 bg-red-50 border-l-4 border-jalaramRed rounded-xl shadow-sm flex items-start gap-4">
+          <span className="text-3xl">🚨</span>
+          <div>
+            <h4 className="font-bold text-jalaramRed text-base">Experiencing a Medical Emergency?</h4>
+            <p className="text-xs sm:text-sm text-gray-700 mt-0.5">
+              Do not wait for a scheduled slot. Call our 24-hour emergency casualty line immediately at{' '}
+              <a href="tel:+254726100462" className="font-bold text-jalaramRed hover:underline text-base">
+                +254 726 100 462
+              </a>{' '}
+              or come directly to our hospital at Hyrax, Nakuru-Nairobi Highway.
+            </p>
           </div>
         </div>
 
-        {/* Success Message */}
-        {submitStatus === 'success' && (
-          <div className="mb-8 p-4 bg-green-50 border border-green-200 rounded-xl">
-            <div className="flex items-center gap-3">
-              <span className="text-2xl">✅</span>
+        {/* Confirmation Modal */}
+        {confirmedBooking && (
+          <div className="mb-10 bg-white border-2 border-green-500 rounded-2xl p-6 sm:p-8 shadow-2xl animate-fadeInUp">
+            <div className="flex items-center gap-3 mb-4 text-green-700">
+              <span className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-xl font-bold">✓</span>
               <div>
-                <h3 className="font-semibold text-green-800">Appointment Request Submitted!</h3>
-                <p className="text-sm text-green-700">Thank you! We will contact you shortly to confirm your appointment.</p>
+                <h3 className="text-xl sm:text-2xl font-extrabold">Appointment Confirmed!</h3>
+                <p className="text-xs sm:text-sm text-gray-500">Your appointment has been registered in the hospital reception system.</p>
               </div>
+            </div>
+
+            <div className="bg-slate-50 border border-gray-200 rounded-xl p-5 mb-6 grid sm:grid-cols-2 gap-4 text-sm">
+              <div>
+                <span className="text-xs text-gray-400 uppercase font-semibold">Reference Number</span>
+                <p className="font-mono font-bold text-lg text-jalaramBlue">{confirmedBooking.id}</p>
+              </div>
+              <div>
+                <span className="text-xs text-gray-400 uppercase font-semibold">Patient Name</span>
+                <p className="font-semibold text-gray-900">{confirmedBooking.firstName} {confirmedBooking.lastName}</p>
+              </div>
+              <div>
+                <span className="text-xs text-gray-400 uppercase font-semibold">Department & Doctor</span>
+                <p className="font-semibold text-gray-900">{confirmedBooking.department} • {confirmedBooking.doctor}</p>
+              </div>
+              <div>
+                <span className="text-xs text-gray-400 uppercase font-semibold">Scheduled Date & Time</span>
+                <p className="font-semibold text-jalaramRed font-mono">{confirmedBooking.preferredDate} at {confirmedBooking.preferredTime}</p>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-3 justify-end items-center">
+              <button
+                onClick={() => openWhatsAppConfirmation(confirmedBooking)}
+                className="w-full sm:w-auto px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg text-sm flex items-center justify-center gap-2 shadow-md transition-all"
+              >
+                <span>💬 WhatsApp Reminder & Details</span>
+              </button>
+              <button
+                onClick={() => window.print()}
+                className="w-full sm:w-auto px-5 py-3 bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg text-sm transition-all"
+              >
+                🖨️ Print Slip
+              </button>
+              <button
+                onClick={() => setConfirmedBooking(null)}
+                className="w-full sm:w-auto px-5 py-3 bg-jalaramBlue text-white font-semibold rounded-lg text-sm hover:bg-jalaramBlue/90 transition-all"
+              >
+                Book Another Visit
+              </button>
             </div>
           </div>
         )}
 
-        {/* Error Message */}
-        {submitStatus === 'error' && (
-          <div className="mb-8 p-4 bg-red-50 border border-red-200 rounded-xl">
-            <div className="flex items-center gap-3">
-              <span className="text-2xl">❌</span>
-              <div>
-                <h3 className="font-semibold text-red-800">Submission Failed</h3>
-                <p className="text-sm text-red-700">Sorry, there was an error submitting your request. Please try again or call us directly.</p>
-              </div>
-            </div>
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="bg-white rounded-2xl shadow-lg p-4 sm:p-6 lg:p-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-6">
+        {/* Booking Form */}
+        <form onSubmit={handleSubmit} className="bg-white rounded-3xl shadow-xl p-6 sm:p-10 border border-gray-100">
+          <div className="grid md:grid-cols-2 gap-6 mb-6">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">First Name *</label>
+              <label className="block text-sm font-semibold text-gray-800 mb-1.5">
+                First Name <span className="text-red-500">*</span>
+              </label>
               <input
                 type="text"
                 name="firstName"
+                placeholder="e.g. John"
                 value={formData.firstName}
                 onChange={handleInputChange}
-                className={`w-full border rounded-md p-2 sm:p-3 focus:ring-2 focus:ring-jalaramBlue focus:border-transparent ${
-                  errors.firstName ? 'border-red-300 bg-red-50' : 'border-gray-300'
+                className={`w-full border rounded-xl p-3.5 text-sm focus:ring-2 focus:ring-jalaramBlue focus:outline-none transition-all ${
+                  errors.firstName ? 'border-red-400 bg-red-50' : 'border-gray-300'
                 }`}
-                placeholder="Enter your first name"
                 disabled={isSubmitting}
               />
               {errors.firstName && <p className="text-red-500 text-xs mt-1">{errors.firstName}</p>}
             </div>
+
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Last Name *</label>
+              <label className="block text-sm font-semibold text-gray-800 mb-1.5">
+                Last Name <span className="text-red-500">*</span>
+              </label>
               <input
                 type="text"
                 name="lastName"
+                placeholder="e.g. Kamau"
                 value={formData.lastName}
                 onChange={handleInputChange}
-                className={`w-full border rounded-md p-2 sm:p-3 focus:ring-2 focus:ring-jalaramBlue focus:border-transparent ${
-                  errors.lastName ? 'border-red-300 bg-red-50' : 'border-gray-300'
+                className={`w-full border rounded-xl p-3.5 text-sm focus:ring-2 focus:ring-jalaramBlue focus:outline-none transition-all ${
+                  errors.lastName ? 'border-red-400 bg-red-50' : 'border-gray-300'
                 }`}
-                placeholder="Enter your last name"
                 disabled={isSubmitting}
               />
               {errors.lastName && <p className="text-red-500 text-xs mt-1">{errors.lastName}</p>}
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-6">
+          <div className="grid md:grid-cols-2 gap-6 mb-6">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+              <label className="block text-sm font-semibold text-gray-800 mb-1.5">
+                Phone Number <span className="text-red-500">*</span>
+                <span className="text-xs text-gray-500 font-normal ml-2">(Safaricom / Airtel)</span>
+              </label>
+              <input
+                type="tel"
+                name="phone"
+                placeholder="0722 000 000"
+                value={formData.phone}
+                onChange={handleInputChange}
+                className={`w-full border rounded-xl p-3.5 text-sm focus:ring-2 focus:ring-jalaramBlue focus:outline-none transition-all ${
+                  errors.phone ? 'border-red-400 bg-red-50' : 'border-gray-300'
+                }`}
+                disabled={isSubmitting}
+              />
+              {errors.phone ? (
+                <p className="text-red-500 text-xs mt-1">{errors.phone}</p>
+              ) : (
+                <p className="text-gray-400 text-xs mt-1">SMS & WhatsApp confirmation will be sent here.</p>
+              )}
+            </div>
+
+            <div>
+              <label className="block text-sm font-semibold text-gray-800 mb-1.5">
+                Email Address <span className="text-xs text-gray-400 font-normal">(Optional)</span>
+              </label>
               <input
                 type="email"
                 name="email"
+                placeholder="patient@example.com (optional)"
                 value={formData.email}
                 onChange={handleInputChange}
-                className={`w-full border rounded-md p-3 focus:ring-2 focus:ring-jalaramBlue focus:border-transparent ${
-                  errors.email ? 'border-red-300 bg-red-50' : 'border-gray-300'
+                className={`w-full border rounded-xl p-3.5 text-sm focus:ring-2 focus:ring-jalaramBlue focus:outline-none transition-all ${
+                  errors.email ? 'border-red-400 bg-red-50' : 'border-gray-300'
                 }`}
-                placeholder="your.email@example.com"
                 disabled={isSubmitting}
               />
               {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
             </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
-              <input
-                type="tel"
-                name="phone"
-                value={formData.phone}
-                onChange={handleInputChange}
-                className={`w-full border rounded-md p-3 focus:ring-2 focus:ring-jalaramBlue focus:border-transparent ${
-                  errors.phone ? 'border-red-300 bg-red-50' : 'border-gray-300'
-                }`}
-                placeholder="+254 7XX XXX XXX"
-                disabled={isSubmitting}
-              />
-              {errors.phone && <p className="text-red-500 text-xs mt-1">{errors.phone}</p>}
-            </div>
-          </div>
-
-          <div className="mb-6">
-            <label className="block text-sm font-medium text-gray-700 mb-2">Department/Service *</label>
-            <select
-              name="department"
-              value={formData.department}
-              onChange={handleInputChange}
-              className={`w-full border rounded-md p-3 focus:ring-2 focus:ring-jalaramBlue focus:border-transparent transition-all duration-200 ${
-                errors.department ? 'border-red-300 bg-red-50' : 'border-gray-300'
-              }`}
-              disabled={isSubmitting}
-              style={{ minHeight: '48px' }}
-            >
-              <option value="">Select a department</option>
-              {departments.map((dept, index) => (
-                <option key={index} value={dept}>{dept}</option>
-              ))}
-            </select>
-            {errors.department && <p className="text-red-500 text-xs mt-1">{errors.department}</p>}
           </div>
 
           <div className="grid md:grid-cols-2 gap-6 mb-6">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Preferred Date *</label>
-              <input
-                type="date"
-                name="preferredDate"
-                value={formData.preferredDate}
-                onChange={handleInputChange}
-                className={`w-full border rounded-md p-3 focus:ring-2 focus:ring-jalaramBlue focus:border-transparent ${
-                  errors.preferredDate ? 'border-red-300 bg-red-50' : 'border-gray-300'
-                }`}
-                min={new Date().toISOString().split('T')[0]}
-                disabled={isSubmitting}
-              />
-              {errors.preferredDate && <p className="text-red-500 text-xs mt-1">{errors.preferredDate}</p>}
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Preferred Time</label>
+              <label className="block text-sm font-semibold text-gray-800 mb-1.5">
+                Department / Specialty Clinic <span className="text-red-500">*</span>
+              </label>
               <select
-                name="preferredTime"
-                value={formData.preferredTime}
+                name="department"
+                value={formData.department}
                 onChange={handleInputChange}
-                className="w-full border border-gray-300 rounded-md p-3 focus:ring-2 focus:ring-jalaramBlue focus:border-transparent"
+                className={`w-full border rounded-xl p-3.5 text-sm bg-white focus:ring-2 focus:ring-jalaramBlue focus:outline-none transition-all ${
+                  errors.department ? 'border-red-400 bg-red-50' : 'border-gray-300'
+                }`}
                 disabled={isSubmitting}
               >
-                <option value="">Select preferred time</option>
-                {timeSlots.map((time, index) => (
-                  <option key={index} value={time}>{time}</option>
+                <option value="">-- Choose Medical Clinic --</option>
+                {DEPARTMENTS_LIST.map((dept, idx) => (
+                  <option key={idx} value={dept.name}>
+                    {dept.name}
+                  </option>
+                ))}
+              </select>
+              {errors.department && <p className="text-red-500 text-xs mt-1">{errors.department}</p>}
+            </div>
+
+            <div>
+              <label className="block text-sm font-semibold text-gray-800 mb-1.5">
+                Preferred Doctor / Specialist
+              </label>
+              <select
+                name="doctor"
+                value={formData.doctor}
+                onChange={handleInputChange}
+                className="w-full border border-gray-300 rounded-xl p-3.5 text-sm bg-white focus:ring-2 focus:ring-jalaramBlue focus:outline-none transition-all"
+                disabled={isSubmitting}
+              >
+                <option value="First Available Specialist">First Available Specialist</option>
+                {filteredDoctors.map((doc) => (
+                  <option key={doc.id} value={doc.name}>
+                    {doc.name} — {doc.specialty}
+                  </option>
                 ))}
               </select>
             </div>
           </div>
 
           <div className="mb-6">
-            <label className="block text-sm font-medium text-gray-700 mb-2">Reason for Visit</label>
+            <label className="block text-sm font-semibold text-gray-800 mb-1.5">
+              Preferred Date <span className="text-red-500">*</span>
+            </label>
+            <input
+              type="date"
+              name="preferredDate"
+              value={formData.preferredDate}
+              min={new Date().toISOString().split('T')[0]}
+              onChange={handleInputChange}
+              className={`w-full sm:w-72 border rounded-xl p-3.5 text-sm focus:ring-2 focus:ring-jalaramBlue focus:outline-none transition-all ${
+                errors.preferredDate ? 'border-red-400 bg-red-50' : 'border-gray-300'
+              }`}
+              disabled={isSubmitting}
+            />
+            {errors.preferredDate && <p className="text-red-500 text-xs mt-1">{errors.preferredDate}</p>}
+          </div>
+
+          {/* Interactive Live Slot Picker */}
+          <div className="mb-6">
+            <div className="flex items-center justify-between mb-2">
+              <label className="block text-sm font-semibold text-gray-800">
+                Choose Time Slot <span className="text-red-500">*</span>
+              </label>
+              <span className="text-xs text-gray-500">
+                Selected: <strong className="text-jalaramBlue">{formData.preferredTime}</strong>
+              </span>
+            </div>
+            
+            <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-2">
+              {TIME_SLOTS.map((slot) => {
+                const isBooked = bookedSlots.includes(slot)
+                const isSelected = formData.preferredTime === slot
+                return (
+                  <button
+                    key={slot}
+                    type="button"
+                    disabled={isBooked || isSubmitting}
+                    onClick={() => {
+                      setFormData(p => ({ ...p, preferredTime: slot }))
+                      if (errors.preferredTime) setErrors(e => ({ ...e, preferredTime: '' }))
+                    }}
+                    className={`py-2 px-1 text-xs font-semibold rounded-lg border transition-all text-center ${
+                      isSelected
+                        ? 'bg-jalaramBlue text-white border-jalaramBlue shadow'
+                        : isBooked
+                        ? 'bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed line-through'
+                        : 'bg-white text-gray-700 border-gray-200 hover:border-jalaramBlue hover:bg-blue-50'
+                    }`}
+                  >
+                    {slot}
+                  </button>
+                )
+              })}
+            </div>
+            {errors.preferredTime && <p className="text-red-500 text-xs mt-1">{errors.preferredTime}</p>}
+          </div>
+
+          <div className="mb-8">
+            <label className="block text-sm font-semibold text-gray-800 mb-1.5">
+              Reason for Visit / Symptoms <span className="text-xs text-gray-400 font-normal">(Optional)</span>
+            </label>
             <textarea
               name="reason"
               value={formData.reason}
               onChange={handleInputChange}
-              className="w-full border border-gray-300 rounded-md p-3 focus:ring-2 focus:ring-jalaramBlue focus:border-transparent"
-              rows="4"
-              placeholder="Please describe your symptoms or reason for the appointment..."
-            ></textarea>
-          </div>
-
-          <div className="mb-6">
-            <label className="flex items-center gap-3">
-              <input
-                type="checkbox"
-                name="isEmergency"
-                checked={formData.isEmergency}
-                onChange={handleInputChange}
-                className="w-4 h-4 text-jalaramRed border-gray-300 rounded focus:ring-jalaramRed"
-              />
-              <span className="text-sm text-gray-700">This is an urgent/emergency appointment request</span>
-            </label>
-          </div>
-
-          <div className="flex flex-col sm:flex-row gap-4">
-            <button
-              type="submit"
+              rows="3"
+              placeholder="Briefly describe what brings you in or any relevant medical history..."
+              className="w-full border border-gray-300 rounded-xl p-3.5 text-sm focus:ring-2 focus:ring-jalaramBlue focus:outline-none transition-all"
               disabled={isSubmitting}
-              className={`flex-1 px-8 py-3 rounded-md font-medium transition-colors flex items-center justify-center gap-2 ${
-                isSubmitting
-                  ? 'bg-gray-400 text-white cursor-not-allowed'
-                  : 'bg-jalaramBlue text-white hover:bg-jalaramBlue/90'
-              }`}
-            >
-              {isSubmitting ? (
-                <>
-                  <svg className="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                  </svg>
-                  Submitting...
-                </>
-              ) : (
-                'Book Appointment'
-              )}
-            </button>
-            <a
-              href="tel:0726100462"
-              className="flex-1 px-8 py-3 bg-jalaramRed text-white rounded-md hover:bg-jalaramRed/90 transition-colors font-medium text-center"
-            >
-              Call to Book: 0726100462
-            </a>
+            />
           </div>
 
-          <p className="text-xs text-gray-500 mt-4 text-center">
-            * Required fields. We will contact you within 24 hours to confirm your appointment.
-          </p>
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="w-full py-4 bg-jalaramBlue hover:bg-jalaramBlue/90 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 text-base flex items-center justify-center gap-2"
+          >
+            {isSubmitting ? (
+              <span>Confirming Appointment...</span>
+            ) : (
+              <span>✓ Confirm Appointment Instantly</span>
+            )}
+          </button>
         </form>
       </div>
     </section>

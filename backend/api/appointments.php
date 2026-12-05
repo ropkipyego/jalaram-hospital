@@ -38,8 +38,8 @@ try {
         throw new Exception('Invalid JSON input');
     }
     
-    // Validate required fields
-    $required_fields = ['firstName', 'lastName', 'email', 'phone', 'department', 'preferredDate'];
+    // Validate required fields (email is optional per hospital booking specs)
+    $required_fields = ['firstName', 'lastName', 'phone', 'department', 'preferredDate'];
     foreach ($required_fields as $field) {
         if (empty($input[$field])) {
             throw new Exception("Missing required field: $field");
@@ -48,21 +48,18 @@ try {
     
     // Sanitize input
     $appointment = [
-        'firstName' => filter_var($input['firstName'], FILTER_SANITIZE_STRING),
-        'lastName' => filter_var($input['lastName'], FILTER_SANITIZE_STRING),
-        'email' => filter_var($input['email'], FILTER_VALIDATE_EMAIL),
-        'phone' => filter_var($input['phone'], FILTER_SANITIZE_STRING),
-        'department' => filter_var($input['department'], FILTER_SANITIZE_STRING),
-        'preferredDate' => filter_var($input['preferredDate'], FILTER_SANITIZE_STRING),
-        'preferredTime' => filter_var($input['preferredTime'] ?? '', FILTER_SANITIZE_STRING),
-        'reason' => filter_var($input['reason'] ?? '', FILTER_SANITIZE_STRING),
+        'firstName' => htmlspecialchars($input['firstName'], ENT_QUOTES, 'UTF-8'),
+        'lastName' => htmlspecialchars($input['lastName'], ENT_QUOTES, 'UTF-8'),
+        'email' => !empty($input['email']) ? filter_var($input['email'], FILTER_VALIDATE_EMAIL) : '',
+        'phone' => htmlspecialchars($input['phone'], ENT_QUOTES, 'UTF-8'),
+        'department' => htmlspecialchars($input['department'], ENT_QUOTES, 'UTF-8'),
+        'doctor' => htmlspecialchars($input['doctor'] ?? 'First Available Specialist', ENT_QUOTES, 'UTF-8'),
+        'preferredDate' => htmlspecialchars($input['preferredDate'], ENT_QUOTES, 'UTF-8'),
+        'preferredTime' => htmlspecialchars($input['preferredTime'] ?? '09:00 AM', ENT_QUOTES, 'UTF-8'),
+        'reason' => htmlspecialchars($input['reason'] ?? '', ENT_QUOTES, 'UTF-8'),
         'isEmergency' => filter_var($input['isEmergency'] ?? false, FILTER_VALIDATE_BOOLEAN),
         'created_at' => date('Y-m-d H:i:s')
     ];
-    
-    if (!$appointment['email']) {
-        throw new Exception('Invalid email address');
-    }
     
     // Validate phone number (Kenyan format)
     if (!preg_match('/^(\+254|0)[17]\d{8}$/', str_replace(' ', '', $appointment['phone']))) {

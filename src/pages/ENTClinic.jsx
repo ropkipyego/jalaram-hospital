@@ -113,7 +113,7 @@ export default function ENTClinic() {
                 Book ENT Consultation
               </a>
               <a 
-                href="tel:+254726000462" 
+                href="tel:+254726100462" 
                 className="inline-block px-8 py-4 border-2 border-white text-white rounded-lg font-semibold hover:bg-white hover:text-jalaramBlue transition-all duration-500 hover:shadow-2xl hover:shadow-white/30 animate-pulse hover:animate-none hover:scale-105"
               >
 

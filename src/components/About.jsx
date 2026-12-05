@@ -3,143 +3,90 @@ import { navigateTo } from './Router'
 
 export default function About(){
   return (
-    <section id="about" className="py-16">
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-jalaramBlue">About Jalaram Hospital</h2>
-          <p className="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">
-            Saint Christopher Specialized Cure Hospital - Your trusted healthcare partner providing comprehensive medical services with modern technology and compassionate care.
+    <section id="about" className="py-20 bg-white">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="text-center mb-14">
+          <span className="px-3.5 py-1 bg-jalaramBlue/10 text-jalaramBlue text-xs font-bold rounded-full uppercase tracking-wider inline-block mb-3">
+            About Our Medical Institution
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-jalaramBlue">About Jalaram Hospital</h2>
+          <p className="mt-3 text-base sm:text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            Operating as <strong>Jalaram Hospital</strong> and registered as <strong>Saint Christopher Specialized Cure Hospital</strong> — providing compassionate, advanced medical care on the Nakuru-Nairobi Highway, Hyrax.
           </p>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
           <div>
-            <h3 className="text-2xl font-semibold text-jalaramBlue mb-6">Excellence in Healthcare</h3>
-            <p className="text-gray-700 mb-4">
-              Jalaram Hospital was established with a vision to provide world-class healthcare services to the community of Nakuru and surrounding regions. Our team of specialized physicians, surgeons, and dedicated nursing staff work together to provide personalized, patient-centered care.
+            <h3 className="text-2xl font-bold text-gray-900 mb-5">Excellence in Healthcare for Nakuru & The Rift Valley</h3>
+            <p className="text-gray-700 mb-4 leading-relaxed text-sm sm:text-base">
+              Jalaram Hospital (Saint Christopher Specialized Cure Hospital) was established with a clear commitment: to provide accessible, patient-centered, and specialized healthcare to families throughout Nakuru and the wider region.
             </p>
-            <p className="text-gray-700 mb-4">
-              Located strategically on the Nakuru-Nairobi Highway in Hyrax, we serve the Nakuru community and surrounding areas with comprehensive healthcare services ranging from routine check-ups to specialized treatments and emergency care.
+            <p className="text-gray-700 mb-4 leading-relaxed text-sm sm:text-base">
+              Strategically situated along the Nakuru-Nairobi Highway in Hyrax, our modern medical facility features fully equipped surgical theatres, an advanced diagnostic imaging center (CT Scan, Ultrasound, Digital X-ray), 24/7 casualty trauma care, intensive care units, and a dedicated day-care oncology infusion suite.
             </p>
-            <p className="text-gray-700 mb-6">
-              We believe in treating not just the illness, but the whole person, combining modern medical technology with compassionate care in a safe and comfortable environment.
+            <p className="text-gray-700 mb-6 leading-relaxed text-sm sm:text-base">
+              Whether you need a routine health check-up, maternity care, specialized orthopedic surgery, or round-the-clock emergency assistance, our team of dedicated medical specialists treats every patient with clinical precision and heartfelt compassion.
             </p>
 
             {/* Quick Stats */}
-            <div className="grid grid-cols-2 gap-4 mb-6">
-              <div className="text-center p-4 bg-jalaramBlue/5 rounded-lg">
-                <div className="text-2xl font-bold text-jalaramBlue">24/7</div>
-                <div className="text-sm text-gray-600">Emergency Services</div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+              <div className="text-center p-4 bg-blue-50/70 rounded-xl border border-blue-100">
+                <div className="text-2xl font-extrabold text-jalaramBlue">24/7</div>
+                <div className="text-xs text-gray-600 font-medium mt-1">Emergency Casualty</div>
               </div>
-              <div className="text-center p-4 bg-jalaramBlue/5 rounded-lg">
-                <div className="text-2xl font-bold text-jalaramBlue">9+</div>
-                <div className="text-sm text-gray-600">Medical Specialties</div>
+              <div className="text-center p-4 bg-blue-50/70 rounded-xl border border-blue-100">
+                <div className="text-2xl font-extrabold text-jalaramBlue">12+</div>
+                <div className="text-xs text-gray-600 font-medium mt-1">Specialized Clinics</div>
+              </div>
+              <div className="text-center p-4 bg-blue-50/70 rounded-xl border border-blue-100">
+                <div className="text-2xl font-extrabold text-jalaramBlue">SHA</div>
+                <div className="text-xs text-gray-600 font-medium mt-1">Accredited Center</div>
+              </div>
+              <div className="text-center p-4 bg-blue-50/70 rounded-xl border border-blue-100">
+                <div className="text-2xl font-extrabold text-jalaramBlue">100%</div>
+                <div className="text-xs text-gray-600 font-medium mt-1">Dedicated Doctors</div>
               </div>
             </div>
 
-            {/* Call to Action */}
+            {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row gap-4">
               <button
                 onClick={() => navigateTo('/about')}
-                className="px-6 py-3 bg-jalaramBlue text-white rounded-md hover:bg-jalaramBlue/90 transition-colors font-medium"
+                className="px-6 py-3.5 bg-jalaramBlue text-white rounded-xl hover:bg-jalaramBlue/90 transition-all font-semibold text-sm shadow-md text-center"
               >
-                Learn More About Us
+                Learn More About Our Facility
               </button>
-              <a
-                href="#contact"
-                className="px-6 py-3 border border-jalaramBlue text-jalaramBlue rounded-md hover:bg-jalaramBlue hover:text-white transition-colors font-medium text-center"
+              <button
+                onClick={() => navigateTo('/doctors')}
+                className="px-6 py-3.5 border-2 border-jalaramBlue text-jalaramBlue rounded-xl hover:bg-blue-50 transition-all font-semibold text-sm text-center"
               >
-                Contact Us
-              </a>
+                Meet Our Specialists
+              </button>
             </div>
           </div>
+
           <div className="relative">
-            <img
-              src="/assets/hospital-building.jpg"
-              alt="Jalaram Hospital Building"
-              className="rounded-2xl shadow-xl w-full h-96 object-cover"
-              onError={(e)=>{e.currentTarget.src='/assets/CT SCAN.jpg'}}
+            <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+              <img
+                src="/assets/hospital-building.jpg"
+                alt="Jalaram Hospital (Saint Christopher Specialized Cure Hospital) Building in Nakuru"
+                className="w-full h-96 sm:h-[460px] object-cover"
+                onError={(e)=>{e.currentTarget.src='/assets/hospital-about-hero.jpg'}}
+              />
+            </div>
 
-            />
-
-            {/* Floating Excellence Badge */}
-            <div className="absolute -bottom-6 -left-6 bg-white p-6 rounded-xl shadow-lg">
+            {/* Floating Excellence Card */}
+            <div className="absolute -bottom-6 -left-4 sm:left-6 bg-white p-5 rounded-2xl shadow-xl border border-gray-100 max-w-xs">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-jalaramBlue/10 rounded-full flex items-center justify-center">
-                  <span className="text-jalaramBlue text-xl">⭐</span>
+                <div className="w-12 h-12 bg-emerald-50 rounded-full flex items-center justify-center text-emerald-600 text-xl font-bold">
+                  ✓
                 </div>
                 <div>
-                  <div className="font-semibold text-jalaramBlue">Excellent Care</div>
-                  <div className="text-sm text-gray-500">Trusted by thousands</div>
+                  <div className="font-bold text-gray-900 text-sm">Registered & Accredited</div>
+                  <div className="text-xs text-gray-500">Ministry of Health & SHA Kenya</div>
                 </div>
               </div>
             </div>
-
-            {/* Leadership Preview */}
-            <div className="absolute -top-6 -right-6 bg-white p-4 rounded-xl shadow-lg">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-jalaramBlue/10 rounded-full flex items-center justify-center">
-                  <span className="text-jalaramBlue text-sm">👨‍⚕️</span>
-                </div>
-                <div>
-                  <div className="font-semibold text-jalaramBlue text-sm">Expert Team</div>
-                  <div className="text-xs text-gray-500">Qualified Specialists</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Why Choose Us */}
-        <div className="mb-16">
-          <h3 className="text-2xl font-bold text-jalaramBlue text-center mb-8">Why Choose Jalaram Hospital</h3>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="p-6 bg-white rounded-xl shadow text-center hover:shadow-lg transition-shadow">
-              <div className="text-3xl mb-4">👨‍⚕️</div>
-              <h4 className="font-semibold text-jalaramBlue mb-2">Expert Specialists</h4>
-              <p className="text-sm text-gray-600">Qualified medical professionals with years of experience in their respective fields.</p>
-            </div>
-            <div className="p-6 bg-white rounded-xl shadow text-center hover:shadow-lg transition-shadow">
-              <div className="text-3xl mb-4">⚡</div>
-              <h4 className="font-semibold text-jalaramBlue mb-2">Modern Technology</h4>
-              <p className="text-sm text-gray-600">State-of-the-art medical equipment and diagnostic tools for accurate treatment.</p>
-            </div>
-            <div className="p-6 bg-white rounded-xl shadow text-center hover:shadow-lg transition-shadow">
-              <div className="text-3xl mb-4">❤️</div>
-              <h4 className="font-semibold text-jalaramBlue mb-2">Patient-Centered Care</h4>
-              <p className="text-sm text-gray-600">Comprehensive care focused on patient needs, comfort, and satisfaction.</p>
-            </div>
-            <div className="p-6 bg-white rounded-xl shadow text-center hover:shadow-lg transition-shadow">
-              <div className="text-3xl mb-4">🚨</div>
-              <h4 className="font-semibold text-jalaramBlue mb-2">24-Hour Emergency</h4>
-              <p className="text-sm text-gray-600">Round-the-clock emergency services with immediate response capabilities.</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Mission, Vision, Values */}
-        <div className="grid md:grid-cols-3 gap-8">
-          <div className="p-8 bg-gradient-to-br from-jalaramBlue/5 to-jalaramBlue/10 rounded-xl">
-            <h3 className="font-semibold text-xl text-jalaramBlue mb-4">Our Mission</h3>
-            <p className="text-gray-700">
-              To provide exceptional healthcare services with compassion, integrity, and excellence, ensuring every patient receives personalized care in a safe and comfortable environment.
-            </p>
-          </div>
-          <div className="p-8 bg-gradient-to-br from-jalaramRed/5 to-jalaramRed/10 rounded-xl">
-            <h3 className="font-semibold text-xl text-jalaramBlue mb-4">Our Vision</h3>
-            <p className="text-gray-700">
-              To be the leading healthcare provider in the region, recognized for our commitment to quality care, medical excellence, and community health improvement.
-            </p>
-          </div>
-          <div className="p-8 bg-gradient-to-br from-gray-100 to-gray-200 rounded-xl">
-            <h3 className="font-semibold text-xl text-jalaramBlue mb-4">Our Values</h3>
-            <ul className="text-gray-700 space-y-2">
-              <li>• <strong>Compassionate Care</strong></li>
-              <li>• <strong>Medical Excellence</strong></li>
-              <li>• <strong>Patient Safety</strong></li>
-              <li>• <strong>Integrity & Ethics</strong></li>
-              <li>• <strong>Community Service</strong></li>
-            </ul>
           </div>
         </div>
       </div>

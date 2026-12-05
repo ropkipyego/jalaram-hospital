@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100" width="240" height="100">
+  <rect width="240" height="100" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="16" y="20" width="60" height="60" rx="10" fill="#0f766e" fill-opacity="0.1"/>
+  <text x="46" y="58" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="bold" fill="#0f766e" text-anchor="middle">F</text>
+  <text x="90" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="bold" fill="#1e293b">FIRST ASSURANCE</text>
+  <text x="90" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#64748b">Accredited Provider</text>
+  <circle cx="218" cy="28" r="5" fill="#10b981"/>
+</svg>

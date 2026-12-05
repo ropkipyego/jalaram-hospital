@@ -1,4 +1,6 @@
 import React from 'react'
+import { Ambulance, Mail, MapPin, Phone } from 'lucide-react'
+import { navigateTo } from './Router'
 
 export default function Footer(){
   return (
@@ -9,30 +11,34 @@ export default function Footer(){
           {/* Hospital Info */}
           <div className="md:col-span-1">
             <div className="flex items-center gap-3 mb-4">
-              <img src="/assets/logo.png" alt="Jalaram Hospital Logo" className="w-10 h-10 object-contain" onError={(e)=>{e.currentTarget.src='/assets/logo-placeholder.png'}}/>
+              <img src="/assets/Logo-Final.png" alt="Jalaram Hospital Logo" className="w-12 h-12 object-contain" onError={(e)=>{e.currentTarget.src='/assets/Logo-Final.png'}}/>
               <div>
                 <h4 className="font-bold text-lg">Jalaram Hospital</h4>
-                <p className="text-sm text-gray-300">Saint Christopher Specialized Cure Hospital</p>
+                <p className="text-xs text-gray-300">Saint Christopher Hospital</p>
+
               </div>
             </div>
             <p className="text-sm text-gray-300 mb-4 max-w-md">
-              Providing comprehensive healthcare services with modern technology, expert specialists, and compassionate care. Your trusted healthcare partner in Nakuru.
+              Providing comprehensive healthcare services with modern technology, expert specialists, and compassionate care. Operating as Jalaram Hospital and Saint Christopher Specialized Cure Hospital — your trusted healthcare partner in Nakuru.
             </p>
             <div className="text-sm text-gray-300">
-              <p className="mb-1">📍 Nakuru-Nairobi Highway, Hyrax, Nakuru</p>
-              <p className="mb-1">📞 <a href="tel:+254726100462" className="hover:text-white">+254 726100462</a></p>
-              <p className="mb-1">✉️ <a href="mailto:info@jalaram.co.ke" className="hover:text-white">info@jalaram.co.ke</a></p>
+              <p className="mb-1 flex items-center gap-2"><MapPin size={15} aria-hidden="true" /> Nakuru-Nairobi Highway, Hyrax, Nakuru, Kenya</p>
+              <p className="mb-1 flex items-center gap-2"><Phone size={15} aria-hidden="true" /><a href="tel:+254726100462" className="hover:text-white font-medium">+254 726 100 462</a></p>
+              <p className="mb-1 flex items-center gap-2"><Mail size={15} aria-hidden="true" /><a href="mailto:info@jalaram.co.ke" className="hover:text-white">info@jalaram.co.ke</a></p>
             </div>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h5 className="font-semibold mb-4">Quick Links</h5>
+            <h5 className="font-semibold mb-4 text-white">Quick Links</h5>
             <ul className="space-y-2 text-sm text-gray-300">
-              <li><a href="#home" className="hover:text-white transition-colors">Home</a></li>
-              <li><a href="#about" className="hover:text-white transition-colors">About Us</a></li>
-              <li><a href="#departments" className="hover:text-white transition-colors">Services</a></li>
-              <li><a href="#contact" className="hover:text-white transition-colors">Contact</a></li>
+              <li><button onClick={() => navigateTo('/')} className="hover:text-white transition-colors text-left">Home</button></li>
+              <li><button onClick={() => navigateTo('/about')} className="hover:text-white transition-colors text-left">About Us</button></li>
+              <li><button onClick={() => navigateTo('/doctors')} className="hover:text-white transition-colors text-left text-yellow-400 font-medium">Meet Our Doctors</button></li>
+              <li><button onClick={() => navigateTo('/insurance')} className="hover:text-white transition-colors text-left text-emerald-400 font-medium">Insurance & SHA</button></li>
+              <li><button onClick={() => navigateTo('/news')} className="hover:text-white transition-colors text-left">News & Health Blog</button></li>
+              <li><button onClick={() => navigateTo('/contact')} className="hover:text-white transition-colors text-left">Contact Us</button></li>
+              <li><button onClick={() => navigateTo('/admin')} className="hover:text-white transition-colors text-left text-xs text-gray-400 mt-2 block">Staff & Blog Admin</button></li>
             </ul>
           </div>
 
@@ -69,7 +75,7 @@ export default function Footer(){
                   </svg>
                 </a>
                 <a
-                  href="https://www.tiktok.com/@jalarammedical0?_t=ZM-901r3GaHed2&_r=1"
+                  href="https://www.tiktok.com/@jalaram_st.christopher?_r=1&_t=ZS-91MTiD4qEp2"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-8 h-8 bg-black rounded-full flex items-center justify-center hover:bg-gray-800 transition-colors"
@@ -114,9 +120,9 @@ export default function Footer(){
 
         {/* Emergency Banner */}
         <div className="mt-8 p-4 bg-jalaramRed rounded-lg text-center">
-          <h5 className="font-semibold mb-2">24-Hour Emergency Services</h5>
+            <h5 className="mb-2 flex items-center justify-center gap-2 font-semibold"><Ambulance size={18} aria-hidden="true" /> 24-Hour Emergency Services</h5>
           <p className="text-sm mb-2">Emergency and walk-in services available round the clock</p>
-          <a href="tel:+254726000462" className="inline-block px-6 py-2 bg-white text-jalaramRed rounded-md font-semibold hover:bg-gray-100 transition-colors">
+          <a href="tel:+254726100462" className="inline-block px-6 py-2 bg-white text-jalaramRed rounded-md font-semibold hover:bg-gray-100 transition-colors">
             Call Emergency: +254 726100462
           </a>
         </div>
@@ -130,7 +136,10 @@ export default function Footer(){
           </div>
           <div className="text-center md:text-right">
             <p className="text-sm text-gray-400">
-              © 2024 Jalaram Hospital. All rights reserved.
+              © {new Date().getFullYear()} Jalaram Hospital & Saint Christopher Specialized Cure Hospital. All rights reserved.
+            </p>
+            <p className="text-xs text-gray-400 mt-1">
+              Registered Hospital in Nakuru, Kenya • Emergency: <a href="tel:+254726100462" className="text-white hover:underline">+254 726 100 462</a>
             </p>
           </div>
         </div>

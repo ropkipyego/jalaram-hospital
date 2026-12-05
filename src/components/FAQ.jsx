@@ -14,7 +14,7 @@ const faqs = [
   {
     id: 3,
     question: "What insurance plans do you accept?",
-    answer: "We work with most major insurance providers in Kenya. Please contact us at +254 726000462 or visit our reception to verify your specific insurance coverage."
+    answer: "We work with most major insurance providers in Kenya. Please contact us at +254 726100462 or visit our reception to verify your specific insurance coverage."
   },
   {
     id: 4,
@@ -29,7 +29,7 @@ const faqs = [
   {
     id: 6,
     question: "How can I book an appointment?",
-    answer: "You can book an appointment by calling us at +254 726000462, emailing info@jalaram.co.ke, or visiting our hospital in person. We also accept walk-in patients."
+    answer: "You can book an appointment by calling us at +254 726100462, emailing info@jalaram.co.ke, or visiting our hospital in person. We also accept walk-in patients."
   },
   {
     id: 7,
@@ -141,10 +141,10 @@ export default function FAQ() {
           <p className="text-gray-600 mb-6">Our friendly staff is here to help you with any additional questions or concerns.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a 
-              href="tel:+254726000462" 
+              href="tel:+254726100462" 
               className="px-6 py-3 bg-jalaramRed text-white rounded-md hover:bg-jalaramRed/90 transition-colors font-medium"
             >
-              Call Us: +254 726000462
+              Call Us: +254 726100462
             </a>
             <a 
               href="mailto:info@jalaram.co.ke" 

@@ -40,7 +40,7 @@ export default function ContactPage() {
                 <h3 className="text-xl font-semibold text-jalaramBlue mb-3">Emergency Services</h3>
                 <p className="text-gray-600 mb-4">24/7 emergency care available</p>
                 <a 
-                  href="tel:+254726000462" 
+                  href="tel:+254726100462" 
                   className="inline-block px-6 py-3 bg-jalaramRed text-white rounded-lg font-semibold hover:bg-jalaramRed/90 transition-colors animate-phone-glow"
                 >
                   Call Emergency: +254 726100462

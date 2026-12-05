@@ -6,7 +6,7 @@ import Hero from '../components/Hero'
 import About from '../components/About'
 import Departments from '../components/Departments'
 import BookAppointment from '../components/BookAppointment'
-import TestimonialsSlider from '../components/TestimonialsSlider'
+import GoogleReviews from '../components/GoogleReviews'
 import News from '../components/News'
 import FAQ from '../components/FAQ'
 import ContactBrief from '../components/ContactBrief'
@@ -33,7 +33,7 @@ export default function HomePage() {
         <About />
         <Departments />
         <BookAppointment />
-        <TestimonialsSlider />
+        <GoogleReviews />
         <News />
         <FAQ />
         <ContactBrief />

@@ -19,7 +19,7 @@ export default function AboutPage() {
               src="/assets/hospital-about-hero.jpg" 
               alt="Jalaram Hospital - About Us" 
               className="w-full h-full object-cover"
-              onError={(e)=>{e.currentTarget.src='/assets/font image.jpeg'}}
+              onError={(e)=>{e.currentTarget.src='/assets/hospital-about-hero.jpg'}}
             
             />
             <div className="absolute inset-0 bg-gradient-to-r from-jalaramBlue/80 via-jalaramBlue/60 to-jalaramRed/40"></div>
@@ -54,8 +54,8 @@ export default function AboutPage() {
                     <div className="text-sm text-gray-600">Emergency Services</div>
                   </div>
                   <div className="text-center p-4 bg-jalaramBlue/5 rounded-lg">
-                    <div className="text-2xl font-bold text-jalaramBlue">9+</div>
-                    <div className="text-sm text-gray-600">Medical Specialties</div>
+                    <div className="text-2xl font-bold text-jalaramBlue">12+</div>
+                    <div className="text-sm text-gray-600">Specialized Clinics</div>
                   </div>
                 </div>
               </div>
@@ -64,11 +64,11 @@ export default function AboutPage() {
                   src="/assets/hospital-building.jpg" 
                   alt="Jalaram Hospital Building" 
                   className="w-full h-64 object-cover rounded-lg mb-6"
-                  onError={(e)=>{e.currentTarget.src='/assets/nurses.jpeg'}}
+                  onError={(e)=>{e.currentTarget.src='/assets/hospital-about-hero.jpg'}}
                 />
                 <h3 className="text-xl font-semibold text-jalaramBlue mb-3">Modern Healthcare Facility</h3>
                 <p className="text-gray-600 text-sm">
-                  Our state-of-the-art facility is equipped with the latest medical technology and designed to provide a comfortable healing environment for our patients.
+                  Our state-of-the-art facility is equipped with modern diagnostic imaging, surgical theatres, and comfortable wards designed to provide healing and dignity.
                 </p>
               </div>
             </div>
@@ -147,29 +147,28 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Leadership Team 
-
+        {/* Leadership Team */}
         <section className="py-16 bg-gray-50">
           <div className="max-w-6xl mx-auto px-6">
-            <h2 className="text-3xl font-bold text-jalaramBlue text-center mb-12">Our Leadership Team</h2>
+            <h2 className="text-3xl font-bold text-jalaramBlue text-center mb-12">Our Hospital Leadership</h2>
             
             <div className="grid md:grid-cols-3 gap-8">
-              <div className="text-center bg-white rounded-2xl p-6 shadow-sm">
-                <div className="w-32 h-32 mx-auto mb-4 rounded-full overflow-hidden bg-jalaramBlue/10">
+              <div className="text-center bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                <div className="w-32 h-32 mx-auto mb-4 rounded-full overflow-hidden bg-jalaramBlue/10 border-2 border-jalaramBlue/20">
                   <img 
                     src="/assets/ceo-director.jpg" 
-                    alt="Hospital Director" 
+                    alt="Hospital Medical Director" 
                     className="w-full h-full object-cover"
                     onError={(e)=>{e.currentTarget.src='/assets/doctor-placeholder.jpg'}}
                   />
                 </div>
-                <h3 className="text-xl font-semibold text-jalaramBlue mb-2">Dr. Rajesh Patel</h3>
-                <p className="text-jalaramRed font-medium mb-2">Medical Director</p>
-                <p className="text-sm text-gray-600">Leading our medical team with over 20 years of healthcare management experience.</p>
+                <h3 className="text-xl font-bold text-jalaramBlue mb-1">Dr. Rajesh Patel</h3>
+                <p className="text-jalaramRed font-semibold text-sm mb-2">Medical Director</p>
+                <p className="text-sm text-gray-600">Leading our multidisciplinary clinical team with extensive healthcare management experience.</p>
               </div>
 
-              <div className="text-center bg-white rounded-2xl p-6 shadow-sm">
-                <div className="w-32 h-32 mx-auto mb-4 rounded-full overflow-hidden bg-jalaramBlue/10">
+              <div className="text-center bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                <div className="w-32 h-32 mx-auto mb-4 rounded-full overflow-hidden bg-jalaramBlue/10 border-2 border-jalaramBlue/20">
                   <img 
                     src="/assets/chief-nurse.jpg" 
                     alt="Chief Nursing Officer" 
@@ -177,13 +176,13 @@ export default function AboutPage() {
                     onError={(e)=>{e.currentTarget.src='/assets/doctor-placeholder.jpg'}}
                   />
                 </div>
-                <h3 className="text-xl font-semibold text-jalaramBlue mb-2">Nurse Grace Wanjiku</h3>
-                <p className="text-jalaramRed font-medium mb-2">Chief Nursing Officer</p>
-                <p className="text-sm text-gray-600">Ensuring the highest standards of nursing care and patient comfort.</p>
+                <h3 className="text-xl font-bold text-jalaramBlue mb-1">Nurse Grace Wanjiku</h3>
+                <p className="text-jalaramRed font-semibold text-sm mb-2">Chief Nursing Officer</p>
+                <p className="text-sm text-gray-600">Championing clinical nursing excellence, infection control, and patient comfort.</p>
               </div>
 
-              <div className="text-center bg-white rounded-2xl p-6 shadow-sm">
-                <div className="w-32 h-32 mx-auto mb-4 rounded-full overflow-hidden bg-jalaramBlue/10">
+              <div className="text-center bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                <div className="w-32 h-32 mx-auto mb-4 rounded-full overflow-hidden bg-jalaramBlue/10 border-2 border-jalaramBlue/20">
                   <img 
                     src="/assets/admin-manager.jpg" 
                     alt="Hospital Administrator" 
@@ -191,14 +190,13 @@ export default function AboutPage() {
                     onError={(e)=>{e.currentTarget.src='/assets/doctor-placeholder.jpg'}}
                   />
                 </div>
-                <h3 className="text-xl font-semibold text-jalaramBlue mb-2">Mr. James Kiprotich</h3>
-                <p className="text-jalaramRed font-medium mb-2">Hospital Administrator</p>
-                <p className="text-sm text-gray-600">Managing hospital operations to ensure smooth and efficient patient services.</p>
+                <h3 className="text-xl font-bold text-jalaramBlue mb-1">Mr. James Kiprotich</h3>
+                <p className="text-jalaramRed font-semibold text-sm mb-2">Hospital Administrator</p>
+                <p className="text-sm text-gray-600">Overseeing patient operations, SHA insurance coordination, and community relations.</p>
               </div>
             </div>
           </div>
         </section>
-        */}
 
         {/* Call to Action */}
         <section className="py-16 bg-gradient-to-r from-jalaramBlue to-jalaramRed">

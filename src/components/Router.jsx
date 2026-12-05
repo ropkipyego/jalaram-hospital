@@ -5,6 +5,9 @@ import HomePage from '../pages/HomePage'
 import AboutPage from '../pages/AboutPage'
 import NewsPage from '../pages/NewsPage'
 import ContactPage from '../pages/ContactPage'
+import DoctorsPage from '../pages/DoctorsPage'
+import InsurancePage from '../pages/InsurancePage'
+import AdminDashboard from '../pages/AdminDashboard'
 import PhysicianClinic from '../pages/PhysicianClinic'
 import PediatricsClinic from '../pages/PediatricsClinic'
 import SurgeryClinic from '../pages/SurgeryClinic'
@@ -47,6 +50,10 @@ export default function Router() {
     '/about': AboutPage,
     '/news': NewsPage,
     '/contact': ContactPage,
+    '/doctors': DoctorsPage,
+    '/insurance': InsurancePage,
+    '/admin': AdminDashboard,
+    '/dashboard': AdminDashboard,
     '/physician-clinic': PhysicianClinic,
     '/pediatrics-clinic': PediatricsClinic,
     '/surgery-clinic': SurgeryClinic,
@@ -75,8 +82,27 @@ export default function Router() {
 
 // Navigation helper function
 export const navigateTo = (path) => {
+  // If target has a hash e.g. /#book-appointment
+  if (path.startsWith('/#')) {
+    const hash = path.substring(2)
+    if (window.location.pathname !== '/') {
+      window.history.pushState({}, '', '/')
+      window.dispatchEvent(new PopStateEvent('popstate'))
+      setTimeout(() => {
+        const el = document.getElementById(hash)
+        if (el) el.scrollIntoView({ behavior: 'smooth' })
+      }, 100)
+      return
+    } else {
+      const el = document.getElementById(hash)
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' })
+        return
+      }
+    }
+  }
+
   window.history.pushState({}, '', path)
   window.dispatchEvent(new PopStateEvent('popstate'))
-  // Scroll to top immediately after navigation
   window.scrollTo(0, 0)
 }

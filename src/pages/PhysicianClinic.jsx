@@ -54,7 +54,7 @@ export default function PhysicianClinic() {
                     Book Consultation
                   </a>
                   <a
-                    href="tel:+254726000462"
+                    href="tel:+254726100462"
                     className="inline-block px-8 py-3 border-2 border-white text-white rounded-lg font-semibold hover:bg-white hover:text-jalaramBlue transition-colors"
                   >
                     📞 Call Now
@@ -240,7 +240,7 @@ export default function PhysicianClinic() {
                 Book Appointment Online
               </a>
               <a 
-                href="tel:+254726000462" 
+                href="tel:+254726100462" 
                 className="inline-block px-8 py-4 border-2 border-white text-white rounded-lg font-semibold hover:bg-white hover:text-jalaramBlue transition-colors animate-pulse"
               >
                 📞 Call Now: +254 726100462

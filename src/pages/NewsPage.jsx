@@ -1,223 +1,146 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import SkipNavigation from '../components/SkipNavigation'
 import TopBar from '../components/TopBar'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
-import { useEffect } from 'react'
-
-const newsArticles = [
-  
-  {
-    id: 2,
-    title: "Extended Pediatrics Clinic Hours",
-    date: "2024-09-05",
-    excerpt: "Our pediatrics clinic now offers extended hours to better serve families with young children and infants.",
-    content: `
-      <p>In response to growing demand from families in our community, Jalaram Hospital is pleased to announce extended operating hours for our Pediatrics Clinic.</p>
-      
-      <p><strong>New Operating Hours:</strong></p>
-      <ul>
-        <li>Monday - Friday: 7:00 AM - 7:00 PM</li>
-        <li>Saturday: 8:00 AM - 6:00 PM</li>
-        <li>Sunday: Emergency services only</li>
-      </ul>
-      
-      <p>These extended hours will make it easier for working parents to bring their children for routine check-ups, vaccinations, and medical consultations without having to take time off work.</p>
-      
-      <p>Our pediatric team, led by Dr. Mary Njeri, continues to provide comprehensive care for children from newborns to adolescents, including:</p>
-      <ul>
-        <li>Well-child check-ups and growth monitoring</li>
-        <li>Vaccination programs</li>
-        <li>Treatment of childhood illnesses</li>
-        <li>Nutritional counseling</li>
-        <li>Developmental assessments</li>
-      </ul>
-    `,
-    category: "Service Update",
-    image: "/assets/pediatrics.jpeg",
-    author: "Dr. Mary Njeri",
-    featured: false
-  },
-  {
-    id: 3,
-    title: "Cancer Screening Campaign",
-    date: "2025-09-02",
-    excerpt: "Join our community health screening program for early detection of Cancer.",
-    content: `
-      <p>Jalaram Hospital is launching a comprehensive community Cancer screening campaign aimed at early detection and prevention of Cancer diseases that affect our community.</p>
-      
-      <p><strong>Screening Services Include:</strong></p>
-      <ul>
-        <li>Breast Cancer screening</li>
-        <li>Cervical cancer screening</li>
-        <li> Via Villi</li>
-        <li>PAP smear</li>
-        <li>Prostate cancer</li>
-      </ul>
-      
-      <p>The screening campaign will run every Saturday from 8:00 AM to 2:00 PM throughout the month of September. Community members can walk in without appointments.</p>
-      
-      <p><strong>Special Pricing:</strong></p>
-      <p>Complete screening package: KSh 1,500 (Regular price: KSh 2,500)</p>
-      
-      <p>Early detection is key to managing chronic conditions effectively. Our medical team will provide immediate consultation and referrals for any concerning findings.</p>
-      
-      <p>For more information, contact our community health coordinator at +254 726100462.</p>
-    `,
-    category: "Community Health",
-    image: "/assets/cancer.jpeg",
-    author: "Community Health Team",
-    featured: true
-  },
-  {
-    id: 4,
-    title: "New Orthopedics Specialist Joins Team",
-    date: "2024-08-20",
-    excerpt: "We welcome Dr. Sarah Kimani, an experienced orthopedic specialist, to our growing team of medical experts.",
-    content: `
-      <p>Jalaram Hospital is delighted to welcome Dr. Sarah Kimani to our orthopedics department. Dr. Kimani brings over 12 years of specialized experience in orthopedic surgery and sports medicine.</p>
-      
-      <p><strong>Dr. Kimani's Qualifications:</strong></p>
-      <ul>
-        <li>MBChB from University of Nairobi</li>
-        <li>Master of Medicine in Orthopedic Surgery</li>
-        <li>Fellowship in Sports Medicine</li>
-        <li>Member of Kenya Orthopedic Association</li>
-      </ul>
-      
-      <p><strong>Areas of Expertise:</strong></p>
-      <ul>
-        <li>Joint replacement surgery</li>
-        <li>Sports injury treatment</li>
-        <li>Fracture management</li>
-        <li>Arthroscopic procedures</li>
-        <li>Spine surgery</li>
-      </ul>
-      
-      <p>Dr. Kimani will be available for consultations Monday through Friday from 9:00 AM to 5:00 PM. Emergency orthopedic cases will continue to be handled 24/7.</p>
-      
-      <p>"I'm excited to join the Jalaram Hospital team and contribute to providing excellent orthopedic care to the community," said Dr. Kimani.</p>
-    `,
-    category: "Staff Update",
-    image: "/assets/orthopaedic.jpeg",
-    author: "Hospital Administration",
-    featured: false
-  },
-  {
-  id: 5,
-  title: "New Ultrasound Machine Boosts Diagnostic Accuracy",
-  date: "2024-08-15",
-  excerpt: "Our radiology department has introduced a new high-resolution ultrasound machine to improve diagnostic precision and patient comfort.",
-  content: `
-    <p>Jalaram Hospital is excited to announce the addition of a new state-of-the-art ultrasound machine in our radiology department. This advanced imaging equipment enhances our diagnostic capabilities and ensures clearer, faster, and more comfortable examinations for our patients.</p>
-
-    <p><strong>Key Features of the New Ultrasound:</strong></p>
-    <ul>
-      <li>High-resolution imaging for improved diagnostic accuracy</li>
-      <li>3D/4D scanning capabilities for obstetric and gynecological assessments</li>
-      <li>Portable design for bedside and emergency use</li>
-      <li>Reduced waiting times for patients</li>
-    </ul>
-
-    <p>According to <strong>Dr. Joseph Mwangi</strong>, Head of Radiology, “This new ultrasound technology helps us detect conditions earlier and with greater confidence. It also enhances patient comfort, particularly for expectant mothers and children.”</p>
-
-    <p>The radiology unit is now open for appointments Monday through Saturday, 8:00 AM – 6:00 PM. For inquiries or bookings, contact us at <strong>+254 726100462</strong>.</p>
-  `,
-  category: "Equipment Update",
-  image: "/assets/ultrasound.jpeg",
-
-  author: "Radiology Department",
-  featured: false
-}
-
-]
+import { navigateTo } from '../components/Router'
+import blogService from '../services/blogService'
 
 export default function NewsPage() {
+  const [articles, setArticles] = useState([])
+  const [selectedArticle, setSelectedArticle] = useState(null)
+  const [selectedCategory, setSelectedCategory] = useState('All')
+  const [searchQuery, setSearchQuery] = useState('')
+
   useEffect(() => {
-    // Generic title for news page
-    document.title = `Latest News | Jalaram Hospital`
+    document.title = 'Hospital News & Health Articles | Jalaram Hospital Nakuru'
     let meta = document.querySelector('meta[name="description"]')
     if (!meta) {
       meta = document.createElement('meta')
       meta.name = 'description'
       document.head.appendChild(meta)
     }
-    meta.content = 'Latest news and updates from Jalaram Hospital in Nakuru.'
+    meta.content = 'Official health updates, clinical announcements, medical articles, and community healthcare initiatives from Jalaram Hospital in Nakuru, Kenya.'
+
+    // Load articles from service
+    const loadData = () => {
+      setArticles(blogService.getPublishedArticles())
+    }
+    loadData()
+
+    const unsubscribe = blogService.subscribe(() => {
+      loadData()
+    })
+    return () => unsubscribe()
   }, [])
-  const [selectedArticle, setSelectedArticle] = useState(null)
-  const [selectedCategory, setSelectedCategory] = useState('All')
 
-  const categories = ['All', 'Equipment Update', 'Service Update', 'Community Health', 'Staff Update', 'Public Health']
-  
-  const filteredArticles = selectedCategory === 'All' 
-    ? newsArticles 
-    : newsArticles.filter(article => article.category === selectedCategory)
+  const categories = ['All', 'Public Health', 'Equipment Update', 'Community Health', 'Service Update', 'Staff Update']
 
-  const featuredArticles = newsArticles.filter(article => article.featured)
+  const filteredArticles = articles.filter(article => {
+    const matchesCategory = selectedCategory === 'All' || article.category === selectedCategory
+    const matchesSearch = searchQuery === '' || 
+      article.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      article.excerpt.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      article.author.toLowerCase().includes(searchQuery.toLowerCase())
+    return matchesCategory && matchesSearch
+  })
 
+  const featuredArticles = articles.filter(article => article.featured)
+
+  // Single Article View
   if (selectedArticle) {
     return (
-      <div className="min-h-screen flex flex-col">
+      <div className="min-h-screen flex flex-col bg-white">
         <SkipNavigation />
         <TopBar />
         <Header />
         
-        <main id="main-content" className="flex-grow">
-          <article className="py-16">
-            <div className="max-w-4xl mx-auto px-6">
+        <main id="main-content" className="flex-grow py-12">
+          <article className="max-w-4xl mx-auto px-4 sm:px-6">
+            <div className="flex items-center justify-between mb-8 pb-4 border-b border-gray-100">
               <button 
                 onClick={() => setSelectedArticle(null)}
-                className="flex items-center gap-2 text-jalaramBlue hover:text-jalaramRed transition-colors mb-8"
+                className="inline-flex items-center gap-2 text-jalaramBlue hover:text-jalaramRed font-semibold transition-colors"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                 </svg>
-                Back to News
+                Back to All Articles
               </button>
+              <button
+                onClick={() => navigateTo('/admin')}
+                className="text-xs bg-slate-100 hover:bg-jalaramBlue hover:text-white px-3 py-1.5 rounded-md font-medium text-gray-700 transition-colors"
+              >
+                ✏️ Edit or Add Articles
+              </button>
+            </div>
 
-              <div className="mb-8">
-                <span className="px-3 py-1 bg-jalaramBlue/10 text-jalaramBlue text-sm font-medium rounded-full">
-                  {selectedArticle.category}
+            <div className="mb-4">
+              <span className="px-3.5 py-1.5 bg-jalaramBlue/10 text-jalaramBlue text-xs font-bold rounded-full uppercase tracking-wider">
+                {selectedArticle.category}
+              </span>
+            </div>
+
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 mb-6 leading-tight">
+              {selectedArticle.title}
+            </h1>
+            
+            <div className="flex flex-wrap items-center gap-4 text-sm text-gray-600 mb-8 p-4 bg-gray-50 rounded-xl">
+              <div className="flex items-center gap-2">
+                <span className="w-8 h-8 rounded-full bg-jalaramBlue text-white flex items-center justify-center font-bold text-xs">
+                  {selectedArticle.author.charAt(0)}
                 </span>
+                <span className="font-medium text-gray-900">{selectedArticle.author}</span>
               </div>
+              <span>•</span>
+              <span>📅 {new Date(selectedArticle.date).toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+              })}</span>
+              {selectedArticle.readTime && (
+                <>
+                  <span>•</span>
+                  <span>⏱️ {selectedArticle.readTime}</span>
+                </>
+              )}
+            </div>
 
-              <h1 className="text-4xl font-bold text-jalaramBlue mb-4">{selectedArticle.title}</h1>
-              
-              <div className="flex items-center gap-4 text-gray-500 mb-8">
-                <span>By {selectedArticle.author}</span>
-                <span>•</span>
-                <span>{new Date(selectedArticle.date).toLocaleDateString('en-US', { 
-                  year: 'numeric', 
-                  month: 'long', 
-                  day: 'numeric' 
-                })}</span>
-              </div>
-
+            <div className="rounded-2xl overflow-hidden mb-10 shadow-lg border border-gray-100">
               <img 
                 src={selectedArticle.image} 
                 alt={selectedArticle.title}
-                className="w-full h-64 object-cover rounded-lg mb-8"
-                onError={(e)=>{e.currentTarget.src='/assets/placeholder-600x400.png'}}
+                className="w-full h-80 sm:h-96 object-cover"
+                onError={(e)=>{e.currentTarget.src='/assets/hospital-about-hero.jpg'}}
               />
+            </div>
 
-              <div 
-                className="prose prose-lg max-w-none text-gray-700 leading-relaxed"
-                dangerouslySetInnerHTML={{ __html: selectedArticle.content }}
-              />
+            {/* Article Content */}
+            <div 
+              className="prose prose-lg max-w-none text-gray-800 leading-relaxed space-y-4"
+              dangerouslySetInnerHTML={{ __html: selectedArticle.content }}
+            />
 
-              <div className="mt-12 pt-8 border-t border-gray-200">
+            {/* Action Bar */}
+            <div className="mt-14 pt-8 border-t border-gray-200">
+              <div className="bg-gradient-to-r from-jalaramBlue/5 to-jalaramRed/5 p-8 rounded-2xl text-center">
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">Need Expert Medical Care in Nakuru?</h3>
+                <p className="text-gray-600 mb-6 max-w-xl mx-auto">
+                  Our specialist doctors and 24-hour emergency department are ready to assist you.
+                </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <a 
                     href="#book-appointment" 
-                    className="inline-block px-8 py-3 bg-jalaramBlue text-white rounded-lg font-semibold hover:bg-jalaramBlue/90 transition-colors text-center"
+                    onClick={() => navigateTo('/#book-appointment')}
+                    className="inline-block px-8 py-3.5 bg-jalaramBlue text-white rounded-lg font-semibold hover:bg-jalaramBlue/90 transition-all shadow-md text-center"
                   >
-                    Book Appointment
+                    📅 Book Appointment Online
                   </a>
                   <a 
-                    href="tel:+254726000462" 
-                    className="inline-block px-8 py-3 border border-jalaramBlue text-jalaramBlue rounded-lg font-semibold hover:bg-jalaramBlue hover:text-white transition-colors text-center"
+                    href="tel:+254726100462" 
+                    className="inline-block px-8 py-3.5 bg-jalaramRed text-white rounded-lg font-semibold hover:bg-red-700 transition-all shadow-md text-center"
                   >
-                    📞 Call Us
+                    📞 Call: +254 726 100 462
                   </a>
                 </div>
               </div>
@@ -230,117 +153,179 @@ export default function NewsPage() {
     )
   }
 
+  // Articles List View
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-slate-50">
       <SkipNavigation />
       <TopBar />
       <Header />
       
       <main id="main-content" className="flex-grow">
         {/* Hero Section */}
-        <section className="bg-gradient-to-r from-jalaramBlue/10 to-jalaramRed/5 py-16">
+        <section className="bg-gradient-to-br from-jalaramBlue via-blue-900 to-slate-900 text-white py-16 sm:py-20">
           <div className="max-w-6xl mx-auto px-6">
-            <div className="text-center">
-              <h1 className="text-4xl md:text-5xl font-bold text-jalaramBlue mb-4">News & Updates</h1>
-              <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                Stay informed about our latest services, equipment updates, and community health initiatives.
+            <div className="text-center max-w-3xl mx-auto">
+              <span className="px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-xs font-semibold uppercase tracking-wider text-yellow-300 inline-block mb-4">
+                Hospital News, Insights & Health Advice
+              </span>
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4 leading-tight">
+                Jalaram Health News & Blog
+              </h1>
+              <p className="text-base sm:text-lg text-blue-100 max-w-2xl mx-auto">
+                Official announcements, expert health guides, clinical updates, and health campaigns from Jalaram Hospital & Saint Christopher Specialized Cure.
               </p>
+
+              {/* Search Bar */}
+              <div className="mt-8 max-w-xl mx-auto relative">
+                <input
+                  type="text"
+                  placeholder="Search articles by topic, title, doctor..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full px-5 py-3.5 pl-12 rounded-xl text-gray-900 bg-white placeholder-gray-500 shadow-xl focus:ring-4 focus:ring-blue-400 focus:outline-none"
+                />
+                <span className="absolute left-4 top-3.5 text-gray-400 text-lg">🔍</span>
+                {searchQuery && (
+                  <button 
+                    onClick={() => setSearchQuery('')}
+                    className="absolute right-4 top-3 text-xs text-gray-400 hover:text-gray-700 bg-gray-100 px-2 py-1 rounded"
+                  >
+                    Clear
+                  </button>
+                )}
+              </div>
             </div>
           </div>
         </section>
 
-        {/* Featured Articles */}
-        {featuredArticles.length > 0 && (
-          <section className="py-16">
-            <div className="max-w-6xl mx-auto px-6">
-              <h2 className="text-2xl font-bold text-jalaramBlue mb-8">Featured News</h2>
-              <div className="grid md:grid-cols-2 gap-8">
-                {featuredArticles.map((article) => (
-                  <article key={article.id} className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 cursor-pointer" onClick={() => setSelectedArticle(article)}>
-                    <img 
-                      src={article.image} 
-                      alt={article.title}
-                      className="w-full h-48 object-cover"
-                      onError={(e)=>{e.currentTarget.src='/assets/placeholder-600x400.png'}}
-                    />
-                    <div className="p-6">
-                      <div className="flex items-center gap-4 mb-3">
-                        <span className="px-3 py-1 bg-jalaramRed/10 text-jalaramRed text-xs font-medium rounded-full">
-                          Featured
-                        </span>
-                        <span className="px-3 py-1 bg-jalaramBlue/10 text-jalaramBlue text-xs font-medium rounded-full">
-                          {article.category}
-                        </span>
-                      </div>
-                      <h3 className="text-xl font-semibold text-jalaramBlue mb-3">{article.title}</h3>
-                      <p className="text-gray-600 text-sm leading-relaxed mb-4">{article.excerpt}</p>
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs text-gray-500">{new Date(article.date).toLocaleDateString()}</span>
-                        <button className="text-jalaramBlue font-medium text-sm hover:text-jalaramRed transition-colors">
-                          Read more →
-                        </button>
-                      </div>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* Category Filter */}
-        <section className="py-8 bg-gray-50">
-          <div className="max-w-6xl mx-auto px-6">
-            <div className="flex flex-wrap gap-2 justify-center">
-              {categories.map((category) => (
+        {/* Content Section */}
+        <section className="py-12 max-w-6xl mx-auto px-4 sm:px-6">
+          {/* Header Controls */}
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
+            {/* Category Filter Pills */}
+            <div className="flex flex-wrap gap-2">
+              {categories.map((cat) => (
                 <button
-                  key={category}
-                  onClick={() => setSelectedCategory(category)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-                    selectedCategory === category
-                      ? 'bg-jalaramBlue text-white'
-                      : 'bg-white text-gray-600 hover:bg-jalaramBlue/10 hover:text-jalaramBlue'
+                  key={cat}
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
+                    selectedCategory === cat
+                      ? 'bg-jalaramBlue text-white shadow-sm'
+                      : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-200'
                   }`}
                 >
-                  {category}
+                  {cat}
                 </button>
               ))}
             </div>
-          </div>
-        </section>
 
-        {/* All Articles */}
-        <section className="py-16">
-          <div className="max-w-6xl mx-auto px-6">
-            <h2 className="text-2xl font-bold text-jalaramBlue mb-8">
-              {selectedCategory === 'All' ? 'All News' : selectedCategory}
-            </h2>
+            {/* Staff Blog Management Link */}
+            <button
+              onClick={() => navigateTo('/admin')}
+              className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-jalaramBlue/30 text-jalaramBlue rounded-lg text-xs sm:text-sm font-semibold hover:bg-jalaramBlue hover:text-white transition-all shadow-sm"
+            >
+              ✍️ Staff Blog CMS (Create / Edit)
+            </button>
+          </div>
+
+          {/* Featured Article Banner */}
+          {selectedCategory === 'All' && !searchQuery && featuredArticles.length > 0 && (
+            <div 
+              className="mb-12 bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-gray-100 grid md:grid-cols-2 cursor-pointer group"
+              onClick={() => setSelectedArticle(featuredArticles[0])}
+            >
+              <div className="relative h-64 md:h-auto overflow-hidden">
+                <img 
+                  src={featuredArticles[0].image} 
+                  alt={featuredArticles[0].title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  onError={(e)=>{e.currentTarget.src='/assets/hospital-about-hero.jpg'}}
+                />
+                <span className="absolute top-4 left-4 bg-jalaramRed text-white text-xs font-bold px-3 py-1 rounded-full uppercase shadow">
+                  ⭐ Featured Story
+                </span>
+              </div>
+              <div className="p-8 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center gap-3 text-xs text-gray-500 mb-3">
+                    <span className="font-semibold text-jalaramBlue">{featuredArticles[0].category}</span>
+                    <span>•</span>
+                    <span>{new Date(featuredArticles[0].date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</span>
+                  </div>
+                  <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 group-hover:text-jalaramBlue transition-colors mb-4">
+                    {featuredArticles[0].title}
+                  </h2>
+                  <p className="text-gray-600 text-sm leading-relaxed mb-6 line-clamp-3">
+                    {featuredArticles[0].excerpt}
+                  </p>
+                </div>
+                <div className="flex items-center justify-between text-sm font-semibold text-jalaramBlue group-hover:text-jalaramRed">
+                  <span>Read Full Story →</span>
+                  <span className="text-xs text-gray-400 font-normal">⏱️ {featuredArticles[0].readTime}</span>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Articles Grid */}
+          {filteredArticles.length === 0 ? (
+            <div className="text-center py-16 bg-white rounded-2xl border border-gray-200 p-8">
+              <span className="text-4xl mb-3 block">📰</span>
+              <h3 className="text-xl font-bold text-gray-800 mb-2">No Articles Found</h3>
+              <p className="text-gray-500 text-sm mb-6">
+                No published articles match your current search criteria.
+              </p>
+              <button
+                onClick={() => { setSelectedCategory('All'); setSearchQuery(''); }}
+                className="px-6 py-2.5 bg-jalaramBlue text-white rounded-lg text-sm font-medium"
+              >
+                Reset Filters
+              </button>
+            </div>
+          ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {filteredArticles.map((article) => (
-                <article key={article.id} className="bg-white rounded-2xl overflow-hidden shadow hover:shadow-lg transition-shadow duration-300 cursor-pointer" onClick={() => setSelectedArticle(article)}>
-                  <img 
-                    src={article.image} 
-                    alt={article.title}
-                    className="w-full h-48 object-cover"
-                    onError={(e)=>{e.currentTarget.src='/assets/placeholder-600x400.png'}}
-                  />
-                  <div className="p-6">
-                    <div className="flex items-center gap-4 mb-3">
-                      <span className="px-3 py-1 bg-jalaramBlue/10 text-jalaramBlue text-xs font-medium rounded-full">
+                <div 
+                  key={article.id} 
+                  className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col group cursor-pointer"
+                  onClick={() => setSelectedArticle(article)}
+                >
+                  <div className="relative h-48 overflow-hidden">
+                    <img 
+                      src={article.image} 
+                      alt={article.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      onError={(e)=>{e.currentTarget.src='/assets/hospital-about-hero.jpg'}}
+                    />
+                    <div className="absolute top-3 left-3">
+                      <span className="px-2.5 py-1 bg-white/95 text-jalaramBlue text-xs font-bold rounded-full shadow-sm">
                         {article.category}
                       </span>
-                      <span className="text-sm text-gray-500">{new Date(article.date).toLocaleDateString()}</span>
                     </div>
-                    <h3 className="text-lg font-semibold text-jalaramBlue mb-3">{article.title}</h3>
-                    <p className="text-gray-600 text-sm leading-relaxed mb-4">{article.excerpt}</p>
-                    <button className="text-jalaramBlue font-medium text-sm hover:text-jalaramRed transition-colors">
-                      Read more →
-                    </button>
                   </div>
-                </article>
+                  <div className="p-6 flex-grow flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center gap-2 text-xs text-gray-500 mb-2">
+                        <span>📅 {new Date(article.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</span>
+                        <span>•</span>
+                        <span>{article.readTime}</span>
+                      </div>
+                      <h3 className="text-lg font-bold text-gray-900 group-hover:text-jalaramBlue transition-colors mb-2 leading-snug">
+                        {article.title}
+                      </h3>
+                      <p className="text-gray-600 text-xs sm:text-sm line-clamp-3 leading-relaxed mb-4">
+                        {article.excerpt}
+                      </p>
+                    </div>
+                    <div className="pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-jalaramBlue group-hover:text-jalaramRed">
+                      <span>Read More →</span>
+                      <span className="text-gray-400 font-normal">{article.author.split('(')[0]}</span>
+                    </div>
+                  </div>
+                </div>
               ))}
             </div>
-          </div>
+          )}
         </section>
       </main>
       

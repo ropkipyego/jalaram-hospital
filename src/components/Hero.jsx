@@ -1,34 +1,35 @@
 import React, { useState, useEffect } from 'react'
+import { Ambulance, Hospital, Phone, ShieldCheck, Siren, Stethoscope, Zap } from 'lucide-react'
 
 const slides = [
   {
     id: 1,
     type: 'welcome',
-    backgroundImage: '/assets/clinic.jpg',
+    backgroundImage: '/assets/surgery.jpg',
     title: 'Expert Healthcare with Modern Technology',
-    subtitle: 'Jalaram Hospital - Saint Christopher Specialized Cure Hospital',
-    description: 'Comprehensive medical care from general medicine to specialized services — physician clinic, pediatrics, surgery, orthopedics, ENT, gynecology, endoscopy, pathology and more.',
+    subtitle: 'Jalaram Hospital (Saint Christopher Specialized Cure Hospital) — Nakuru',
+    description: 'Trusted 24-hour healthcare conveniently located on the Nakuru-Nairobi Highway, Hyrax. Comprehensive medical care from general medicine to specialized surgery, pediatrics, oncology, orthopedics, ENT, maternity, and modern diagnostics.',
     primaryButton: { text: 'Book Appointment', href: '#book-appointment' },
     secondaryButton: { text: 'Our Services', href: '#departments' },
     features: [
-      { icon: '🏥', text: 'Expert Specialists' },
-      { icon: '⚡', text: 'Modern Technology' },
-      { icon: '❤️', text: 'Patient-Centered Care' }
+      { icon: Hospital, text: '12+ Specialized Clinics' },
+      { icon: Zap, text: 'Modern Imaging & Labs' },
+      { icon: ShieldCheck, text: 'SHA & Major Insurances' }
     ]
   },
   {
     id: 2,
     type: 'emergency',
-    backgroundImage: '/assets/surgery.jpg',
-    title: '24-Hour Emergency Services',
-    subtitle: 'Always Here When You Need Us Most',
-    description: 'Round-the-clock emergency care with experienced clinicians, modern equipment, and immediate response. Walk-ins welcome for urgent medical situations.',
-    primaryButton: { text: 'Call Emergency: 0726100462', href: 'tel:0726100462' },
-    secondaryButton: { text: 'Emergency Info', href: '#contact' },
+    backgroundImage: '/assets/emergency-hero.jpg',
+    title: '24-Hour Emergency & Critical Care',
+    subtitle: 'Always Open — Immediate Response When Seconds Count',
+    description: 'Round-the-clock emergency casualty, triage, ICU/HDU, and trauma care with seasoned medical clinicians and modern life-support equipment. Walk-ins welcome anytime at Hyrax, Nakuru.',
+    primaryButton: { text: 'Call Emergency: 0726 100 462', href: 'tel:+254726100462' },
+    secondaryButton: { text: 'Get Directions', href: '#contact' },
     features: [
-      { icon: '🚨', text: '24/7 Emergency' },
-      { icon: '🚑', text: 'Immediate Response' },
-      { icon: '👨‍⚕️', text: 'Expert Emergency Team' }
+      { icon: Siren, text: '24/7 Emergency Casualty' },
+      { icon: Ambulance, text: 'Immediate Medical Response' },
+      { icon: Stethoscope, text: 'Dedicated Critical Care Team' }
     ]
   }
 ]
@@ -77,12 +78,12 @@ export default function Hero(){
           src={current.backgroundImage}
           alt={current.title}
           className="w-full h-full object-cover transition-all duration-1500 ease-in-out"
-          onError={(e)=>{e.currentTarget.src='/assets/font image.jpeg'}}
+          onError={(e)=>{e.currentTarget.src='/assets/surgery.jpg'}}
         />
         <div className={`absolute inset-0 transition-all duration-1500 ${
           current.type === 'emergency'
-            ? 'bg-gradient-to-r from-white/40 to-white/20'
-            : 'bg-gradient-to-r from-white/40 to-white/20'
+            ? 'bg-gradient-to-r from-slate-950/90 via-red-950/80 to-slate-900/70'
+            : 'bg-gradient-to-r from-slate-950/90 via-jalaramBlue/85 to-slate-900/70'
         }`}></div>
       </div>
 
@@ -91,14 +92,14 @@ export default function Hero(){
         <div className="max-w-6xl mx-auto px-4 sm:px-6 w-full">
           <div className="max-w-4xl">
             {/* Slide Content */}
-            <div className="text-Jalaramblue animate-fadeInUp">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-tight mb-3 sm:mb-4">
+            <div className="text-white animate-fadeInUp">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-tight mb-3 sm:mb-4 text-white drop-shadow-md">
                 {current.title}
               </h1>
-              <h2 className="text-lg sm:text-xl md:text-2xl font-medium mb-4 sm:mb-6 opacity-90">
+              <h2 className="text-lg sm:text-xl md:text-2xl font-semibold mb-4 sm:mb-6 text-yellow-400">
                 {current.subtitle}
               </h2>
-              <p className="text-base sm:text-lg md:text-xl mb-6 sm:mb-8 opacity-90 max-w-3xl leading-relaxed">
+              <p className="text-base sm:text-lg md:text-xl mb-6 sm:mb-8 text-gray-100 max-w-3xl leading-relaxed">
                 {current.description}
               </p>
 
@@ -106,18 +107,18 @@ export default function Hero(){
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-6 sm:mb-8">
                 <a
                   href={current.primaryButton.href}
-                  className={`inline-flex items-center justify-center px-6 sm:px-8 py-3 sm:py-4 rounded-lg font-semibold text-base sm:text-lg transition-all duration-300 transform hover:scale-105 shadow-lg ${
+                  className={`inline-flex items-center justify-center px-6 sm:px-8 py-3 sm:py-4 rounded-lg font-bold text-base sm:text-lg transition-all duration-300 transform hover:scale-105 shadow-xl ${
                     current.type === 'emergency'
-                      ? 'bg-jalaramRed text-white hover:bg-jalaramRed/90'
+                      ? 'bg-jalaramRed text-white hover:bg-red-700'
                       : 'bg-white text-jalaramBlue hover:bg-gray-100'
                   }`}
                 >
-                  {current.type === 'emergency' && <span className="mr-2">📞</span>}
+                  {current.type === 'emergency' && <Phone size={17} className="mr-2" aria-hidden="true" />}
                   <span className="text-center">{current.primaryButton.text}</span>
                 </a>
                 <a
                   href={current.secondaryButton.href}
-                  className="inline-flex items-center justify-center px-6 sm:px-8 py-3 sm:py-4 border-2 border-white text-white rounded-lg font-semibold text-base sm:text-lg transition-all duration-300 transform hover:scale-105 hover:bg-white hover:text-jalaramBlue"
+                  className="inline-flex items-center justify-center px-6 sm:px-8 py-3 sm:py-4 border-2 border-white/80 text-white rounded-lg font-semibold text-base sm:text-lg transition-all duration-300 transform hover:scale-105 hover:bg-white hover:text-jalaramBlue backdrop-blur-sm"
                 >
                   {current.secondaryButton.text}
                 </a>
@@ -126,9 +127,9 @@ export default function Hero(){
               {/* Features */}
               <div className="flex flex-wrap gap-3 sm:gap-4 lg:gap-6">
                 {current.features.map((feature, index) => (
-                  <div key={index} className="flex items-center gap-2 sm:gap-3 bg-white/20 backdrop-blur-sm rounded-full px-3 sm:px-4 py-2">
-                    <span className="text-lg sm:text-xl lg:text-2xl">{feature.icon}</span>
-                    <span className="font-medium text-sm sm:text-base">{feature.text}</span>
+                  <div key={index} className="flex items-center gap-2 sm:gap-3 bg-white/20 backdrop-blur-md rounded-full px-4 py-2 border border-white/20">
+                    <feature.icon size={20} className="shrink-0 text-white" aria-hidden="true" />
+                    <span className="font-medium text-sm sm:text-base text-white">{feature.text}</span>
                   </div>
                 ))}
               </div>

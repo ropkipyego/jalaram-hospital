@@ -3,8 +3,32 @@
 @tailwind utilities;
 
 /* Custom utilities */
+:root {
+  --font-body: 'DM Sans', sans-serif;
+  --font-display: 'Manrope', sans-serif;
+  --brand-blue: #0b57d0;
+  --brand-red: #d13030;
+}
+
 body {
   @apply bg-white text-gray-800;
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
 }
 
 /* Smooth scrolling for anchor links */
