@@ -1,203 +1,220 @@
-import React, { useState, useEffect } from 'react'
-import { Ambulance, Hospital, Phone, ShieldCheck, Siren, Stethoscope, Zap } from 'lucide-react'
 
-const slides = [
+import React from 'react'
+import {
+  Ambulance,
+  ArrowRight,
+  Clock,
+  Hospital,
+  Phone,
+  ShieldCheck,
+  Stethoscope,
+  Zap
+} from 'lucide-react'
+
+const features = [
   {
-    id: 1,
-    type: 'welcome',
-    backgroundImage: '/assets/surgery.jpg',
-    title: 'Expert Healthcare with Modern Technology',
-    subtitle: 'Jalaram Hospital (Saint Christopher Specialized Cure Hospital) — Nakuru',
-    description: 'Trusted 24-hour healthcare conveniently located on the Nakuru-Nairobi Highway, Hyrax. Comprehensive medical care from general medicine to specialized surgery, pediatrics, oncology, orthopedics, ENT, maternity, and modern diagnostics.',
-    primaryButton: { text: 'Book Appointment', href: '#book-appointment' },
-    secondaryButton: { text: 'Our Services', href: '#departments' },
-    features: [
-      { icon: Hospital, text: '12+ Specialized Clinics' },
-      { icon: Zap, text: 'Modern Imaging & Labs' },
-      { icon: ShieldCheck, text: 'SHA & Major Insurances' }
-    ]
+    icon: Clock,
+    title: '24/7 Emergency',
   },
   {
-    id: 2,
-    type: 'emergency',
-    backgroundImage: '/assets/emergency-hero.jpg',
-    title: '24-Hour Emergency & Critical Care',
-    subtitle: 'Always Open — Immediate Response When Seconds Count',
-    description: 'Round-the-clock emergency casualty, triage, ICU/HDU, and trauma care with seasoned medical clinicians and modern life-support equipment. Walk-ins welcome anytime at Hyrax, Nakuru.',
-    primaryButton: { text: 'Call Emergency: 0726 100 462', href: 'tel:+254726100462' },
-    secondaryButton: { text: 'Get Directions', href: '#contact' },
-    features: [
-      { icon: Siren, text: '24/7 Emergency Casualty' },
-      { icon: Ambulance, text: 'Immediate Medical Response' },
-      { icon: Stethoscope, text: 'Dedicated Critical Care Team' }
-    ]
-  }
+    icon: Stethoscope,
+    title: 'Specialized Care',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'SHA & Major Insurance',
+  },
 ]
 
-export default function Hero(){
-  const [currentSlide, setCurrentSlide] = useState(0)
-  const [isAutoPlaying, setIsAutoPlaying] = useState(true)
-
-  // Auto-advance slides
-  useEffect(() => {
-    if (!isAutoPlaying) return
-
-    const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % slides.length)
-    }, 10000) // Change slide every 10 seconds
-
-    return () => clearInterval(interval)
-  }, [isAutoPlaying])
-
-  const goToSlide = (index) => {
-    setCurrentSlide(index)
-    setIsAutoPlaying(false) // Stop auto-play when user manually navigates
-    setTimeout(() => setIsAutoPlaying(true), 20000) // Resume auto-play after 20 seconds
-
-  }
-
-  const nextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % slides.length)
-    setIsAutoPlaying(false)
-    setTimeout(() => setIsAutoPlaying(true), 10000)
-  }
-
-  const prevSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length)
-    setIsAutoPlaying(false)
-    setTimeout(() => setIsAutoPlaying(true), 100000)
-  }
-
-  const current = slides[currentSlide]
-
+export default function Hero() {
   return (
-    <section id="home" className="relative h-screen min-h-[500px] sm:min-h-[600px] overflow-hidden">
-      {/* Background Image with Overlay */}
-      <div className="absolute inset-0">
-        <img
-          src={current.backgroundImage}
-          alt={current.title}
-          className="w-full h-full object-cover transition-all duration-1500 ease-in-out"
-          onError={(e)=>{e.currentTarget.src='/assets/surgery.jpg'}}
-        />
-        <div className={`absolute inset-0 transition-all duration-1500 ${
-          current.type === 'emergency'
-            ? 'bg-gradient-to-r from-slate-950/90 via-red-950/80 to-slate-900/70'
-            : 'bg-gradient-to-r from-slate-950/90 via-jalaramBlue/85 to-slate-900/70'
-        }`}></div>
-      </div>
+    <section
+      id="home"
+      className="relative overflow-hidden bg-white"
+    >
+      <div className="max-w-7xl mx-auto px-6 sm:px-6 lg:px-8">
 
-      {/* Content */}
-      <div className="relative z-10 h-full flex items-center">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 w-full">
-          <div className="max-w-4xl">
-            {/* Slide Content */}
-            <div className="text-white animate-fadeInUp">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-tight mb-3 sm:mb-4 text-white drop-shadow-md">
-                {current.title}
-              </h1>
-              <h2 className="text-lg sm:text-xl md:text-2xl font-semibold mb-4 sm:mb-6 text-yellow-400">
-                {current.subtitle}
-              </h2>
-              <p className="text-base sm:text-lg md:text-xl mb-6 sm:mb-8 text-gray-100 max-w-3xl leading-relaxed">
-                {current.description}
-              </p>
 
-              {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-6 sm:mb-8">
-                <a
-                  href={current.primaryButton.href}
-                  className={`inline-flex items-center justify-center px-6 sm:px-8 py-3 sm:py-4 rounded-lg font-bold text-base sm:text-lg transition-all duration-300 transform hover:scale-105 shadow-xl ${
-                    current.type === 'emergency'
-                      ? 'bg-jalaramRed text-white hover:bg-red-700'
-                      : 'bg-white text-jalaramBlue hover:bg-gray-100'
-                  }`}
-                >
-                  {current.type === 'emergency' && <Phone size={17} className="mr-2" aria-hidden="true" />}
-                  <span className="text-center">{current.primaryButton.text}</span>
-                </a>
-                <a
-                  href={current.secondaryButton.href}
-                  className="inline-flex items-center justify-center px-6 sm:px-8 py-3 sm:py-4 border-2 border-white/80 text-white rounded-lg font-semibold text-base sm:text-lg transition-all duration-300 transform hover:scale-105 hover:bg-white hover:text-jalaramBlue backdrop-blur-sm"
-                >
-                  {current.secondaryButton.text}
-                </a>
-              </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center py-12 sm:py-16 lg:py-20">
 
-              {/* Features */}
-              <div className="flex flex-wrap gap-3 sm:gap-4 lg:gap-6">
-                {current.features.map((feature, index) => (
-                  <div key={index} className="flex items-center gap-2 sm:gap-3 bg-white/20 backdrop-blur-md rounded-full px-4 py-2 border border-white/20">
-                    <feature.icon size={20} className="shrink-0 text-white" aria-hidden="true" />
-                    <span className="font-medium text-sm sm:text-base text-white">{feature.text}</span>
+          {/* LEFT: HERO CONTENT */}
+          <div className="order-2 lg:order-1 max-w-2xl">
+
+            {/* Availability Badge */}
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-50 border border-green-100 mb-6">
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-600"></span>
+              </span>
+
+              <span className="text-sm font-semibold text-green-800">
+                Available 24 Hours, 7 Days a Week
+              </span>
+            </div>
+
+            {/* Heading */}
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold tracking-tight leading-[1.08] text-slate-900 mb-6">
+              Expert Healthcare.
+              <span className="block text-jalaramBlue mt-2">
+                Compassionate Care.
+              </span>
+              <span className="block text-jalaramRed">
+                Better Outcomes.
+              </span>
+            </h1>
+
+            {/* Subtitle */}
+            <h2 className="text-lg sm:text-xl font-semibold text-slate-700 mb-4">
+              Jalaram Hospital (Saint Christopher Specialized Cure Hospital)
+            </h2>
+
+            {/* Description */}
+            <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-xl">
+              Your health is our priority. Experience comprehensive
+              medical care, specialized treatment and modern diagnostics
+              delivered by a dedicated team of healthcare professionals
+              in Hyrax, Nakuru.
+            </p>
+
+            {/* Action Buttons */}
+            <div className="flex flex-col sm:flex-row gap-4 mb-10">
+
+              <a
+                href="#book-appointment"
+                className="group inline-flex items-center justify-center gap-3 px-7 py-4 rounded-xl bg-jalaramBlue text-white font-bold text-base shadow-lg shadow-blue-900/20 hover:bg-blue-900 hover:-translate-y-1 transition-all duration-300"
+              >
+                Book Appointment
+                <ArrowRight
+                  size={19}
+                  className="group-hover:translate-x-1 transition-transform"
+                />
+              </a>
+
+              <a
+                href="#departments"
+                className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl border-2 border-slate-200 text-slate-800 font-bold hover:border-jalaramBlue hover:text-jalaramBlue hover:bg-blue-50 transition-all duration-300"
+              >
+                Explore Our Services
+              </a>
+
+            </div>
+
+            {/* Trust Indicators */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-slate-200 pt-7">
+
+              {features.map((feature, index) => {
+                const Icon = feature.icon
+
+                return (
+                  <div
+                    key={index}
+                    className="flex items-center gap-3"
+                  >
+                    <div className="flex-shrink-0 w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center">
+                      <Icon
+                        size={21}
+                        className="text-jalaramBlue"
+                      />
+                    </div>
+
+                    <span className="text-sm font-semibold text-slate-700">
+                      {feature.title}
+                    </span>
                   </div>
-                ))}
-              </div>
+                )
+              })}
+
             </div>
           </div>
-        </div>
-      </div>
 
-      {/* Navigation Controls */}
-      <div className="absolute bottom-4 sm:bottom-8 left-1/2 transform -translate-x-1/2 z-20">
-        <div className="flex items-center gap-4">
-          {/* Slide Indicators */}
-          <div className="flex gap-2 sm:gap-3">
-            {slides.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => goToSlide(index)}
-                className={`w-2 h-2 sm:w-3 sm:h-3 rounded-full transition-all duration-300 ${
-                  index === currentSlide
-                    ? 'bg-white scale-125'
-                    : 'bg-white/50 hover:bg-white/75'
-                }`}
-                aria-label={`Go to slide ${index + 1}`}
+          {/* RIGHT: FIXED HERO IMAGE */}
+          <div className="order-1 lg:order-2 relative">
+
+            {/* Decorative Background */}
+            <div className="absolute -top-5 -right-5 w-40 h-40 bg-blue-100 rounded-full blur-3xl opacity-70"></div>
+            <div className="absolute -bottom-5 -left-5 w-40 h-40 bg-red-100 rounded-full blur-3xl opacity-60"></div>
+
+            {/* Main Image */}
+            <div className="relative rounded-3xl overflow-hidden shadow-2xl shadow-slate-900/15 border border-slate-100">
+
+              <img
+                src="/assets/surgery.jpg"
+                alt="Medical professionals providing specialized surgical care at Jalaram Hospital"
+                className="w-full h-[320px] sm:h-[420px] lg:h-[560px] object-cover object-center"
+                onError={(e) => {
+                  e.currentTarget.onerror = null
+                  e.currentTarget.src = '/assets/emergency-hero.jpg'
+                }}
               />
-            ))}
+
+              {/* Subtle Image Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent pointer-events-none"></div>
+
+              {/* Image Caption */}
+              <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
+
+                <div className="flex items-center gap-3 text-white">
+
+                  <div className="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center">
+                    <Hospital size={25} />
+                  </div>
+
+                  <div>
+                    <p className="font-bold text-lg sm:text-xl">
+                      Dedicated to Your Health
+                    </p>
+
+                    <p className="text-sm text-white/85">
+                      Professional care, every step of the way.
+                    </p>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+
+            {/* Floating Emergency Card */}
+            <a
+              href="tel:+254726100462"
+              className="absolute -bottom-6 left-4 sm:left-8 right-4 sm:right-auto sm:max-w-xs flex items-center gap-4 bg-white rounded-2xl p-4 shadow-xl border border-slate-100 hover:-translate-y-1 transition-transform duration-300"
+            >
+
+              <div className="w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center flex-shrink-0">
+                <Phone
+                  size={23}
+                  className="text-jalaramRed"
+                />
+              </div>
+
+              <div className="min-w-0">
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  Emergency Helpline
+                </p>
+
+                <p className="text-lg font-extrabold text-slate-900">
+                  0726 100 462
+                </p>
+              </div>
+
+              <ArrowRight
+                size={19}
+                className="ml-auto text-jalaramRed flex-shrink-0"
+              />
+
+            </a>
+
           </div>
+
         </div>
       </div>
 
-      {/* Arrow Navigation */}
-      <button
-        onClick={prevSlide}
-        className="absolute left-6 top-1/2 transform -translate-y-1/2 z-20 bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white p-3 rounded-full transition-all duration-300"
-        aria-label="Previous slide"
-      >
-        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-        </svg>
-      </button>
-
-      <button
-        onClick={nextSlide}
-        className="absolute right-6 top-1/2 transform -translate-y-1/2 z-20 bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white p-3 rounded-full transition-all duration-300"
-        aria-label="Next slide"
-      >
-        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-        </svg>
-      </button>
-
-      {/* Auto-play Indicator */}
-      <div className="absolute top-6 right-6 z-20">
-        <button
-          onClick={() => setIsAutoPlaying(!isAutoPlaying)}
-          className="bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white p-2 rounded-full transition-all duration-300"
-          aria-label={isAutoPlaying ? 'Pause slideshow' : 'Play slideshow'}
-        >
-          {isAutoPlaying ? (
-            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
-            </svg>
-          ) : (
-            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M8 5v14l11-7z"/>
-            </svg>
-          )}
-        </button>
+      {/* Bottom Brand Accent */}
+      <div className="flex h-1.5 w-full">
+        <div className="w-2/3 bg-jalaramBlue"></div>
+        <div className="w-1/3 bg-jalaramRed"></div>
       </div>
+
     </section>
   )
 }

@@ -100,7 +100,8 @@ export default function Header() {
         transition-all duration-500 ease-in-out
         ${
           isScrolled
-            ? 'bg-white/80 backdrop-blur-2xl border-b border-white/60 shadow-[0_8px_30px_rgba(15,55,100,0.08)] py-1.5'
+            ? 'bg-white/80 backdrop-blur-2xl border-b border-white/50 shadow-[0_8px_30px_rgba(15,55,100,0.08)] py-1.5'
+
             : 'bg-white/90 backdrop-blur-xl border-b border-gray-100/70 shadow-[0_4px_20px_rgba(15,55,100,0.04)] py-2'
         }
       `}
@@ -119,7 +120,7 @@ export default function Header() {
             src="/assets/jalaram-logo-bqckground.png"
             alt="Jalaram Hospital"
             className={`
-              w-20 h-20
+              w-full h-full
               sm:w-24 sm:h-24
               lg:w-28 lg:h-28
               object-contain
@@ -132,7 +133,7 @@ export default function Header() {
 
         {/* Desktop Navigation */}
         <nav
-          className="hidden lg:flex items-center gap-4 xl:gap-6 text-sm font-semibold text-gray-700"
+          className="hidden lg:flex items-center gap-4 xl:gap-6 text-lg font-semibold text-gray-700"
           aria-label="Main navigation"
         >
           {mainLinks.slice(0, 2).map((link) => (
@@ -179,14 +180,16 @@ export default function Header() {
               <div
                 className="
                   absolute top-full left-0 mt-3 w-80
-                  bg-white/85 backdrop-blur-2xl
+                  bg-white/90 backdrop-blur-2xl
+
                   rounded-2xl
-                  border border-white/80
+                  border border-white/100
                   shadow-[0_20px_60px_rgba(15,55,100,0.16)]
                   py-3 z-50
                   animate-in fade-in slide-in-from-top-2 duration-200
                 "
               >
+                {/*
                 <div className="px-5 py-3 border-b border-gray-100/80">
                   <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-jalaramBlue">
                     Our Healthcare Services
@@ -195,7 +198,7 @@ export default function Header() {
                   <p className="text-xs text-gray-500 mt-1">
                     Comprehensive care for every stage of life.
                   </p>
-                </div>
+                </div> */}
 
                 <div className="max-h-[380px] overflow-y-auto py-2 px-2">
                   {clinics.map((clinic) => (
@@ -260,9 +263,9 @@ export default function Header() {
             href="tel:+254726100462"
             className="
               flex items-center gap-2
-              px-3 py-2.5
-              text-xs font-bold text-jalaramRed
-              rounded-xl
+              px-6 py-4
+              text-lg font-bold text-jalaramRed
+              rounded-2xl
               bg-red-50/50
               hover:bg-red-50
               hover:shadow-[inset_2px_2px_5px_rgba(180,30,30,0.06)]
@@ -270,7 +273,7 @@ export default function Header() {
             "
             title="24/7 Emergency Line"
           >
-            <Phone size={16} aria-hidden="true" />
+            <Phone size={30} aria-hidden="true" />
             <span>0726 100 462</span>
           </a>
 

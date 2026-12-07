@@ -1,0 +1,359 @@
+
+/* =========================================
+   JALARAM MEDICAL MOTION BACKGROUND
+   ========================================= */
+
+.medical-background {
+  --medical-blue: #1769aa;
+  --medical-blue-dark: #104d80;
+  --medical-red: #d93643;
+  --medical-cyan: #53b8d8;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  min-height: 100%;
+  background: #f8fbff;
+}
+
+/* Background illustration layer */
+
+.medical-background__art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255,255,255,0.96),
+      rgba(237,247,255,0.94)
+    );
+}
+
+/* Actual page content */
+
+.medical-background__content {
+  position: relative;
+  z-index: 2;
+  min-height: inherit;
+}
+
+/* =========================================
+   GRADIENT GLOWS
+   ========================================= */
+
+.medical-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.medical-glow--blue {
+  width: 420px;
+  height: 420px;
+  top: -150px;
+  left: -100px;
+  background: rgba(23, 105, 170, 0.09);
+}
+
+.medical-glow--red {
+  width: 350px;
+  height: 350px;
+  right: -100px;
+  bottom: -100px;
+  background: rgba(217, 54, 67, 0.055);
+}
+
+.medical-glow--cyan {
+  width: 300px;
+  height: 300px;
+  left: 45%;
+  top: 40%;
+  background: rgba(83, 184, 216, 0.08);
+}
+
+/* =========================================
+   MEDICAL GRID
+   ========================================= */
+
+.medical-grid {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(rgba(23, 105, 170, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 105, 170, 0.025) 1px, transparent 1px);
+
+  background-size: 48px 48px;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 20%,
+    black 80%,
+    transparent
+  );
+}
+
+/* =========================================
+   ECG LINE
+   ========================================= */
+
+.medical-ecg {
+  position: absolute;
+  width: 100%;
+  height: 150px;
+  top: 38%;
+  left: 0;
+
+  color: rgba(23, 105, 170, 0.055);
+
+  opacity: 0.7;
+  animation: medical-ecg-pulse 8s ease-in-out infinite;
+}
+
+/* =========================================
+   MEDICAL ICONS
+   ========================================= */
+
+.medical-icons-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.medical-float {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+
+  width: var(--size);
+  height: var(--size);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--medical-blue);
+
+  opacity: 0.24;
+
+  translate: var(--move-x, 0px) var(--move-y, 0px);
+
+  animation:
+    medical-float var(--duration) ease-in-out var(--delay) infinite;
+
+  will-change: transform;
+  transition: translate 250ms ease;
+}
+
+.medical-float__inner {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition:
+    transform 300ms ease,
+    color 300ms ease,
+    background 300ms ease;
+
+  border-radius: 16px;
+}
+
+/* Outlined illustrations */
+
+.medical-float--outline {
+  color: var(--medical-blue);
+}
+
+.medical-float--outline .medical-float__inner {
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(23, 105, 170, 0.13);
+}
+
+/* Soft filled-style illustrations */
+
+.medical-float--filled {
+  color: var(--medical-red);
+}
+
+.medical-float--filled .medical-float__inner {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(23, 105, 170, 0.09);
+
+  box-shadow:
+    0 8px 25px rgba(23, 105, 170, 0.055),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Alternating blue and red highlights */
+
+.medical-float:nth-child(3n) {
+  color: var(--medical-cyan);
+}
+
+.medical-float:nth-child(5n) {
+  color: var(--medical-red);
+}
+
+/* Hover feedback for mouse users */
+
+@media (hover: hover) and (pointer: fine) {
+  .medical-float:hover {
+    opacity: 0.65;
+  }
+
+  .medical-float:hover .medical-float__inner {
+    transform: scale(1.15) rotate(8deg);
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 8px 25px rgba(23, 105, 170, 0.12);
+  }
+}
+
+/* =========================================
+   FLOATING ANIMATION
+   ========================================= */
+
+@keyframes medical-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-5deg);
+  }
+
+  25% {
+    transform: translate3d(0, -13px, 0) rotate(2deg);
+  }
+
+  50% {
+    transform: translate3d(0, 5px, 0) rotate(7deg);
+  }
+
+  75% {
+    transform: translate3d(0, -8px, 0) rotate(-2deg);
+  }
+}
+
+/* =========================================
+   PARTICLES
+   ========================================= */
+
+.medical-particle {
+  position: absolute;
+
+  left: var(--particle-x);
+  top: var(--particle-y);
+
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+
+  background: var(--medical-blue);
+  opacity: 0.2;
+
+  animation:
+    medical-particle-float
+    var(--particle-duration)
+    ease-in-out
+    var(--particle-delay)
+    infinite;
+}
+
+.medical-particle:nth-child(3n) {
+  background: var(--medical-red);
+}
+
+.medical-particle:nth-child(4n) {
+  width: 3px;
+  height: 3px;
+}
+
+@keyframes medical-particle-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.12;
+  }
+
+  50% {
+    transform: translate3d(12px, -25px, 0);
+    opacity: 0.4;
+  }
+}
+
+/* =========================================
+   ECG ANIMATION
+   ========================================= */
+
+@keyframes medical-ecg-pulse {
+  0%, 100% {
+    opacity: 0.35;
+    transform: translateX(0);
+  }
+
+  50% {
+    opacity: 0.8;
+    transform: translateX(12px);
+  }
+}
+
+/* =========================================
+   MOBILE OPTIMIZATION
+   ========================================= */
+
+@media (max-width: 768px) {
+  .medical-float {
+    opacity: 0.15;
+  }
+
+  .medical-float:nth-child(even) {
+    display: none;
+  }
+
+  .medical-glow {
+    filter: blur(55px);
+  }
+
+  .medical-glow--blue {
+    width: 250px;
+    height: 250px;
+  }
+
+  .medical-glow--red {
+    width: 220px;
+    height: 220px;
+  }
+
+  .medical-ecg {
+    opacity: 0.35;
+  }
+
+  .medical-grid {
+    background-size: 36px 36px;
+  }
+
+  .medical-particle {
+    opacity: 0.12;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .medical-float,
+  .medical-particle,
+  .medical-ecg {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .medical-float {
+    translate: none !important;
+  }
+}

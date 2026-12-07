@@ -1,7 +1,10 @@
 import React, { useEffect } from 'react'
 import SkipNavigation from '../components/SkipNavigation'
-import TopBar from '../components/TopBar'
+/*import TopBar from '../components/TopBar'*/
 import Header from '../components/Header'
+import MedicalBackground from '../components/MedicalBackground'
+
+
 import Hero from '../components/Hero'
 import About from '../components/About'
 import Departments from '../components/Departments'
@@ -26,8 +29,9 @@ export default function HomePage() {
   return (
     <div className="min-h-screen flex flex-col">
       <SkipNavigation />
-      <TopBar />
+      {/* <TopBar /> */}
       <Header />
+      <MedicalBackground />
       <main id="main-content" className="flex-grow">
         <Hero />
         <About />
