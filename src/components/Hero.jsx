@@ -1,54 +1,38 @@
-
 import React from 'react'
 import {
-  Ambulance,
   ArrowRight,
   Clock,
   Hospital,
   Phone,
   ShieldCheck,
   Stethoscope,
-  Zap
 } from 'lucide-react'
 
+// Trust signals shown beneath the primary calls to action.
 const features = [
-  {
-    icon: Clock,
-    title: '24/7 Emergency',
-  },
-  {
-    icon: Stethoscope,
-    title: 'Specialized Care',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'SHA & Major Insurance',
-  },
+  { icon: Clock, title: '24/7 Emergency' },
+  { icon: Stethoscope, title: 'Specialized Care' },
+  { icon: ShieldCheck, title: 'SHA & Major Insurance' },
 ]
 
 export default function Hero() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden"
-
+      className="relative w-full overflow-hidden bg-white/80 backdrop-blur-[1px]"
+      aria-labelledby="home-heading"
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-6 lg:px-8">
-        
-
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center py-12 sm:py-16 lg:py-10">
-
-          {/* LEFT: HERO CONTENT */}
-          <div className="order-2 lg:order-1 max-w-2xl">
-
-            {/* Availability Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-50 border border-green-100 mb-6">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-600"></span>
+      {/* The two-column grid spans the viewport; only the text column is padded. */}
+      <div className="grid w-full grid-cols-1 items-stretch lg:grid-cols-2">
+        {/* Text content appears after the image on mobile and beside it on desktop. */}
+        <div className="order-2 flex items-center py-12 pl-6 pr-6 sm:py-16 sm:pl-10 lg:order-1 lg:py-20 lg:pl-[max(2.5rem,calc((100vw-1440px)/2))] lg:pr-12 xl:pr-16">
+          <div className="w-full max-w-2xl">
+            {/* Availability badge makes the hospital's 24-hour service immediately clear. */}
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-green-100 bg-green-50 px-4 py-2">
+              <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-50" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-600" />
               </span>
-
               <span className="text-sm font-semibold text-green-800">
                 Available 24 Hours, 7 Days a Week
               </span>
@@ -56,79 +40,56 @@ export default function Hero() {
 
             {/* Heading */}
             <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold tracking-tight leading-[1.08] text-slate-900 mb-6">
-              Healing Hands.
+              Expert Healthcare.
               <span className="block text-jalaramBlue mt-2">
-                Caring Hearts.
+                Compassionate Care.
               </span>
-              <span>
-                H
+              <span className="block text-jalaramRed">
+                Better Outcomes.
               </span>
-              
             </h1>
 
             {/* Subtitle */}
             <h2 className="text-lg sm:text-xl font-semibold text-slate-700 mb-4">
-              Jalaram St Christopher Hospital, Nakuru
+              Jalaram Saint Christopher Hospital
             </h2>
 
-            {/* Description */}
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-xl">
-              Your health is our priority. Experience comprehensive
-              medical care, specialized treatment and modern diagnostics
-              delivered by a dedicated team of healthcare professionals
-              in Hyrax, Nakuru.
+            <p className="mb-8 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+              Your health is our priority. Experience comprehensive medical care,
+              specialized treatment and modern diagnostics delivered by a dedicated
+              team of healthcare professionals in Hyrax, Nakuru.
             </p>
 
-            {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 mb-10">
-
+            {/* Primary actions lead to appointment booking and the departments section. */}
+            <div className="mb-10 flex flex-col gap-4 sm:flex-row">
               <a
                 href="#book-appointment"
-                className="group inline-flex items-center justify-center gap-3 px-7 py-4 rounded-xl bg-jalaramBlue text-white font-bold text-base shadow-lg shadow-blue-900/20 hover:bg-blue-900 hover:-translate-y-1 transition-all duration-300"
+                className="group inline-flex items-center justify-center gap-3 rounded-xl bg-jalaramBlue px-7 py-4 text-base font-bold text-white shadow-lg shadow-blue-900/20 transition-all duration-300 hover:-translate-y-1 hover:bg-blue-900"
               >
                 Book Appointment
-                <ArrowRight
-                  size={19}
-                  className="group-hover:translate-x-1 transition-transform"
-                />
+                <ArrowRight size={19} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </a>
-
               <a
                 href="#departments"
-                className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl border-2 border-slate-200 text-slate-800 font-bold hover:border-jalaramBlue hover:text-jalaramBlue hover:bg-blue-50 transition-all duration-300"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-slate-200 px-7 py-4 font-bold text-slate-800 transition-all duration-300 hover:border-jalaramBlue hover:bg-blue-50 hover:text-jalaramBlue"
               >
                 Explore Our Services
               </a>
-
             </div>
 
-            {/* Trust Indicators */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-slate-200 pt-7">
-
-              {features.map((feature, index) => {
-                const Icon = feature.icon
-
-                return (
-                  <div
-                    key={index}
-                    className="flex items-center gap-3"
-                  >
-                    <div className="flex-shrink-0 w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center">
-                      <Icon
-                        size={21}
-                        className="text-jalaramBlue"
-                      />
-                    </div>
-
-                    <span className="text-sm font-semibold text-slate-700">
-                      {feature.title}
-                    </span>
+            {/* Reusable trust indicators keep service assurances aligned in a grid. */}
+            <div className="grid grid-cols-1 gap-4 border-t border-slate-200 pt-7 sm:grid-cols-3">
+              {features.map(({ icon: Icon, title }) => (
+                <div key={title} className="flex items-center gap-3">
+                  <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-blue-50">
+                    <Icon size={21} className="text-jalaramBlue" aria-hidden="true" />
                   </div>
-                )
-              })}
-
+                  <span className="text-sm font-semibold text-slate-700">{title}</span>
+                </div>
+              ))}
             </div>
           </div>
+        </div>
 
           {/* RIGHT: FIXED HERO IMAGE */}
           <div className="order-1 lg:order-2 relative">
@@ -141,23 +102,23 @@ export default function Hero() {
             <div className="relative rounded-3xl overflow-hidden shadow-2xl shadow-slate-900/15 border border-slate-100">
 
               <img
-                src="/assets/reception.jpg"
+                src="/assets/surgery.jpg"
                 alt="Medical professionals providing specialized surgical care at Jalaram Hospital"
                 className="w-full h-[320px] sm:h-[420px] lg:h-[560px] object-cover object-center"
                 onError={(e) => {
                   e.currentTarget.onerror = null
-                  e.currentTarget.src = '/assets/reception.jpg'
+                  e.currentTarget.src = '/assets/emergency-hero.jpg'
                 }}
               />
 
-              {/* Subtle Image Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent pointer-events-none"></div>
+          {/* Gradient preserves readable contrast for the image caption. */}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent" />
 
               {/* Image Caption */}
               <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
 
                 <div className="flex items-center gap-3 text-white">
-{/*
+
                   <div className="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center">
                     <Hospital size={25} />
                   </div>
@@ -170,54 +131,36 @@ export default function Hero() {
                     <p className="text-sm text-white/85">
                       Professional care, every step of the way.
                     </p>
-                  </div>*/}
+                  </div>
 
                 </div>
               </div>
-
             </div>
-
-            {/* Floating Emergency Card */}
-            <a
-              href="tel:+254726100462"
-              className="absolute -bottom-6 left-4 sm:left-8 right-4 sm:right-auto sm:max-w-xs flex items-center gap-4 bg-white rounded-2xl p-4 shadow-xl border border-slate-100 hover:-translate-y-1 transition-transform duration-300"
-            >
-
-              <div className="w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center flex-shrink-0">
-                <Phone
-                  size={23}
-                  className="text-jalaramRed"
-                />
-              </div>
-
-              <div className="min-w-0">
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                  Emergency Helpline
-                </p>
-
-                <p className="text-lg font-extrabold text-slate-900">
-                  0726 100 462
-                </p>
-              </div>
-
-              <ArrowRight
-                size={19}
-                className="ml-auto text-jalaramRed flex-shrink-0"
-              />
-
-            </a>
-
           </div>
 
+          {/* Emergency number remains prominent and directly callable. */}
+          <a
+            href="tel:+254726100462"
+            className="absolute bottom-5 left-4 right-4 flex items-center gap-4 rounded-2xl border border-white/60 bg-white/90 p-4 shadow-xl backdrop-blur-xl transition-transform duration-300 hover:-translate-y-1 sm:bottom-8 sm:left-8 sm:right-auto sm:max-w-xs"
+            aria-label="Call Jalaram Hospital emergency helpline on 0726 100 462"
+          >
+            <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-red-50">
+              <Phone size={23} className="text-jalaramRed" aria-hidden="true" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Emergency Helpline</p>
+              <p className="text-lg font-extrabold text-slate-900">0726 100 462</p>
+            </div>
+            <ArrowRight size={19} className="ml-auto flex-shrink-0 text-jalaramRed" aria-hidden="true" />
+          </a>
         </div>
       </div>
 
-      {/* Bottom Brand Accent */}
-      <div className="flex h-1.5 w-full">
-        <div className="w-2/3 bg-jalaramBlue"></div>
-        <div className="w-1/3 bg-jalaramRed"></div>
+      {/* Blue and red brand stripe finishes the full-width hero section. */}
+      <div className="flex h-1.5 w-full" aria-hidden="true">
+        <div className="w-2/3 bg-jalaramBlue" />
+        <div className="w-1/3 bg-jalaramRed" />
       </div>
-
     </section>
   )
 }

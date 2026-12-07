@@ -22,6 +22,7 @@ import {
 
 import { navigateTo } from './Router'
 
+// Central navigation data keeps desktop and mobile menus consistent.
 const clinics = [
   { name: 'Physician Clinic', path: '/physician-clinic', icon: Stethoscope },
   { name: 'Pediatrics Clinic', path: '/pediatrics-clinic', icon: Baby },
@@ -48,29 +49,21 @@ const mainLinks = [
 
 export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const [isScrolled, setIsScrolled] = useState(false)
   const [showClinicsDropdown, setShowClinicsDropdown] = useState(false)
 
   const dropdownTimeout = useRef(null)
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 30)
-    }
-
-    window.addEventListener('scroll', handleScroll, { passive: true })
-
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
+  // Clear a pending dropdown-close timer when the header unmounts.
   useEffect(() => {
     return () => clearTimeout(dropdownTimeout.current)
   }, [])
 
+  // Close the mobile drawer after a navigation action is selected.
   const closeMobileMenu = () => {
     setIsMobileMenuOpen(false)
   }
 
+  // Keep all internal navigation routed through the app's router helper.
   const goTo = (path) => {
     navigateTo(path)
     closeMobileMenu()
@@ -94,22 +87,12 @@ export default function Header() {
   }
 
   return (
-    <header
-      className={`
-        sticky top-0 z-50 w-full
-        transition-all duration-500 ease-in-out
-        ${
-          isScrolled
-            ? 'bg-white/80 backdrop-blur-2xl border-b border-white/50 shadow-[0_8px_30px_rgba(15,55,100,0.08)] py-1.5'
-
-            : 'bg-white/90 backdrop-blur-xl border-b border-gray-100/70 shadow-[0_4px_20px_rgba(15,55,100,0.04)] py-2'
-        }
-      `}
-    >
+    <header className="relative w-full bg-transparent">
+      {/* HomePage owns sticky positioning and the shared glassmorphism surface. */}
       {/* Main Header */}
       <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 flex items-center justify-between gap-3">
 
-        {/* Hospital Logo */}
+        {/* Hospital logo links back to the homepage. */}
         <button
           type="button"
           onClick={() => goTo('/')}
@@ -120,9 +103,9 @@ export default function Header() {
             src="/assets/jalaram-logo-bqckground.png"
             alt="Jalaram Hospital"
             className={`
-              w-full h-full
-              sm:w-24 sm:h-24
-              lg:w-28 lg:h-28
+              h-16 w-16
+              sm:h-20 sm:w-20
+              lg:h-24 lg:w-24
               object-contain
               transition-all duration-500
               group-hover:scale-105
@@ -131,7 +114,7 @@ export default function Header() {
           />
         </button>
 
-        {/* Desktop Navigation */}
+        {/* Desktop navigation is shown at the large breakpoint and above. */}
         <nav
           className="hidden lg:flex items-center gap-4 xl:gap-6 text-lg font-semibold text-gray-697"
           aria-label="Main navigation"
@@ -255,7 +238,7 @@ export default function Header() {
           ))}
         </nav>
 
-        {/* Desktop Actions */}
+        {/* Desktop-only emergency, appointment and staff shortcuts. */}
         <div className="hidden lg:flex items-center gap-2 xl:gap-3 flex-shrink-0">
 
           {/* Emergency Contact */}
@@ -322,7 +305,7 @@ export default function Header() {
           </button>
         </div>
 
-        {/* Mobile Actions */}
+        {/* Compact actions and menu toggle for smaller screens. */}
         <div className="lg:hidden flex items-center gap-2">
 
           <a
@@ -371,7 +354,7 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Mobile Navigation */}
+      {/* Mobile navigation drawer; selecting an item closes it. */}
       {isMobileMenuOpen && (
         <nav
           className="
