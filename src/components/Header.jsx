@@ -90,7 +90,7 @@ export default function Header() {
     <header className="relative w-full bg-transparent">
       {/* HomePage owns sticky positioning and the shared glassmorphism surface. */}
       {/* Main Header */}
-      <div className="mx-auto flex min-h-[76px] w-full max-w-[1760px] items-center justify-between gap-3 px-4 sm:min-h-[84px] sm:px-6 lg:px-8 xl:min-h-[88px] xl:px-10 2xl:px-12">
+      <div className="mx-auto flex min-h-[84px] w-full max-w-[1760px] items-center justify-between gap-3 px-4 sm:min-h-[92px] sm:px-6 lg:px-8 xl:min-h-[104px] xl:px-10 2xl:px-12">
 
         {/* Hospital logo links back to the homepage. */}
         <button
@@ -104,9 +104,8 @@ export default function Header() {
             alt="Jalaram Hospital"
             className={`
               h-14 w-14
-
               sm:h-16 sm:w-16
-              xl:h-[86px] xl:w-[86px]
+              xl:h-[76px] xl:w-[76px]
               object-contain
               transition-all duration-500
               group-hover:scale-105
