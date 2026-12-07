@@ -22,10 +22,10 @@ export default function Hero() {
             </div>
             <h1 id="home-heading" className="mb-6 text-[2.55rem] font-extrabold leading-[1.06] tracking-[-0.045em] text-slate-950 sm:text-5xl lg:text-[3.45rem] xl:text-[4rem]">
               Expert Healthcare.
-              <span className="mt-2 block text-jalaramBlue">Compassionate Care.</span>
-              <span className="mt-2 block text-jalaramRed">Better Outcomes.</span>
+              <span className="mt-2 block text-jalaramBlue">Healing Hands,</span>
+              <span className="mt-2 block text-jalaramRed">Caring Hearts.</span>
             </h1>
-            <h2 className="mb-4 text-lg font-bold text-slate-700 sm:text-xl">Jalaram Saint Christopher Specialized Cure Hospital</h2>
+            <h2 className="mb-4 text-lg font-bold text-slate-700 sm:text-xl">Jalaram St. Christopher Hospital</h2>
             <p className="mb-8 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">
               Your health is our priority. Experience comprehensive medical care, specialized treatment and modern diagnostics delivered by a dedicated team of healthcare professionals in Hyrax, Nakuru.
             </p>
@@ -49,9 +49,9 @@ export default function Hero() {
             </div>
           </div>
         </div>
-        <div className="relative order-2 min-h-[390px] overflow-hidden bg-slate-200 sm:min-h-[500px] lg:min-h-full">
-          <img src="/assets/surgery.jpg" alt="Medical professionals providing specialized surgical care at Jalaram Hospital" className="absolute inset-0 h-full w-full object-cover object-center" fetchPriority="high"
-            onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = '/assets/emergency-hero.jpg' }}
+        <div className="relative order-2 min-h-[390px] overflow-hidden bg-slate-200 sm:min-h-[500px] lg:min-h-[680px]">
+          <img src="/assets/reception.jpg" alt="Medical professionals providing specialized surgical care at Jalaram Hospital" className="absolute inset-0 h-full w-full object-cover object-center" fetchPriority="high"
+            onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = '/assets/reception.jpg' }}
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/5 to-transparent" />
           <div className="absolute bottom-24 left-5 right-5 flex items-center gap-3 text-white sm:bottom-28 sm:left-8 sm:right-8 lg:left-10">

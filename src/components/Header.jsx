@@ -96,7 +96,7 @@ export default function Header() {
         <button
           type="button"
           onClick={() => goTo('/')}
-          className="flex items-center justify-center cursor-pointer group flex-shrink-0 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-jalaramBlue"
+          className="flex items-center justify-center cursor-pointer group flex-shrink-0 rounded-4xl focus:outline-none focus-visible:ring-2 focus-visible:ring-jalaramBlue"
           aria-label="Jalaram Hospital home"
         >
           <img
@@ -104,8 +104,9 @@ export default function Header() {
             alt="Jalaram Hospital"
             className={`
               h-14 w-14
+
               sm:h-16 sm:w-16
-              xl:h-[76px] xl:w-[76px]
+              xl:h-[86px] xl:w-[86px]
               object-contain
               transition-all duration-500
               group-hover:scale-105
@@ -116,7 +117,7 @@ export default function Header() {
 
         {/* Desktop navigation is shown at the large breakpoint and above. */}
         <nav
-          className="hidden xl:flex items-center gap-3 2xl:gap-5 text-sm 2xl:text-[15px] font-semibold text-slate-700 whitespace-nowrap"
+          className="hidden xl:flex items-center gap-3 2xl:gap-5 text-sm 2xl:text-[17px] font-semibold text-slate-700 whitespace-nowrap"
           aria-label="Main navigation"
         >
           {mainLinks.slice(0, 2).map((link) => (
