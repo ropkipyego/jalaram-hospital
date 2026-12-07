@@ -30,12 +30,14 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-white"
+      className="relative overflow-hidden"
+
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-6 lg:px-8">
+        
 
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center py-12 sm:py-16 lg:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center py-12 sm:py-16 lg:py-10">
 
           {/* LEFT: HERO CONTENT */}
           <div className="order-2 lg:order-1 max-w-2xl">
@@ -65,7 +67,7 @@ export default function Hero() {
 
             {/* Subtitle */}
             <h2 className="text-lg sm:text-xl font-semibold text-slate-700 mb-4">
-              Jalaram Hospital (Saint Christopher Specialized Cure Hospital)
+              Jalaram Saint Christopher Hospital
             </h2>
 
             {/* Description */}
