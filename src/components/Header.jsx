@@ -133,7 +133,7 @@ export default function Header() {
 
         {/* Desktop Navigation */}
         <nav
-          className="hidden lg:flex items-center gap-4 xl:gap-6 text-lg font-semibold text-gray-700"
+          className="hidden lg:flex items-center gap-4 xl:gap-6 text-lg font-semibold text-gray-697"
           aria-label="Main navigation"
         >
           {mainLinks.slice(0, 2).map((link) => (

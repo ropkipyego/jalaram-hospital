@@ -56,18 +56,19 @@ export default function Hero() {
 
             {/* Heading */}
             <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold tracking-tight leading-[1.08] text-slate-900 mb-6">
-              Expert Healthcare.
+              Healing Hands.
               <span className="block text-jalaramBlue mt-2">
-                Compassionate Care.
+                Caring Hearts.
               </span>
-              <span className="block text-jalaramRed">
-                Better Outcomes.
+              <span>
+                H
               </span>
+              
             </h1>
 
             {/* Subtitle */}
             <h2 className="text-lg sm:text-xl font-semibold text-slate-700 mb-4">
-              Jalaram Saint Christopher Hospital
+              Jalaram St Christopher Hospital, Nakuru
             </h2>
 
             {/* Description */}
@@ -140,12 +141,12 @@ export default function Hero() {
             <div className="relative rounded-3xl overflow-hidden shadow-2xl shadow-slate-900/15 border border-slate-100">
 
               <img
-                src="/assets/surgery.jpg"
+                src="/assets/reception.jpg"
                 alt="Medical professionals providing specialized surgical care at Jalaram Hospital"
                 className="w-full h-[320px] sm:h-[420px] lg:h-[560px] object-cover object-center"
                 onError={(e) => {
                   e.currentTarget.onerror = null
-                  e.currentTarget.src = '/assets/emergency-hero.jpg'
+                  e.currentTarget.src = '/assets/reception.jpg'
                 }}
               />
 
@@ -156,7 +157,7 @@ export default function Hero() {
               <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
 
                 <div className="flex items-center gap-3 text-white">
-
+{/*
                   <div className="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center">
                     <Hospital size={25} />
                   </div>
@@ -169,7 +170,7 @@ export default function Hero() {
                     <p className="text-sm text-white/85">
                       Professional care, every step of the way.
                     </p>
-                  </div>
+                  </div>*/}
 
                 </div>
               </div>
