@@ -154,7 +154,7 @@ export default function Hero() {
             <ArrowRight size={19} className="ml-auto flex-shrink-0 text-jalaramRed" aria-hidden="true" />
           </a>
         </div>
-      </div>
+      
 
       {/* Blue and red brand stripe finishes the full-width hero section. */}
       <div className="flex h-1.5 w-full" aria-hidden="true">
