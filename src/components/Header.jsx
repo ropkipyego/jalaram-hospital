@@ -90,7 +90,7 @@ export default function Header() {
     <header className="relative w-full bg-transparent">
       {/* HomePage owns sticky positioning and the shared glassmorphism surface. */}
       {/* Main Header */}
-      <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 flex items-center justify-between gap-3">
+      <div className="mx-auto flex min-h-[76px] w-full max-w-[1760px] items-center justify-between gap-3 px-4 sm:min-h-[84px] sm:px-6 lg:px-8 xl:min-h-[88px] xl:px-10 2xl:px-12">
 
         {/* Hospital logo links back to the homepage. */}
         <button
@@ -103,9 +103,9 @@ export default function Header() {
             src="/assets/jalaram-logo-bqckground.png"
             alt="Jalaram Hospital"
             className={`
-              h-16 w-16
-              sm:h-20 sm:w-20
-              lg:h-24 lg:w-24
+              h-14 w-14
+              sm:h-16 sm:w-16
+              xl:h-[76px] xl:w-[76px]
               object-contain
               transition-all duration-500
               group-hover:scale-105
@@ -116,7 +116,7 @@ export default function Header() {
 
         {/* Desktop navigation is shown at the large breakpoint and above. */}
         <nav
-          className="hidden lg:flex items-center gap-4 xl:gap-6 text-lg font-semibold text-gray-697"
+          className="hidden xl:flex items-center gap-3 2xl:gap-5 text-sm 2xl:text-[15px] font-semibold text-slate-700 whitespace-nowrap"
           aria-label="Main navigation"
         >
           {mainLinks.slice(0, 2).map((link) => (
@@ -239,15 +239,15 @@ export default function Header() {
         </nav>
 
         {/* Desktop-only emergency, appointment and staff shortcuts. */}
-        <div className="hidden lg:flex items-center gap-2 xl:gap-3 flex-shrink-0">
+        <div className="hidden xl:flex items-center gap-2 flex-shrink-0">
 
           {/* Emergency Contact */}
           <a
             href="tel:+254726100462"
             className="
               flex items-center gap-2
-              px-6 py-4
-              text-lg font-bold text-jalaramRed
+              px-3 py-2.5
+              text-sm font-bold text-jalaramRed
               rounded-2xl
               bg-red-50/50
               hover:bg-red-50
@@ -256,7 +256,7 @@ export default function Header() {
             "
             title="24/7 Emergency Line"
           >
-            <Phone size={30} aria-hidden="true" />
+            <Phone size={19} aria-hidden="true" />
             <span>0726 100 462</span>
           </a>
 
@@ -266,11 +266,11 @@ export default function Header() {
             onClick={bookAppointment}
             className="
               flex items-center
-              px-4 xl:px-5 py-3
+              px-3 2xl:px-4 py-3
               rounded-xl
               bg-jalaramBlue
               hover:bg-jalaramBlue/90
-              text-white text-xs xl:text-sm font-bold
+              text-white text-xs font-bold
               shadow-[0_5px_15px_rgba(0,70,150,0.20)]
               hover:shadow-[0_8px_22px_rgba(0,70,150,0.28)]
               hover:-translate-y-0.5
@@ -306,7 +306,7 @@ export default function Header() {
         </div>
 
         {/* Compact actions and menu toggle for smaller screens. */}
-        <div className="lg:hidden flex items-center gap-2">
+        <div className="xl:hidden flex items-center gap-2">
 
           <a
             href="tel:+254726100462"
@@ -358,7 +358,7 @@ export default function Header() {
       {isMobileMenuOpen && (
         <nav
           className="
-            lg:hidden
+            xl:hidden
             bg-white/95 backdrop-blur-2xl
             border-t border-gray-100
             shadow-[0_15px_35px_rgba(15,55,100,0.10)]
