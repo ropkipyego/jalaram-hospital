@@ -19,7 +19,7 @@ export default function AboutPage() {
               src="/assets/hospital-about-hero.jpg" 
               alt="Jalaram Hospital - About Us" 
               className="w-full h-full object-cover"
-              onError={(e)=>{e.currentTarget.src='/assets/hospital-about-hero.jpg'}}
+              onError={(e)=>{e.currentTarget.src='/assets/main.jpeg'}}
             
             />
             <div className="absolute inset-0 bg-gradient-to-r from-jalaramBlue/80 via-jalaramBlue/60 to-jalaramRed/40"></div>
@@ -29,7 +29,8 @@ export default function AboutPage() {
               <div className="max-w-3xl">
                 <h1 className="text-4xl md:text-5xl font-bold mb-4">About Jalaram Hospital</h1>
                 <p className="text-xl mb-8 opacity-90">
-                  Saint Christopher Specialized Cure Hospital - Providing exceptional healthcare services with modern technology and compassionate care since our establishment.
+                  Jalaram St. Christopher Hospital - Providing exceptional healthcare services with modern technology and compassionate care since our establishment.
+
                 </p>
               </div>
             </div>
@@ -43,7 +44,7 @@ export default function AboutPage() {
               <div>
                 <h2 className="text-3xl font-bold text-jalaramBlue mb-6">Our Story</h2>
                 <p className="text-gray-700 mb-6 leading-relaxed">
-                  Jalaram Hospital - Saint Christopher Specialized Cure Hospital was established with a vision to provide world-class healthcare services to the community of Nakuru and surrounding regions. Located strategically on the Nakuru-Nairobi Highway in Hyrax, we have been serving patients with dedication and excellence.
+                  Jalaram St. Christopher Hospital was established with a vision to provide world-class healthcare services to the community of Nakuru and surrounding regions. Located strategically on the Nakuru-Nairobi Highway in Hyrax, we have been serving patients with dedication and excellence.
                 </p>
                 <p className="text-gray-700 mb-6 leading-relaxed">
                   Our hospital combines modern medical technology with compassionate care, ensuring that every patient receives personalized treatment in a comfortable and safe environment. We believe in treating not just the illness, but the whole person.
@@ -61,10 +62,10 @@ export default function AboutPage() {
               </div>
               <div className="bg-gray-50 rounded-2xl p-8">
                 <img 
-                  src="/assets/hospital-building.jpg" 
+                  src="/assets/main.jpeg" 
                   alt="Jalaram Hospital Building" 
                   className="w-full h-64 object-cover rounded-lg mb-6"
-                  onError={(e)=>{e.currentTarget.src='/assets/hospital-about-hero.jpg'}}
+                  onError={(e)=>{e.currentTarget.src='/assets/main.jpeg'}}
                 />
                 <h3 className="text-xl font-semibold text-jalaramBlue mb-3">Modern Healthcare Facility</h3>
                 <p className="text-gray-600 text-sm">
@@ -162,7 +163,7 @@ export default function AboutPage() {
                     onError={(e)=>{e.currentTarget.src='/assets/doctor-placeholder.jpg'}}
                   />
                 </div>
-                <h3 className="text-xl font-bold text-jalaramBlue mb-1">Dr. Rajesh Patel</h3>
+                <h3 className="text-xl font-bold text-jalaramBlue mb-1">Dr. Mostafa Ali</h3>
                 <p className="text-jalaramRed font-semibold text-sm mb-2">Medical Director</p>
                 <p className="text-sm text-gray-600">Leading our multidisciplinary clinical team with extensive healthcare management experience.</p>
               </div>
@@ -190,7 +191,7 @@ export default function AboutPage() {
                     onError={(e)=>{e.currentTarget.src='/assets/doctor-placeholder.jpg'}}
                   />
                 </div>
-                <h3 className="text-xl font-bold text-jalaramBlue mb-1">Mr. James Kiprotich</h3>
+                <h3 className="text-xl font-bold text-jalaramBlue mb-1">Mrs. Lamya Abdullah</h3>
                 <p className="text-jalaramRed font-semibold text-sm mb-2">Hospital Administrator</p>
                 <p className="text-sm text-gray-600">Overseeing patient operations, SHA insurance coordination, and community relations.</p>
               </div>

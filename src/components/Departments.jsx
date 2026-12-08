@@ -31,7 +31,8 @@ export const departments = [
     desc: 'Specialized care for bone, joint, and musculoskeletal conditions with modern treatment approaches.',
     icon: '🦴',
     link: '/orthopedics-clinic',
-    doctor: 'Dr. Sarah Kimani',
+    doctor: 'Dr. Evans',
+
     mainKeyword: 'Best Orthopedics Clinic in Nakuru'
   },
   {
@@ -39,7 +40,7 @@ export const departments = [
     desc: 'Comprehensive ENT services for ear, nose, throat, and related head and neck conditions.',
     icon: '👂',
     link: '/ent-clinic',
-    doctor: 'Dr. David Omondi',
+    doctor: 'Dr. Rose Gathoni',
     mainKeyword: 'Best ENT Clinic in Nakuru'
   },
   {
@@ -63,7 +64,7 @@ export const departments = [
     desc: 'Modern dental check-ups, teeth cleaning, fillings, root canals, extractions, and cosmetic dentistry.',
     icon: '🦷',
     link: '/dental-clinic',
-    doctor: 'Dr. Faith Wambui',
+    doctor: 'Dr. Shahid',
     mainKeyword: 'Best Dental Clinic in Nakuru'
   },
   {
@@ -71,7 +72,7 @@ export const departments = [
     desc: 'High-speed CT scanning, 3D/4D obstetric ultrasound, digital X-rays, and same-day reporting.',
     icon: '🔬',
     link: '/radiology-clinic',
-    doctor: 'Dr. Joseph Mwangi',
+    doctor: 'Clinical Radiologist',
     mainKeyword: 'Best Radiology & Imaging in Nakuru'
   },
   {

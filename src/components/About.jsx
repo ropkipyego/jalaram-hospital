@@ -11,7 +11,8 @@ export default function About(){
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-jalaramBlue">About Jalaram Hospital</h2>
           <p className="mt-3 text-base sm:text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            Operating as <strong>Jalaram Hospital</strong> and registered as <strong>Saint Christopher Specialized Cure Hospital</strong> — providing compassionate, advanced medical care on the Nakuru-Nairobi Highway, Hyrax.
+            Operating as <strong>Jalaram Hospital</strong> and registered as <strong>Jalaram St. Christopher Hospital</strong> — providing compassionate, advanced medical care on the Nakuru-Nairobi Highway, Hyrax.
+
           </p>
         </div>
 
@@ -19,7 +20,7 @@ export default function About(){
           <div>
             <h3 className="text-2xl font-bold text-gray-900 mb-5">Excellence in Healthcare for Nakuru & The Rift Valley</h3>
             <p className="text-gray-700 mb-4 leading-relaxed text-sm sm:text-base">
-              Jalaram Hospital (Saint Christopher Specialized Cure Hospital) was established with a clear commitment: to provide accessible, patient-centered, and specialized healthcare to families throughout Nakuru and the wider region.
+              Jalaram St. Christopher Hospital was established with a clear commitment: to provide accessible, patient-centered, and specialized healthcare to families throughout Nakuru and the wider region.
             </p>
             <p className="text-gray-700 mb-4 leading-relaxed text-sm sm:text-base">
               Strategically situated along the Nakuru-Nairobi Highway in Hyrax, our modern medical facility features fully equipped surgical theatres, an advanced diagnostic imaging center (CT Scan, Ultrasound, Digital X-ray), 24/7 casualty trauma care, intensive care units, and a dedicated day-care oncology infusion suite.
@@ -52,7 +53,7 @@ export default function About(){
             <div className="flex flex-col sm:flex-row gap-4">
               <button
                 onClick={() => navigateTo('/about')}
-                className="px-6 py-3.5 bg-jalaramBlue text-white rounded-xl hover:bg-jalaramBlue/90 transition-all font-semibold text-sm shadow-md text-center"
+                className="px-6 py-3.5 bg-jalaramRed text-white rounded-xl hover:bg-jalaramBlue/90 transition-all font-semibold text-sm shadow-md text-center"
               >
                 Learn More About Our Facility
               </button>
@@ -68,10 +69,10 @@ export default function About(){
           <div className="relative">
             <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
               <img
-                src="/assets/hospital-building.jpg"
-                alt="Jalaram Hospital (Saint Christopher Specialized Cure Hospital) Building in Nakuru"
+                src="/assets/main.jpeg"
+                alt="Jalaram St. Christopher Hospital Building in Nakuru"
                 className="w-full h-96 sm:h-[460px] object-cover"
-                onError={(e)=>{e.currentTarget.src='/assets/hospital-about-hero.jpg'}}
+                onError={(e)=>{e.currentTarget.src='/assets/main.jpeg'}}
               />
             </div>
 
