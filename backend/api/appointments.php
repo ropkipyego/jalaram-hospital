@@ -135,7 +135,7 @@ try {
     if (!$dateObject || $dateObject->format('Y-m-d') !== $date || $date < (new DateTimeImmutable('today', new DateTimeZone('Africa/Nairobi')))->format('Y-m-d')) {
         respond(422, ['success' => false, 'message' => 'Choose a valid date that is not in the past.']);
     }
-    if (strlen($first) > 100 || mb_strlen($last) > 100 || mb_strlen($department) > 120 || mb_strlen($doctor) > 120 || mb_strlen($reason) > 2000) {
+    if (strlen($first) > 100 || strlen($last) > 100 || strlen($department) > 120 || strlen($doctor) > 120 || strlen($reason) > 2000) {
         respond(422, ['success' => false, 'message' => 'One or more fields are too long.']);
     }
 
