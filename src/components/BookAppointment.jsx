@@ -19,6 +19,7 @@ export default function BookAppointment({ initialDepartment = '', initialDoctor 
   const [errors, setErrors] = useState({})
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [confirmedBooking, setConfirmedBooking] = useState(null)
+  const [submitError, setSubmitError] = useState('')
   const [bookedSlots, setBookedSlots] = useState([])
 
   // Load booked slots whenever date or doctor changes
@@ -99,6 +100,7 @@ export default function BookAppointment({ initialDepartment = '', initialDoctor 
     setIsSubmitting(true)
 
     try {
+      setSubmitError('')
       trackAppointmentSubmission(formData)
       const confirmed = await appointmentService.bookAppointment(formData)
       setConfirmedBooking(confirmed)
@@ -118,7 +120,7 @@ export default function BookAppointment({ initialDepartment = '', initialDoctor 
       })
     } catch (err) {
       console.error('Failed to book appointment:', err)
-      alert('Could not complete booking. Please call +254 726 100 462.')
+      setSubmitError(err.message || 'We could not submit your request. Please call +254 726 100 462.')
     } finally {
       setIsSubmitting(false)
     }
@@ -369,6 +371,7 @@ export default function BookAppointment({ initialDepartment = '', initialDoctor 
               </span>
             </div>
             
+            <p className="text-xs text-gray-500 mb-3">Choose the time that suits you best. This is a preference, not live availability; our team will confirm the slot with you.</p>
             <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-2">
               {TIME_SLOTS.map((slot) => {
                 const isBooked = bookedSlots.includes(slot)
@@ -412,6 +415,12 @@ export default function BookAppointment({ initialDepartment = '', initialDoctor 
               disabled={isSubmitting}
             />
           </div>
+
+          {submitError && (
+            <div role="alert" className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              {submitError}
+            </div>
+          )}
 
           <button
             type="submit"
