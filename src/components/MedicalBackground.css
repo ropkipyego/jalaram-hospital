@@ -11,7 +11,7 @@
 
   position: relative;
   isolation: isolate;
-  /* clip contains decorative layers without creating a scroll container, preserving sticky positioning */
+  /* Clip decorative overflow without creating a scroll container, preserving sticky positioning. */
   overflow: clip;
   width: 100%;
   min-height: 100vh;
@@ -23,22 +23,19 @@
 .medical-background__art {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   overflow: hidden;
   pointer-events: none;
   background:
-    linear-gradient(
-      135deg,
-      rgba(255,255,255,0.88),
-      rgba(226,241,255,0.86)
-    );
+    radial-gradient(circle at 12% 12%, rgba(255,255,255,0.48), transparent 34%),
+    linear-gradient(135deg, rgba(255,255,255,0.58), rgba(226,241,255,0.52));
 }
 
 /* Actual page content */
 
 .medical-background__content {
   position: relative;
-  z-index: 2;
+  z-index: 1;
   min-height: inherit;
 }
 
@@ -110,9 +107,9 @@
   top: 38%;
   left: 0;
 
-  color: rgba(23, 105, 170, 0.14);
+  color: rgba(23, 105, 170, 0.22);
 
-  opacity: 0.85;
+  opacity: 0.95;
   animation: medical-ecg-pulse 8s ease-in-out infinite;
 }
 
@@ -140,7 +137,7 @@
 
   color: var(--medical-blue);
 
-  opacity: 0.38;
+  opacity: 0.56;
 
   translate: var(--move-x, 0px) var(--move-y, 0px);
 
@@ -255,7 +252,7 @@
   border-radius: 50%;
 
   background: var(--medical-blue);
-  opacity: 0.32;
+  opacity: 0.44;
 
   animation:
     medical-particle-float
