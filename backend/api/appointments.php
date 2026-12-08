@@ -84,14 +84,6 @@ function send_smtp(array $config, string $to, string $subject, string $html, str
     }
 }
 
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-    respond(204, []);
-}
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Allow: POST, OPTIONS');
-    respond(405, ['success' => false, 'message' => 'Method not allowed.']);
-}
-
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 $allowedOrigins = ['https://jalaram.co.ke', 'https://www.jalaram.co.ke'];
 if ($origin && in_array($origin, $allowedOrigins, true)) {
@@ -100,6 +92,15 @@ if ($origin && in_array($origin, $allowedOrigins, true)) {
 }
 header('Access-Control-Allow-Methods: POST, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type');
+
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(204);
+    exit;
+}
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Allow: POST, OPTIONS');
+    respond(405, ['success' => false, 'message' => 'Method not allowed.']);
+}
 
 try {
     $configPath = dirname(__DIR__) . '/config/config.php';
@@ -134,7 +135,7 @@ try {
     if (!$dateObject || $dateObject->format('Y-m-d') !== $date || $date < (new DateTimeImmutable('today', new DateTimeZone('Africa/Nairobi')))->format('Y-m-d')) {
         respond(422, ['success' => false, 'message' => 'Choose a valid date that is not in the past.']);
     }
-    if (mb_strlen($first) > 100 || mb_strlen($last) > 100 || mb_strlen($department) > 120 || mb_strlen($doctor) > 120 || mb_strlen($reason) > 2000) {
+    if (strlen($first) > 100 || mb_strlen($last) > 100 || mb_strlen($department) > 120 || mb_strlen($doctor) > 120 || mb_strlen($reason) > 2000) {
         respond(422, ['success' => false, 'message' => 'One or more fields are too long.']);
     }
 
