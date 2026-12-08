@@ -68,7 +68,7 @@ export default function BookAppointment({ initialDepartment = '', initialDoctor 
     const today = new Date()
     today.setHours(0, 0, 0, 0)
     if (chosenDate < today) {
-      newErrors.preferredDate = 'Appointment date cannot be in the past'
+      newErrors.preferredDate = 'Preferred date cannot be in the past'
     }
 
     if (!formData.preferredTime) newErrors.preferredTime = 'Please select an appointment time slot'
@@ -136,11 +136,11 @@ export default function BookAppointment({ initialDepartment = '', initialDoctor 
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-10">
           <span className="px-3 py-1 bg-jalaramBlue/10 text-jalaramBlue text-xs font-bold rounded-full uppercase tracking-wider inline-block mb-3">
-            Real-Time Slot Booking
+            Appointment Request
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-jalaramBlue">Book an Appointment Online</h2>
           <p className="mt-3 text-base sm:text-lg text-gray-600 max-w-2xl mx-auto">
-            Select your clinical department, preferred specialist, date, and live open slot for instant confirmed appointment booking.
+            Tell us which service you need and your preferred date and time. Our team will contact you to confirm availability.
           </p>
         </div>
 
@@ -165,8 +165,8 @@ export default function BookAppointment({ initialDepartment = '', initialDoctor 
             <div className="flex items-center gap-3 mb-4 text-green-700">
               <span className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-xl font-bold">✓</span>
               <div>
-                <h3 className="text-xl sm:text-2xl font-extrabold">Appointment Confirmed!</h3>
-                <p className="text-xs sm:text-sm text-gray-500">Your appointment has been registered in the hospital reception system.</p>
+                <h3 className="text-xl sm:text-2xl font-extrabold">Appointment Request Received</h3>
+                <p className="text-xs sm:text-sm text-gray-500">Your request has been sent to the hospital team. We will contact you to confirm the appointment.</p>
               </div>
             </div>
 
@@ -184,7 +184,7 @@ export default function BookAppointment({ initialDepartment = '', initialDoctor 
                 <p className="font-semibold text-gray-900">{confirmedBooking.department} • {confirmedBooking.doctor}</p>
               </div>
               <div>
-                <span className="text-xs text-gray-400 uppercase font-semibold">Scheduled Date & Time</span>
+                <span className="text-xs text-gray-400 uppercase font-semibold">Preferred Date & Time</span>
                 <p className="font-semibold text-jalaramRed font-mono">{confirmedBooking.preferredDate} at {confirmedBooking.preferredTime}</p>
               </div>
             </div>
@@ -272,7 +272,7 @@ export default function BookAppointment({ initialDepartment = '', initialDoctor 
               {errors.phone ? (
                 <p className="text-red-500 text-xs mt-1">{errors.phone}</p>
               ) : (
-                <p className="text-gray-400 text-xs mt-1">SMS & WhatsApp confirmation will be sent here.</p>
+                <p className="text-gray-400 text-xs mt-1">Our team may contact you on this number.</p>
               )}
             </div>
 
@@ -362,7 +362,7 @@ export default function BookAppointment({ initialDepartment = '', initialDoctor 
           <div className="mb-6">
             <div className="flex items-center justify-between mb-2">
               <label className="block text-sm font-semibold text-gray-800">
-                Choose Time Slot <span className="text-red-500">*</span>
+                Preferred Time <span className="text-red-500">*</span>
               </label>
               <span className="text-xs text-gray-500">
                 Selected: <strong className="text-jalaramBlue">{formData.preferredTime}</strong>
@@ -419,9 +419,9 @@ export default function BookAppointment({ initialDepartment = '', initialDoctor 
             className="w-full py-4 bg-jalaramBlue hover:bg-jalaramBlue/90 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 text-base flex items-center justify-center gap-2"
           >
             {isSubmitting ? (
-              <span>Confirming Appointment...</span>
+              <span>Submitting Request...</span>
             ) : (
-              <span>✓ Confirm Appointment Instantly</span>
+              <span>Send Appointment Request</span>
             )}
           </button>
         </form>
