@@ -53,7 +53,7 @@ export default function ContactPage() {
                 <h3 className="text-xl font-semibold text-jalaramBlue mb-3">Book Appointment</h3>
                 <p className="text-gray-600 mb-4">Schedule your visit online</p>
                 <a 
-                  href="#book-appointment" 
+                  href="/book-appointment" 
                   className="inline-block px-6 py-3 bg-jalaramBlue text-white rounded-lg font-semibold hover:bg-jalaramBlue/90 transition-colors"
                 >
                   Book Online
