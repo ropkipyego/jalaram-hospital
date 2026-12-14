@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { ArrowLeft, Pencil, CalendarDays, Clock3, CalendarCheck, PhoneCall, Search, Newspaper, Search, PencilLine } from 'lucide-react'
+import { ArrowLeft, Pencil, CalendarDays, Clock3, CalendarCheck, PhoneCall, Search, Newspaper, PencilLine } from 'lucide-react'
 import SkipNavigation from '../components/SkipNavigation'
 import TopBar from '../components/TopBar'
 import Header from '../components/Header'
