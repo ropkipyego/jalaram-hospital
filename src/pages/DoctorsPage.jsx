@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { GraduationCap, CalendarDays, CalendarCheck, Siren, PhoneCall } from 'lucide-react'
 import SkipNavigation from '../components/SkipNavigation'
 {/*import TopBar from '../components/TopBar'*/}
 
@@ -98,10 +99,10 @@ export default function DoctorsPage() {
                       {doc.specialty}
                     </p>
                     <p className="text-xs text-gray-500 mb-4 bg-gray-50 p-2.5 rounded-lg border border-gray-100 font-mono">
-                      🎓 {doc.qualifications}
+                      <GraduationCap className="w-4 h-4 inline mr-1" aria-hidden="true" />{doc.qualifications}
                     </p>
                     <div className="text-xs text-gray-600 mb-2">
-                      <strong className="text-gray-900 block mb-0.5">🗓️ Clinic Days & Hours:</strong>
+                      <strong className="text-gray-900 block mb-0.5"><CalendarDays className="w-4 h-4 inline mr-1" aria-hidden="true" />Clinic Days & Hours:</strong>
                       {doc.clinicDays}
                     </div>
                   </div>
@@ -112,7 +113,7 @@ export default function DoctorsPage() {
                     onClick={() => handleBookWithDoctor(doc)}
                     className="w-full py-3 bg-jalaramBlue hover:bg-jalaramBlue/90 text-white font-semibold rounded-xl text-sm transition-all shadow-md flex items-center justify-center gap-2"
                   >
-                    <span>📅 Book with {doc.name.split(' ')[1] || doc.name}</span>
+                    <span><CalendarCheck className="w-4 h-4 inline mr-1" aria-hidden="true" />Book with {doc.name.split(' ')[1] || doc.name}</span>
                   </button>
                 </div>
               </div>
@@ -122,7 +123,7 @@ export default function DoctorsPage() {
           {/* Need emergency care banner */}
           <div className="mt-16 bg-gradient-to-r from-red-50 to-orange-50 border border-red-200 rounded-3xl p-8 flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-4">
-              <span className="text-4xl">🚨</span>
+              <Siren className="w-9 h-9 text-jalaramRed" aria-hidden="true" />
               <div>
                 <h4 className="text-xl font-bold text-jalaramRed">Looking for Immediate Medical Attention?</h4>
                 <p className="text-sm text-gray-600 mt-1">Our emergency department is staffed 24/7 with emergency physicians and trauma specialists.</p>
@@ -132,7 +133,7 @@ export default function DoctorsPage() {
               href="tel:+254726100462"
               className="px-6 py-3.5 bg-jalaramRed hover:bg-red-700 text-white font-bold rounded-xl text-sm shadow-md whitespace-nowrap transition-all"
             >
-              📞 Call Casualty: 0726 100 462
+              <PhoneCall className="w-4 h-4 inline mr-2" aria-hidden="true" />Call Casualty: 0726 100 462
             </a>
           </div>
         </section>
