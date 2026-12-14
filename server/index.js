@@ -131,7 +131,7 @@ app.post('/api/appointments', publicLimiter, asyncRoute(async (req, res) => {
     'INSERT INTO ops_appointment_history (appointment_id, action_type, new_status, note) VALUES (?, ?, ?, ?)',
     [result.insertId, 'created', 'new', 'Appointment request submitted through the website.']
   )
-  res.status(201).json({ success: true, appointment: { reference: ref, status: 'new' } })
+  res.status(201).json({ success: true, appointment: { id: ref, reference: ref, status: 'new' } })
 }))
 
 app.get('/api/appointments', requireAuth, asyncRoute(async (req, res) => {
