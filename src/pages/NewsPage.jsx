@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { ArrowLeft, Pencil, CalendarDays, Clock3, CalendarCheck, PhoneCall, Search, Newspaper, PencilLine } from 'lucide-react'
+import { ArrowLeft, Pencil, CalendarDays, Clock, CalendarCheck, PhoneCall, Search, Newspaper, PencilLine } from 'lucide-react'
 import SkipNavigation from '../components/SkipNavigation'
 import TopBar from '../components/TopBar'
 import Header from '../components/Header'
@@ -100,7 +100,7 @@ export default function NewsPage() {
               {selectedArticle.readTime && (
                 <>
                   <span>•</span>
-                  <span><><Clock3 className="w-4 h-4 inline" aria-hidden="true" /> {selectedArticle.readTime}</></span>
+                  <span><><Clock className="w-4 h-4 inline" aria-hidden="true" /> {selectedArticle.readTime}</></span>
                 </>
               )}
             </div>
