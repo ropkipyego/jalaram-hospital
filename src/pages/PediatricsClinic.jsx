@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Baby, CheckCircle2, Milk, BabyIcon, Baby, PhoneCall } from 'lucide-react'
+import { Baby, CheckCircle2, Milk, PhoneCall } from 'lucide-react'
 import SkipNavigation from '../components/SkipNavigation'
 import TopBar from '../components/TopBar'
 import Header from '../components/Header'
