@@ -15,7 +15,7 @@ const sanitizeHtml = require('sanitize-html')
 const app = express()
 const port = Number(process.env.PORT || 3001)
 const required = ['DB_HOST', 'DB_NAME', 'DB_USER', 'DB_PASSWORD', 'SESSION_SECRET', 'PRIVATE_UPLOAD_DIR']
-const missing = required.filter((key) => !process.env[key])
+const missing = required.filter((key) => !process.env[key])\nif (process.env.SESSION_SECRET && Buffer.byteLength(process.env.SESSION_SECRET) < 32) {\n  console.error('SESSION_SECRET must contain at least 32 bytes.')\n  process.exit(1)\n}
 if (missing.length) {
   console.error(`Missing required environment variables: ${missing.join(', ')}`)
   process.exit(1)
@@ -73,7 +73,7 @@ const requireAuth = (req, res, next) => {
   next()
 }
 const clean = (value, max = 255) => String(value || '').trim().slice(0, max)
-const reference = (prefix) => `${prefix}-${new Date().getFullYear()}-${crypto.randomBytes(4).toString('hex').toUpperCase()}`
+const writeAudit = async (req, action, entityType, entityId, details = null) => {\n  await pool.execute(\n    'INSERT INTO ops_audit_log (staff_user_id, action, entity_type, entity_id, ip_address, user_agent, details) VALUES (?, ?, ?, ?, ?, ?, ?)',\n    [req.session.user?.id || null, action, entityType, entityId ? String(entityId) : null, req.ip, clean(req.get('user-agent'), 500), details ? JSON.stringify(details) : null]\n  )\n}\nconst reference = (prefix) => `${prefix}-${new Date().getFullYear()}-${crypto.randomBytes(4).toString('hex').toUpperCase()}`
 
 app.get('/api/health', asyncRoute(async (_req, res) => {
   await pool.query('SELECT 1')
