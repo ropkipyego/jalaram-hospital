@@ -41,7 +41,7 @@ export default function PhysicianClinic() {
           <div className="relative z-10 h-full flex items-center">
             <div className="max-w-6xl mx-auto px-6 text-white">
               <div className="max-w-3xl">
-                <div className="text-6xl mb-6">🩺</div>
+                <div className="w-16 h-16 mb-6 rounded-2xl bg-white/15 flex items-center justify-center"><Stethoscope className="w-9 h-9" /></div>
                 <h1 className="text-4xl md:text-5xl font-bold mb-4">Physician Clinic</h1>
                 <p className="text-xl mb-8 opacity-90">
                   Comprehensive internal medicine care for chronic diseases, routine check-ups, and preventive healthcare services.
@@ -57,7 +57,7 @@ export default function PhysicianClinic() {
                     href="tel:+254726100462"
                     className="inline-block px-8 py-3 border-2 border-white text-white rounded-lg font-semibold hover:bg-white hover:text-jalaramBlue transition-colors"
                   >
-                    📞 Call Now
+                    <PhoneCall className="w-4 h-4 inline mr-2" />Call Now
                   </a>
                 </div>
               </div>
@@ -76,21 +76,21 @@ export default function PhysicianClinic() {
                 </p>
                 <div className="space-y-4">
                   <div className="flex items-start gap-3">
-                    <span className="text-jalaramBlue text-xl">✓</span>
+                    <CheckCircle2 className="w-5 h-5 text-jalaramBlue" aria-hidden="true" />
                     <div>
                       <h3 className="font-semibold text-jalaramBlue">Chronic Disease Management</h3>
                       <p className="text-gray-600 text-sm">Specialized care for diabetes, hypertension, and other long-term conditions</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <span className="text-jalaramBlue text-xl">✓</span>
+                    <CheckCircle2 className="w-5 h-5 text-jalaramBlue" aria-hidden="true" />
                     <div>
                       <h3 className="font-semibold text-jalaramBlue">Preventive Healthcare</h3>
                       <p className="text-gray-600 text-sm">Regular screenings and health assessments to prevent illness</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <span className="text-jalaramBlue text-xl">✓</span>
+                    <CheckCircle2 className="w-5 h-5 text-jalaramBlue" aria-hidden="true" />
                     <div>
                       <h3 className="font-semibold text-jalaramBlue">Expert Consultation</h3>
                       <p className="text-gray-600 text-sm">Experienced physicians providing personalized treatment plans</p>
@@ -202,21 +202,21 @@ export default function PhysicianClinic() {
             <div className="grid md:grid-cols-3 gap-8">
               <div className="text-center">
                 <div className="bg-jalaramBlue/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-2xl">📋</span>
+                  <ClipboardList className="w-7 h-7 text-jalaramBlue" />
                 </div>
                 <h3 className="font-semibold text-jalaramBlue mb-3">Initial Assessment</h3>
                 <p className="text-gray-600 text-sm">Comprehensive medical history review and physical examination</p>
               </div>
               <div className="text-center">
                 <div className="bg-jalaramBlue/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-2xl">🔬</span>
+                  <Microscope className="w-7 h-7 text-jalaramBlue" />
                 </div>
                 <h3 className="font-semibold text-jalaramBlue mb-3">Diagnostic Testing</h3>
                 <p className="text-gray-600 text-sm">Laboratory tests and screenings as needed for accurate diagnosis</p>
               </div>
               <div className="text-center">
                 <div className="bg-jalaramBlue/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-2xl">💊</span>
+                  <Pill className="w-7 h-7 text-jalaramBlue" />
                 </div>
                 <h3 className="font-semibold text-jalaramBlue mb-3">Treatment Plan</h3>
                 <p className="text-gray-600 text-sm">Personalized treatment and follow-up care recommendations</p>
@@ -243,7 +243,7 @@ export default function PhysicianClinic() {
                 href="tel:+254726100462" 
                 className="inline-block px-8 py-4 border-2 border-white text-white rounded-lg font-semibold hover:bg-white hover:text-jalaramBlue transition-colors animate-pulse"
               >
-                📞 Call Now: +254 726100462
+                <PhoneCall className="w-4 h-4 inline mr-2" />Call Now: +254 726100462
 
               </a>
             </div>
