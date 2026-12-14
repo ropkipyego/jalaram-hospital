@@ -334,39 +334,51 @@ const cvUpload = multer({
 })
 
 app.post('/api/jobs/:id/applications', publicLimiter, cvUpload.single('cv'), asyncRoute(async (req, res) => {
-  if (!req.file) return res.status(400).json({ success: false, message: 'A PDF CV is required.' })
-  const fileHandle = await fs.promises.open(req.file.path, 'r')
-  const fileHeader = Buffer.alloc(5)
-  await fileHandle.read(fileHeader, 0, 5, 0)
-  await fileHandle.close()
-  if (fileHeader.toString('ascii') !== '%PDF-') {
-    fs.unlink(req.file.path, () => {})
-    return res.status(400).json({ success: false, message: 'The uploaded file is not a valid PDF.' })
+  const uploadedPath = req.file?.path
+  const removeUpload = () => { if (uploadedPath) fs.unlink(uploadedPath, () => {}) }
+  if (req.file) {
+    const fileHandle = await fs.promises.open(req.file.path, 'r')
+    const fileHeader = Buffer.alloc(5)
+    await fileHandle.read(fileHeader, 0, 5, 0)
+    await fileHandle.close()
+    if (fileHeader.toString('ascii') !== '%PDF-') {
+      removeUpload()
+      return res.status(400).json({ success: false, message: 'The uploaded file is not a valid PDF.' })
+    }
   }
   const name = clean(req.body.name, 180)
   const email = clean(req.body.email, 254).toLowerCase()
   const phone = clean(req.body.phone, 24)
   if (!name || !email || !phone || req.body.consent !== 'true') {
-    fs.unlink(req.file.path, () => {})
+    removeUpload()
     return res.status(400).json({ success: false, message: 'Name, email, phone and consent are required.' })
   }
   const [jobs] = await pool.execute("SELECT id FROM job_openings WHERE id = ? AND status = 'published' AND (closes_at IS NULL OR closes_at >= UTC_TIMESTAMP())", [req.params.id])
   if (!jobs.length) {
-    fs.unlink(req.file.path, () => {})
+    removeUpload()
     return res.status(404).json({ success: false, message: 'This vacancy is no longer accepting applications.' })
   }
   const ref = reference('JALHR')
-  const [application] = await pool.execute(
-    `INSERT INTO job_applications
-      (reference_code, job_id, applicant_name, email, phone, cover_letter, cv_storage_key, cv_original_name, cv_mime_type, cv_size_bytes, consent_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, UTC_TIMESTAMP())`,
-    [ref, req.params.id, name, email, phone, clean(req.body.coverLetter, 5000) || null, path.basename(req.file.path), path.basename(req.file.originalname), req.file.mimetype, req.file.size]
-  )
-  await pool.execute(
-    "INSERT INTO job_application_history (application_id, new_status, action_type, action_note) VALUES (?, 'submitted', 'status_change', 'Application received through the careers page.')",
-    [application.insertId]
-  )
-  res.status(201).json({ success: true, reference: ref })
+  try {
+    const [application] = await pool.execute(
+      `INSERT INTO job_applications
+        (reference_code, job_id, applicant_name, email, phone, cover_letter, cv_storage_key, cv_original_name, cv_mime_type, cv_size_bytes, consent_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, UTC_TIMESTAMP())`,
+      [ref, req.params.id, name, email, phone, clean(req.body.coverLetter, 2000) || null,
+        req.file ? path.basename(req.file.path) : null,
+        req.file ? path.basename(req.file.originalname) : null,
+        req.file ? req.file.mimetype : null,
+        req.file ? req.file.size : null]
+    )
+    await pool.execute(
+      "INSERT INTO job_application_history (application_id, new_status, action_type, action_note) VALUES (?, 'submitted', 'status_change', 'Application received through the careers page.')",
+      [application.insertId]
+    )
+    res.status(201).json({ success: true, reference: ref })
+  } catch (error) {
+    removeUpload()
+    throw error
+  }
 }))
 
 app.post('/api/jobs', requireAuth, allowRoles('super_admin', 'admin', 'hr'), asyncRoute(async (req, res) => {
@@ -410,7 +422,7 @@ app.patch('/api/jobs/:id', requireAuth, allowRoles('super_admin', 'admin', 'hr')
 
 app.get('/api/hr/applications', requireAuth, allowRoles('super_admin', 'admin', 'hr'), asyncRoute(async (_req, res) => {
   const [applications] = await pool.execute(
-    'SELECT a.id, a.reference_code, a.applicant_name, a.email, a.phone, a.status, a.created_at, j.title AS job_title, j.department FROM job_applications a JOIN job_openings j ON j.id = a.job_id ORDER BY a.created_at DESC LIMIT 500'
+    'SELECT a.id, a.reference_code, a.applicant_name, a.email, a.phone, a.status, a.created_at, (a.cv_storage_key IS NOT NULL) AS has_cv, j.title AS job_title, j.department FROM job_applications a JOIN job_openings j ON j.id = a.job_id ORDER BY a.created_at DESC LIMIT 500'
   )
   res.json({ success: true, applications })
 }))
@@ -440,7 +452,7 @@ app.patch('/api/hr/applications/:id/status', requireAuth, allowRoles('super_admi
 
 app.get('/api/hr/applications/:id/cv', requireAuth, allowRoles('super_admin', 'admin', 'hr'), asyncRoute(async (req, res) => {
   const [rows] = await pool.execute('SELECT cv_storage_key, cv_original_name FROM job_applications WHERE id = ?', [req.params.id])
-  if (!rows.length) return res.status(404).json({ success: false, message: 'Application not found.' })
+  if (!rows.length || !rows[0].cv_storage_key) return res.status(404).json({ success: false, message: 'No CV was attached to this application.' })
   const filePath = path.join(privateUploadDir, path.basename(rows[0].cv_storage_key))
   if (!fs.existsSync(filePath)) return res.status(404).json({ success: false, message: 'CV file is unavailable.' })
   await writeAudit(req, 'job_cv_viewed', 'job_application', req.params.id)
