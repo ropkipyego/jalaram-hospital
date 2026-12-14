@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { MessageCircle, X, Clock3, CalendarDays, Stethoscope, PhoneCall } from 'lucide-react'
 
 export default function CustomerSupport() {
   const [isAiChatOpen, setIsAiChatOpen] = useState(false)
@@ -99,9 +100,7 @@ export default function CustomerSupport() {
           className="bg-jalaramBlue hover:bg-blue-700 text-white p-4 rounded-full shadow-lg transition-all duration-300 hover:scale-110 group"
           title="AI Assistant"
         >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-          </svg>
+          <MessageCircle className="w-6 h-6" aria-hidden="true" />
           <span className="absolute right-full mr-3 top-1/2 transform -translate-y-1/2 bg-gray-800 text-white px-2 py-1 rounded text-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
             AI Assistant
           </span>
@@ -121,9 +120,7 @@ export default function CustomerSupport() {
               onClick={() => setIsAiChatOpen(false)}
               className="text-white hover:text-gray-200"
             >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
+              <X className="w-5 h-5" aria-hidden="true" />
             </button>
           </div>
 
@@ -167,19 +164,19 @@ export default function CustomerSupport() {
                     onClick={() => handleQuickAction('What are your hours?')}
                     className="bg-blue-50 hover:bg-blue-100 text-blue-700 px-3 py-2 rounded-lg text-xs border border-blue-200 transition-colors"
                   >
-                    🕒 Hours
+                    <><Clock3 className="w-3.5 h-3.5 inline mr-1" aria-hidden="true" />Hours</>
                   </button>
                   <button
                     onClick={() => handleQuickAction('How do I book an appointment?')}
                     className="bg-green-50 hover:bg-green-100 text-green-700 px-3 py-2 rounded-lg text-xs border border-green-200 transition-colors"
                   >
-                    📅 Appointment
+                    <><CalendarDays className="w-3.5 h-3.5 inline mr-1" aria-hidden="true" />Appointment</>
                   </button>
                   <button
                     onClick={() => handleQuickAction('What services do you offer?')}
                     className="bg-purple-50 hover:bg-purple-100 text-purple-700 px-3 py-2 rounded-lg text-xs border border-purple-200 transition-colors"
                   >
-                    🏥 Services
+                    <><Stethoscope className="w-3.5 h-3.5 inline mr-1" aria-hidden="true" />Services</>
                   </button>
                   <button
                     onClick={() => handleQuickAction('Emergency contact')}
