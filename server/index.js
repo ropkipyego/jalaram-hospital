@@ -35,7 +35,7 @@ const pool = mysql.createPool({
 })
 
 const sessionStore = new MySQLStoreFactory({}, pool)
-const allowedOrigins = (process.env.CORS_ORIGINS || 'https://jalaram.co.ke,https://www.jalaram.co.ke')
+const allowedOrigins = (process.env.CORS_ORIGINS || 'https://jalaram.co.ke,https://www.jalaram.co.ke,https://portal.jalaram.co.ke')
   .split(',').map((origin) => origin.trim()).filter(Boolean)
 
 app.disable('x-powered-by')
