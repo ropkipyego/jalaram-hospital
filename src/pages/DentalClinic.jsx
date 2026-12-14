@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import { Tooth, Sparkles, Wrench, Bone, Baby, Camera, Monitor, Zap, PhoneCall, CalendarDays } from 'lucide-react'
+import { Toothbrush, Sparkles, Wrench, Bone, Baby, Camera, Monitor, Zap, PhoneCall, CalendarDays } from 'lucide-react'
 import SkipNavigation from '../components/SkipNavigation'
 import TopBar from '../components/TopBar'
 import Header from '../components/Header'
@@ -41,7 +41,7 @@ export default function DentalClinic() {
           <div className="relative z-10 h-full flex items-center">
             <div className="max-w-6xl mx-auto px-6 text-white">
               <div className="max-w-3xl">
-                <Tooth className="w-10 h-10 mb-6 text-white" />
+                <Toothbrush className="w-10 h-10 mb-6 text-white" />
                 <h1 className="text-5xl font-bold mb-4">Dental Clinic</h1>
                 <p className="text-xl leading-relaxed">
                   Comprehensive dental care for the whole family, from routine cleanings to advanced restorative procedures, ensuring your smile stays healthy and bright.
@@ -90,12 +90,12 @@ export default function DentalClinic() {
                 <Bone className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">Oral Surgery</h3>
                 <p className="text-gray-600">
-                  Tooth extractions, wisdom teeth removal, and minor oral surgical procedures.
+                  Toothbrush extractions, wisdom teeth removal, and minor oral surgical procedures.
                 </p>
               </div>
 
               <div className="bg-white rounded-lg shadow-md p-6">
-                <Tooth className="w-8 h-8 mb-4 text-jalaramBlue" />
+                <Toothbrush className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">Orthodontics</h3>
                 <p className="text-gray-600">
                   Braces and clear aligners to straighten teeth and correct bite problems.
@@ -126,10 +126,10 @@ export default function DentalClinic() {
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               {[
                 'Dental Cleanings',
-                'Tooth Fillings',
+                'Toothbrush Fillings',
                 'Root Canal Therapy',
                 'Dental Crowns',
-                'Tooth Extractions',
+                'Toothbrush Extractions',
                 'Dental Implants',
                 'Teeth Whitening',
                 'Dental Bridges',
