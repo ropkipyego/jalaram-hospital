@@ -156,7 +156,8 @@ app.patch('/api/appointments/:id/status', requireAuth, allowRoles('super_admin',
     await connection.beginTransaction()
     const [rows] = await connection.execute('SELECT id, status, department FROM ops_appointments WHERE id = ? FOR UPDATE', [req.params.id])
     if (!rows.length) { await connection.rollback(); return res.status(404).json({ success: false, message: 'Appointment not found.' }) }
-    if (req.session.user.role === 'department_staff' && rows[0].department !== req.session.user.department) { await connection.rollback(); return res.status(403).json({ success: false, message: 'This request belongs to another department.' }) }\n    await connection.execute('UPDATE ops_appointments SET status = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?', [status, req.params.id])
+    if (req.session.user.role === 'department_staff' && rows[0].department !== req.session.user.department) { await connection.rollback(); return res.status(403).json({ success: false, message: 'This request belongs to another department.' }) }
+    await connection.execute('UPDATE ops_appointments SET status = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?', [status, req.params.id])
     await connection.execute(
       'INSERT INTO ops_appointment_history (appointment_id, action_type, previous_status, new_status, note, performed_by) VALUES (?, ?, ?, ?, ?, ?)',
       [req.params.id, 'status_change', rows[0].status, status, clean(req.body.note, 1000) || null, req.session.user.id]
