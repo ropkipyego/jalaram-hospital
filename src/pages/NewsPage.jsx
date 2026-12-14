@@ -31,14 +31,17 @@ export default function NewsPage() {
         const response = await fetch(`${API_BASE}/api/news`)
         const result = await response.json().catch(() => ({}))
         if (!response.ok) throw new Error(result.message || 'Unable to load news.')
-        setArticles((result.articles || []).map((article) => ({
+        const cmsArticles = (result.articles || []).map((article) => ({
           ...article,
           image: article.image_url,
           author: article.author_name,
           date: article.published_at,
           readTime: '3 min read',
           content: ''
-        })))
+        }))
+        const socialArticles = blogService.getPublishedArticles()
+        const knownSlugs = new Set(cmsArticles.map((article) => article.slug))
+        setArticles([...cmsArticles, ...socialArticles.filter((article) => !knownSlugs.has(article.slug))])
         return
       }
       setArticles(blogService.getPublishedArticles())
@@ -51,7 +54,7 @@ export default function NewsPage() {
   }, [])
 
   const openArticle = async (article) => {
-    if (!API_BASE || !article.slug) { setSelectedArticle(article); return }
+    if (!API_BASE || !article.slug || String(article.id).startsWith('social-')) { setSelectedArticle(article); return }
     try {
       const response = await fetch(`${API_BASE}/api/news/${encodeURIComponent(article.slug)}`)
       const result = await response.json().catch(() => ({}))
