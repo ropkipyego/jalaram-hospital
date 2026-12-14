@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import { PencilLine, CalendarDays, UserRound } from 'lucide-react'
 import { navigateTo } from './Router'
 import blogService from '../services/blogService'
 
@@ -42,7 +43,7 @@ export default function News() {
               className="text-xs text-gray-500 hover:text-jalaramBlue px-2.5 py-1 rounded border border-gray-200 bg-white"
               title="Staff Blog Editor"
             >
-              ✍️ Manage Blogs
+              <PencilLine className="w-4 h-4 inline mr-2" aria-hidden="true" />Manage Blogs
             </button>
           </div>
         </div>
@@ -77,9 +78,9 @@ export default function News() {
               <div className="p-6 flex-grow flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-3 text-xs text-gray-500 mb-3">
-                    <span>📅 {new Date(item.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</span>
+                    <span><CalendarDays className="w-4 h-4 inline mr-1" aria-hidden="true" />{new Date(item.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</span>
                     <span>•</span>
-                    <span>✍️ {item.author}</span>
+                    <span><UserRound className="w-4 h-4 inline mr-1" aria-hidden="true" />{item.author}</span>
                   </div>
                   <h3 className="text-xl font-bold text-gray-900 group-hover:text-jalaramBlue transition-colors mb-3 leading-snug">
                     {item.title}
