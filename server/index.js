@@ -217,6 +217,11 @@ app.get('/api/news/:slug', asyncRoute(async (req, res) => {
   res.json({ success: true, article: rows[0] })
 }))
 
+app.get('/api/manage/news', requireAuth, allowRoles('super_admin', 'admin', 'editor'), asyncRoute(async (_req, res) => {
+  const [articles] = await pool.execute('SELECT id, slug, title, category, excerpt, image_url, author_name, status, publish_at, published_at, updated_at FROM news_articles ORDER BY updated_at DESC LIMIT 300')
+  res.json({ success: true, articles })
+}))
+
 app.post('/api/news', requireAuth, allowRoles('super_admin', 'admin', 'editor'), asyncRoute(async (req, res) => {
   const title = clean(req.body.title, 220)
   const slug = clean(req.body.slug, 220).toLowerCase()
@@ -347,6 +352,11 @@ app.post('/api/jobs', requireAuth, allowRoles('super_admin', 'admin', 'hr'), asy
   )
   await writeAudit(req, 'job_created', 'job_opening', result.insertId, { status })
   res.status(201).json({ success: true, id: result.insertId })
+}))
+
+app.get('/api/manage/jobs', requireAuth, allowRoles('super_admin', 'admin', 'hr'), asyncRoute(async (_req, res) => {
+  const [jobs] = await pool.execute('SELECT id, title, department, employment_type, location, description, requirements, application_instructions, closes_at, status, created_at, updated_at FROM job_openings ORDER BY updated_at DESC LIMIT 300')
+  res.json({ success: true, jobs })
 }))
 
 app.patch('/api/jobs/:id', requireAuth, allowRoles('super_admin', 'admin', 'hr'), asyncRoute(async (req, res) => {
