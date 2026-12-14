@@ -21,7 +21,7 @@ Create a Node.js application in cPanel using a supported Node LTS runtime (prefe
 - `NODE_ENV=production`
 - `PORT` (use the value supplied by cPanel; the application reads it automatically)
 - `DB_HOST`, `DB_PORT` (usually 3306), `DB_NAME`, `DB_USER`, `DB_PASSWORD`
-- `SESSION_SECRET` (generate a unique random secret of at least 32 random bytes)
+- `SESSION_SECRET` (generate a unique random secret of at least 32 random bytes)\n- `VITE_API_BASE_URL=https://api.jalaram.co.ke` when building the React site, so public bookings, staff portal and careers forms reach the Node API
 - `CORS_ORIGINS=https://jalaram.co.ke,https://www.jalaram.co.ke,https://portal.jalaram.co.ke`
 - `PRIVATE_UPLOAD_DIR` (absolute directory outside the public web root, e.g. `/home/CPANEL_USER/private/jalaram-cvs`)
 
