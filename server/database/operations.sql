@@ -69,6 +69,7 @@ CREATE TABLE IF NOT EXISTS news_articles (
   content MEDIUMTEXT NOT NULL,
   image_url VARCHAR(500) NULL,
   author_name VARCHAR(160) NOT NULL,
+  featured BOOLEAN NOT NULL DEFAULT FALSE,
   status ENUM('draft','review','published','archived') NOT NULL DEFAULT 'draft',
   publish_at DATETIME NULL,
   published_at DATETIME NULL,
