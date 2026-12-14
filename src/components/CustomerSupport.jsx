@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { Siren } from 'lucide-react'
 import { MessageCircle, X, Clock3, CalendarDays, Stethoscope, PhoneCall } from 'lucide-react'
 
 export default function CustomerSupport() {
@@ -182,7 +183,7 @@ export default function CustomerSupport() {
                     onClick={() => handleQuickAction('Emergency contact')}
                     className="bg-red-50 hover:bg-red-100 text-red-700 px-3 py-2 rounded-lg text-xs border border-red-200 transition-colors"
                   >
-                    🚨 Emergency
+                    <><Siren className="w-3.5 h-3.5 inline mr-1" aria-hidden="true" />Emergency</>
                   </button>
                 </div>
               </div>
