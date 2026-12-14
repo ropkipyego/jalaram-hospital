@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Baby, CheckCircle2, Milk, BabyIcon, Child, PhoneCall } from 'lucide-react'
+import { Baby, CheckCircle2, Milk, BabyIcon, Baby, PhoneCall } from 'lucide-react'
 import SkipNavigation from '../components/SkipNavigation'
 import TopBar from '../components/TopBar'
 import Header from '../components/Header'
@@ -17,7 +17,7 @@ export default function PediatricsClinic() {
       if (!meta) {
         meta = document.createElement('meta')
         meta.name = 'description'
-        document.head.appendChild(meta)
+        document.head.appendBaby(meta)
       }
       meta.content = `${dept.desc} - ${dept.mainKeyword}`
     }
@@ -83,7 +83,7 @@ export default function PediatricsClinic() {
                     <p className="text-sm text-gray-600">Complete vaccination schedules following national immunization guidelines</p>
                   </div>
                   <div className="bg-white p-4 rounded-lg shadow-sm">
-                    <h4 className="font-semibold text-jalaramBlue mb-2">Well-Child Check-ups</h4>
+                    <h4 className="font-semibold text-jalaramBlue mb-2">Well-Baby Check-ups</h4>
                     <p className="text-sm text-gray-600">Regular health assessments and developmental screenings</p>
                   </div>
                   <div className="bg-white p-4 rounded-lg shadow-sm">
@@ -91,7 +91,7 @@ export default function PediatricsClinic() {
                     <p className="text-sm text-gray-600">Feeding advice, nutritional counseling, and growth optimization</p>
                   </div>
                   <div className="bg-white p-4 rounded-lg shadow-sm">
-                    <h4 className="font-semibold text-jalaramBlue mb-2">Childhood Illness Treatment</h4>
+                    <h4 className="font-semibold text-jalaramBlue mb-2">Babyhood Illness Treatment</h4>
                     <p className="text-sm text-gray-600">Treatment of common pediatric conditions and infections</p>
                   </div>
                   <div className="bg-white p-4 rounded-lg shadow-sm">
@@ -107,7 +107,7 @@ export default function PediatricsClinic() {
         {/* Age Groups */}
         <section className="py-16 bg-gray-50">
           <div className="max-w-6xl mx-auto px-6">
-            <h2 className="text-3xl font-bold text-jalaramBlue text-center mb-12">Care for Every Stage of Childhood</h2>
+            <h2 className="text-3xl font-bold text-jalaramBlue text-center mb-12">Care for Every Stage of Babyhood</h2>
             <div className="grid md:grid-cols-4 gap-6">
               <div className="text-center bg-white p-6 rounded-xl shadow-sm">
                 <Milk className="w-9 h-9 mb-4 text-jalaramBlue" />
@@ -122,14 +122,14 @@ export default function PediatricsClinic() {
                 <p className="text-xs text-gray-500 mt-2">Vaccinations, developmental milestones, nutrition guidance</p>
               </div>
               <div className="text-center bg-white p-6 rounded-xl shadow-sm">
-                <Child className="w-9 h-9 mb-4 text-jalaramBlue" />
+                <Baby className="w-9 h-9 mb-4 text-jalaramBlue" />
                 <h3 className="font-semibold text-jalaramBlue mb-2">Toddlers</h3>
                 <p className="text-sm text-gray-600">2-5 years</p>
                 <p className="text-xs text-gray-500 mt-2">Behavioral development, school readiness, health education</p>
               </div>
               <div className="text-center bg-white p-6 rounded-xl shadow-sm">
-                <Child className="w-9 h-9 mb-4 text-jalaramBlue" />
-                <h3 className="font-semibold text-jalaramBlue mb-2">Children</h3>
+                <Baby className="w-9 h-9 mb-4 text-jalaramBlue" />
+                <h3 className="font-semibold text-jalaramBlue mb-2">Babyren</h3>
                 <p className="text-sm text-gray-600">5+ years</p>
                 <p className="text-xs text-gray-500 mt-2">School health, sports physicals, adolescent care</p>
               </div>
@@ -211,7 +211,7 @@ export default function PediatricsClinic() {
         {/* Call to Action */}
         <section className="py-16 bg-gradient-to-r from-jalaramBlue to-jalaramRed">
           <div className="max-w-4xl mx-auto px-6 text-center text-white">
-            <h2 className="text-3xl font-bold mb-4">Give Your Child the Best Healthcare</h2>
+            <h2 className="text-3xl font-bold mb-4">Give Your Baby the Best Healthcare</h2>
             <p className="text-xl mb-8 opacity-90">
               Schedule an appointment with our experienced pediatricians today.
             </p>
