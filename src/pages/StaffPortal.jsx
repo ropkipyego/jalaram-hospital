@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import {
-  Activity, CalendarDays, CheckCircle2, Clock3, LogOut, RefreshCw,
-  Search, ShieldCheck, Stethoscope, Users, XCircle
+  Activity, CalendarDays, CircleCheck, Clock, LogOut, RefreshCw,
+  Search, ShieldCheck, Stethoscope, Users, CircleX
 } from 'lucide-react'
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '')
@@ -160,11 +160,11 @@ export default function StaffPortal() {
           <button onClick={() => loadAppointments().catch((err) => setError(err.message))} className="inline-flex items-center justify-center gap-2 rounded-xl bg-white border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100"><RefreshCw className="w-4 h-4" /> Refresh queue</button>
         </div>
 
-        {error && <div role="alert" className="mb-5 rounded-xl bg-red-50 border border-red-200 p-3 text-sm text-red-700 flex items-center gap-2"><XCircle className="w-4 h-4 shrink-0" />{error}</div>}
+        {error && <div role="alert" className="mb-5 rounded-xl bg-red-50 border border-red-200 p-3 text-sm text-red-700 flex items-center gap-2"><CircleX className="w-4 h-4 shrink-0" />{error}</div>}
 
         <section className="grid sm:grid-cols-3 gap-4 mb-7">
-          <div className="rounded-2xl bg-white border border-slate-200 p-5"><div className="flex items-center justify-between text-slate-500 text-sm"><span>Needs attention</span><Clock3 className="w-5 h-5" /></div><p className="text-3xl font-bold text-slate-900 mt-3">{pendingCount}</p></div>
-          <div className="rounded-2xl bg-white border border-slate-200 p-5"><div className="flex items-center justify-between text-slate-500 text-sm"><span>Confirmed</span><CheckCircle2 className="w-5 h-5" /></div><p className="text-3xl font-bold text-slate-900 mt-3">{confirmedCount}</p></div>
+          <div className="rounded-2xl bg-white border border-slate-200 p-5"><div className="flex items-center justify-between text-slate-500 text-sm"><span>Needs attention</span><Clock className="w-5 h-5" /></div><p className="text-3xl font-bold text-slate-900 mt-3">{pendingCount}</p></div>
+          <div className="rounded-2xl bg-white border border-slate-200 p-5"><div className="flex items-center justify-between text-slate-500 text-sm"><span>Confirmed</span><CircleCheck className="w-5 h-5" /></div><p className="text-3xl font-bold text-slate-900 mt-3">{confirmedCount}</p></div>
           <div className="rounded-2xl bg-white border border-slate-200 p-5"><div className="flex items-center justify-between text-slate-500 text-sm"><span>Requested for today</span><CalendarDays className="w-5 h-5" /></div><p className="text-3xl font-bold text-slate-900 mt-3">{todayCount}</p></div>
         </section>
 
