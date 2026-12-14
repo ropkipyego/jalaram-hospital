@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import appointmentService, { DEPARTMENTS_LIST, DOCTORS_LIST, TIME_SLOTS } from '../services/appointmentService'
 import { trackAppointmentSubmission } from '../services/gtmService'
 import { useToast } from './ToastProvider'
-import { AlertTriangle, MessageCircle, Printer, CalendarDays } from 'lucide-react'
+import { AlertTriangle, CalendarDays, CheckCircle2, MessageCircle, Printer } from 'lucide-react'
 
 export default function BookAppointment({ initialDepartment = '', initialDoctor = '' }) {
   const { notify } = useToast()
