@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react'
-import { CheckCircle2 } from 'lucide-react'
 import appointmentService, { DEPARTMENTS_LIST, DOCTORS_LIST, TIME_SLOTS } from '../services/appointmentService'
 import { trackAppointmentSubmission } from '../services/gtmService'
 import { useToast } from './ToastProvider'
