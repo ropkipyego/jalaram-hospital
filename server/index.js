@@ -218,7 +218,7 @@ app.get('/api/news/:slug', asyncRoute(async (req, res) => {
 }))
 
 app.get('/api/manage/news', requireAuth, allowRoles('super_admin', 'admin', 'editor'), asyncRoute(async (_req, res) => {
-  const [articles] = await pool.execute('SELECT id, slug, title, category, excerpt, image_url, author_name, status, publish_at, published_at, updated_at FROM news_articles ORDER BY updated_at DESC LIMIT 300')
+  const [articles] = await pool.execute('SELECT id, slug, title, category, excerpt, content, image_url, author_name, status, publish_at, published_at, updated_at FROM news_articles ORDER BY updated_at DESC LIMIT 300')
   res.json({ success: true, articles })
 }))
 
