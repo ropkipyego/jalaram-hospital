@@ -4,7 +4,7 @@ import TopBar from '../components/TopBar'
 import Header from '../components/Header'
 import Contact from '../components/Contact'
 import Footer from '../components/Footer'
-import { PhoneCall, Siren, CalendarDays, MessageCircle, CarFront, BusFront, MapPin, Clock3, MapPinned, Mail } from 'lucide-react'
+import { PhoneCall, Siren, CalendarDays, MessageCircle, CarFront, BusFront } from 'lucide-react'
 
 export default function ContactPage() {
   return (
