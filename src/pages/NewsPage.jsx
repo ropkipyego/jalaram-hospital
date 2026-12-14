@@ -50,7 +50,21 @@ export default function NewsPage() {
     return () => unsubscribe()
   }, [])
 
-  const openArticle = async (article) => {\n    if (!API_BASE || !article.slug) { setSelectedArticle(article); return }\n    try {\n      const response = await fetch(`${API_BASE}/api/news/${encodeURIComponent(article.slug)}`)\n      const result = await response.json().catch(() => ({}))\n      if (!response.ok) throw new Error(result.message || 'Unable to open article.')\n      const item = result.article\n      setSelectedArticle({ ...item, image: item.image_url, author: item.author_name, date: item.published_at, readTime: '3 min read' })\n    } catch (error) {\n      console.error('Unable to open article:', error)\n      setSelectedArticle(article)\n    }\n  }\n\n  const categories = ['All', 'Public Health', 'Equipment Update', 'Community Health', 'Service Update', 'Staff Update']
+  const openArticle = async (article) => {
+    if (!API_BASE || !article.slug) { setSelectedArticle(article); return }
+    try {
+      const response = await fetch(`${API_BASE}/api/news/${encodeURIComponent(article.slug)}`)
+      const result = await response.json().catch(() => ({}))
+      if (!response.ok) throw new Error(result.message || 'Unable to open article.')
+      const item = result.article
+      setSelectedArticle({ ...item, image: item.image_url, author: item.author_name, date: item.published_at, readTime: '3 min read' })
+    } catch (error) {
+      console.error('Unable to open article:', error)
+      setSelectedArticle(article)
+    }
+  }
+
+  const categories = ['All', 'Public Health', 'Equipment Update', 'Community Health', 'Service Update', 'Staff Update']
 
   const filteredArticles = articles.filter(article => {
     const matchesCategory = selectedCategory === 'All' || article.category === selectedCategory
