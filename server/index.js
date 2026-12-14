@@ -227,7 +227,8 @@ app.post('/api/news', requireAuth, allowRoles('super_admin', 'admin', 'editor'),
   const slug = clean(req.body.slug, 220).toLowerCase()
   const category = clean(req.body.category, 100)
   const author = clean(req.body.authorName || req.session.user.name, 160)
-  const status = ['draft', 'review', 'published'].includes(req.body.status) ? req.body.status : 'draft'\n  const featured = req.body.featured === true ? 1 : 0
+  const status = ['draft', 'review', 'published'].includes(req.body.status) ? req.body.status : 'draft'
+  const featured = req.body.featured === true ? 1 : 0
   if (!title || !slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || !category || !req.body.content) {
     return res.status(400).json({ success: false, message: 'Title, valid slug, category and article content are required.' })
   }
@@ -255,7 +256,8 @@ app.patch('/api/news/:id', requireAuth, allowRoles('super_admin', 'admin', 'edit
   const title = value('title', current.title, 220)
   const slug = value('slug', current.slug, 220).toLowerCase()
   const category = value('category', current.category, 100)
-  const status = ['draft', 'review', 'published', 'archived'].includes(req.body.status) ? req.body.status : current.status\n  const featured = req.body.featured === undefined ? current.featured : (req.body.featured === true ? 1 : 0)
+  const status = ['draft', 'review', 'published', 'archived'].includes(req.body.status) ? req.body.status : current.status
+  const featured = req.body.featured === undefined ? current.featured : (req.body.featured === true ? 1 : 0)
   const rawContent = req.body.content === undefined ? current.content : String(req.body.content)
   const safeContent = sanitizeHtml(rawContent, {
     allowedTags: sanitizeHtml.defaults.allowedTags.concat(['img', 'h1', 'h2', 'u']),
@@ -274,7 +276,7 @@ app.patch('/api/news/:id', requireAuth, allowRoles('super_admin', 'admin', 'edit
 
 app.get('/api/news', asyncRoute(async (_req, res) => {
   const [articles] = await pool.execute(
-    "SELECT id, slug, title, category, excerpt, image_url, author_name, published_at FROM news_articles WHERE status = 'published' AND (publish_at IS NULL OR publish_at <= UTC_TIMESTAMP()) ORDER BY published_at DESC LIMIT 50"
+    "SELECT id, slug, title, category, excerpt, image_url, author_name, featured, published_at FROM news_articles WHERE status = 'published' AND (publish_at IS NULL OR publish_at <= UTC_TIMESTAMP()) ORDER BY published_at DESC LIMIT 50"
   )
   res.json({ success: true, articles })
 }))
