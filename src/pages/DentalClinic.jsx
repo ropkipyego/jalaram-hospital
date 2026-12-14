@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react'
+import { Tooth, Sparkles, Wrench, Bone, Baby, Camera, Monitor, Zap, PhoneCall, CalendarDays } from 'lucide-react'
 import SkipNavigation from '../components/SkipNavigation'
 import TopBar from '../components/TopBar'
 import Header from '../components/Header'
@@ -40,7 +41,7 @@ export default function DentalClinic() {
           <div className="relative z-10 h-full flex items-center">
             <div className="max-w-6xl mx-auto px-6 text-white">
               <div className="max-w-3xl">
-                <div className="text-6xl mb-6">🦷</div>
+                <Tooth className="w-10 h-10 mb-6 text-white" />
                 <h1 className="text-5xl font-bold mb-4">Dental Clinic</h1>
                 <p className="text-xl leading-relaxed">
                   Comprehensive dental care for the whole family, from routine cleanings to advanced restorative procedures, ensuring your smile stays healthy and bright.
@@ -62,7 +63,7 @@ export default function DentalClinic() {
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-3xl mb-4">🧽</div>
+                <Sparkles className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">Preventive Care</h3>
                 <p className="text-gray-600">
                   Regular cleanings, fluoride treatments, and oral health screenings to prevent dental problems.
@@ -70,7 +71,7 @@ export default function DentalClinic() {
               </div>
 
               <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-3xl mb-4">🔧</div>
+                <Wrench className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">Restorative Dentistry</h3>
                 <p className="text-gray-600">
                   Fillings, crowns, bridges, and implants to restore damaged or missing teeth to full function.
@@ -78,7 +79,7 @@ export default function DentalClinic() {
               </div>
 
               <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-3xl mb-4">✨</div>
+                <Sparkles className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">Cosmetic Dentistry</h3>
                 <p className="text-gray-600">
                   Teeth whitening, veneers, and smile makeovers to enhance the appearance of your smile.
@@ -86,7 +87,7 @@ export default function DentalClinic() {
               </div>
 
               <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-3xl mb-4">🦴</div>
+                <Bone className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">Oral Surgery</h3>
                 <p className="text-gray-600">
                   Tooth extractions, wisdom teeth removal, and minor oral surgical procedures.
@@ -94,7 +95,7 @@ export default function DentalClinic() {
               </div>
 
               <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-3xl mb-4">🦷</div>
+                <Tooth className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">Orthodontics</h3>
                 <p className="text-gray-600">
                   Braces and clear aligners to straighten teeth and correct bite problems.
@@ -102,7 +103,7 @@ export default function DentalClinic() {
               </div>
 
               <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-3xl mb-4">👶</div>
+                <Baby className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">Pediatric Dentistry</h3>
                 <p className="text-gray-600">
                   Specialized dental care for children in a friendly, comfortable environment.
@@ -158,7 +159,7 @@ export default function DentalClinic() {
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               <div className="bg-white rounded-lg shadow-md p-6 text-center">
                 <div className="w-24 h-24 bg-jalaramBlue/10 rounded-full mx-auto mb-4 flex items-center justify-center">
-                  <span className="text-2xl">📷</span>
+                  <Camera className="w-7 h-7 text-jalaramBlue" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2">Digital X-Rays</h3>
                 <p className="text-gray-600">
@@ -168,7 +169,7 @@ export default function DentalClinic() {
 
               <div className="bg-white rounded-lg shadow-md p-6 text-center">
                 <div className="w-24 h-24 bg-jalaramBlue/10 rounded-full mx-auto mb-4 flex items-center justify-center">
-                  <span className="text-2xl">🖥️</span>
+                  <Monitor className="w-7 h-7 text-jalaramBlue" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2">Intraoral Cameras</h3>
                 <p className="text-gray-600">
@@ -178,7 +179,7 @@ export default function DentalClinic() {
 
               <div className="bg-white rounded-lg shadow-md p-6 text-center">
                 <div className="w-24 h-24 bg-jalaramBlue/10 rounded-full mx-auto mb-4 flex items-center justify-center">
-                  <span className="text-2xl">⚡</span>
+                  <Zap className="w-7 h-7 text-jalaramBlue" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2">Laser Dentistry</h3>
                 <p className="text-gray-600">
@@ -201,7 +202,7 @@ export default function DentalClinic() {
                 href="tel:+254726100462"
                 className="bg-white text-jalaramBlue px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
               >
-                📞 Call: 0726100462
+                <PhoneCall className="w-4 h-4 inline mr-2" />Call: 0726100462
               </a>
               <button
                 onClick={() => {
@@ -212,7 +213,7 @@ export default function DentalClinic() {
                 }}
                 className="bg-jalaramRed text-white px-8 py-3 rounded-lg font-semibold hover:bg-red-700 transition-colors"
               >
-                📅 Book Appointment
+                <CalendarDays className="w-4 h-4 inline mr-2" />Book Appointment
               </button>
             </div>
           </div>
