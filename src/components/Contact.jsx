@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
-import { CarFront, BusFront, Ambulance } from 'lucide-react'
-import { PhoneCall, Mail, MapPin, Map, Clock3, CheckCircle2, CircleX, LoaderCircle, Send } from 'lucide-react'
+import { Ambulance, BusFront, CarFront, CheckCircle2, CircleX, Clock3, LoaderCircle, Mail, Map, MapPin, PhoneCall } from 'lucide-react'
 
 export default function Contact(){
   const [contactForm, setContactForm] = useState({
