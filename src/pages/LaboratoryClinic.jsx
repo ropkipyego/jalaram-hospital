@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react'
+import { FlaskConical, Droplet, Bug, Dna, Microscope, TestTube, Zap, CheckCircle2, Award, PhoneCall, CalendarDays } from 'lucide-react'
 import SkipNavigation from '../components/SkipNavigation'
 import TopBar from '../components/TopBar'
 import Header from '../components/Header'
@@ -40,7 +41,7 @@ export default function LaboratoryClinic() {
           <div className="relative z-10 h-full flex items-center">
             <div className="max-w-6xl mx-auto px-6 text-white">
               <div className="max-w-3xl">
-                <div className="text-6xl mb-6">🧪</div>
+                <FlaskConical className="w-10 h-10 mb-6 text-white" />
                 <h1 className="text-5xl font-bold mb-4">Laboratory & Diagnostics</h1>
                 <p className="text-xl leading-relaxed">
                   Comprehensive laboratory testing services with advanced equipment and certified technologists for accurate, timely diagnostic results.
@@ -62,7 +63,7 @@ export default function LaboratoryClinic() {
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-3xl mb-4">🩸</div>
+                <Droplet className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">Blood Tests</h3>
                 <p className="text-gray-600">
                   Complete blood count, blood chemistry panels, lipid profiles, and specialized blood analyses.
@@ -70,7 +71,7 @@ export default function LaboratoryClinic() {
               </div>
 
               <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-3xl mb-4">🦠</div>
+                <Bug className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">Microbiology</h3>
                 <p className="text-gray-600">
                   Bacterial cultures, sensitivity testing, and identification of infectious organisms.
@@ -78,7 +79,7 @@ export default function LaboratoryClinic() {
               </div>
 
               <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-3xl mb-4">🧬</div>
+                <Dna className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">Molecular Diagnostics</h3>
                 <p className="text-gray-600">
                   DNA/RNA testing, genetic analysis, and advanced molecular diagnostic procedures.
@@ -86,7 +87,7 @@ export default function LaboratoryClinic() {
               </div>
 
               <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-3xl mb-4">🔬</div>
+                <Microscope className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">Pathology</h3>
                 <p className="text-gray-600">
                   Tissue analysis, biopsy examination, and histopathological diagnostic services.
@@ -94,7 +95,7 @@ export default function LaboratoryClinic() {
               </div>
 
               <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-3xl mb-4">💧</div>
+                <Droplet className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">Urine Analysis</h3>
                 <p className="text-gray-600">
                   Complete urinalysis, kidney function tests, and urinary tract infection screening.
@@ -102,7 +103,7 @@ export default function LaboratoryClinic() {
               </div>
 
               <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-3xl mb-4">⚡</div>
+                <Zap className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">Emergency Labs</h3>
                 <p className="text-gray-600">
                   Stat laboratory services for urgent diagnostic needs with rapid turnaround times.
@@ -162,7 +163,7 @@ export default function LaboratoryClinic() {
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               <div className="bg-white rounded-lg shadow-md p-6 text-center">
                 <div className="w-24 h-24 bg-jalaramBlue/10 rounded-full mx-auto mb-4 flex items-center justify-center">
-                  <span className="text-2xl">✅</span>
+                  <CheckCircle2 className="w-7 h-7 text-emerald-600" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2">Quality Control</h3>
                 <p className="text-gray-600">
@@ -172,7 +173,7 @@ export default function LaboratoryClinic() {
 
               <div className="bg-white rounded-lg shadow-md p-6 text-center">
                 <div className="w-24 h-24 bg-jalaramBlue/10 rounded-full mx-auto mb-4 flex items-center justify-center">
-                  <span className="text-2xl">🏆</span>
+                  <Award className="w-7 h-7 text-jalaramBlue" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2">Certified Lab</h3>
                 <p className="text-gray-600">
@@ -241,7 +242,7 @@ export default function LaboratoryClinic() {
                 href="tel:+254726100462"
                 className="bg-white text-jalaramBlue px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
               >
-                📞 Call: 0726100462
+                <PhoneCall className="w-4 h-4 inline mr-2" />Call: 0726100462
               </a>
               <button
                 onClick={() => {
@@ -252,7 +253,7 @@ export default function LaboratoryClinic() {
                 }}
                 className="bg-jalaramRed text-white px-8 py-3 rounded-lg font-semibold hover:bg-red-700 transition-colors"
               >
-                📅 Book Appointment
+                <CalendarDays className="w-4 h-4 inline mr-2" />Book Appointment
               </button>
             </div>
           </div>
