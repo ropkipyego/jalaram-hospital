@@ -210,7 +210,7 @@ app.post('/api/appointments/:id/activity', requireAuth, allowRoles('super_admin'
 
 app.get('/api/news/:slug', asyncRoute(async (req, res) => {
   const [rows] = await pool.execute(
-    "SELECT id, slug, title, category, excerpt, content, image_url, author_name, published_at FROM news_articles WHERE slug = ? AND status = 'published' AND (publish_at IS NULL OR publish_at <= UTC_TIMESTAMP()) LIMIT 1",
+    "SELECT id, slug, title, category, excerpt, content, image_url, author_name, featured, published_at FROM news_articles WHERE slug = ? AND status = 'published' AND (publish_at IS NULL OR publish_at <= UTC_TIMESTAMP()) LIMIT 1",
     [clean(req.params.slug, 220)]
   )
   if (!rows.length) return res.status(404).json({ success: false, message: 'Article not found.' })
@@ -218,7 +218,7 @@ app.get('/api/news/:slug', asyncRoute(async (req, res) => {
 }))
 
 app.get('/api/manage/news', requireAuth, allowRoles('super_admin', 'admin', 'editor'), asyncRoute(async (_req, res) => {
-  const [articles] = await pool.execute('SELECT id, slug, title, category, excerpt, content, image_url, author_name, status, publish_at, published_at, updated_at FROM news_articles ORDER BY updated_at DESC LIMIT 300')
+  const [articles] = await pool.execute('SELECT id, slug, title, category, excerpt, content, image_url, author_name, featured, status, publish_at, published_at, updated_at FROM news_articles ORDER BY updated_at DESC LIMIT 300')
   res.json({ success: true, articles })
 }))
 
@@ -227,7 +227,7 @@ app.post('/api/news', requireAuth, allowRoles('super_admin', 'admin', 'editor'),
   const slug = clean(req.body.slug, 220).toLowerCase()
   const category = clean(req.body.category, 100)
   const author = clean(req.body.authorName || req.session.user.name, 160)
-  const status = ['draft', 'review', 'published'].includes(req.body.status) ? req.body.status : 'draft'
+  const status = ['draft', 'review', 'published'].includes(req.body.status) ? req.body.status : 'draft'\n  const featured = req.body.featured === true ? 1 : 0
   if (!title || !slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || !category || !req.body.content) {
     return res.status(400).json({ success: false, message: 'Title, valid slug, category and article content are required.' })
   }
@@ -238,8 +238,8 @@ app.post('/api/news', requireAuth, allowRoles('super_admin', 'admin', 'editor'),
   })
   const publishAt = req.body.publishAt ? new Date(req.body.publishAt) : null
   const [result] = await pool.execute(
-    'INSERT INTO news_articles (slug, title, category, excerpt, content, image_url, author_name, status, publish_at, published_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, IF(? = \'published\', UTC_TIMESTAMP(), NULL), ?, ?)',
-    [slug, title, category, clean(req.body.excerpt, 600) || null, safeContent, clean(req.body.imageUrl, 500) || null, author, status, publishAt, status, req.session.user.id, req.session.user.id]
+    'INSERT INTO news_articles (slug, title, category, excerpt, content, image_url, author_name, featured, status, publish_at, published_at, created_by, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, IF(? = \'published\', UTC_TIMESTAMP(), NULL), ?, ?)',
+    [slug, title, category, clean(req.body.excerpt, 600) || null, safeContent, clean(req.body.imageUrl, 500) || null, author, featured, status, publishAt, status, req.session.user.id, req.session.user.id]
   )
   await writeAudit(req, 'news_created', 'news_article', result.insertId, { status })
   res.status(201).json({ success: true, id: result.insertId })
@@ -255,7 +255,7 @@ app.patch('/api/news/:id', requireAuth, allowRoles('super_admin', 'admin', 'edit
   const title = value('title', current.title, 220)
   const slug = value('slug', current.slug, 220).toLowerCase()
   const category = value('category', current.category, 100)
-  const status = ['draft', 'review', 'published', 'archived'].includes(req.body.status) ? req.body.status : current.status
+  const status = ['draft', 'review', 'published', 'archived'].includes(req.body.status) ? req.body.status : current.status\n  const featured = req.body.featured === undefined ? current.featured : (req.body.featured === true ? 1 : 0)
   const rawContent = req.body.content === undefined ? current.content : String(req.body.content)
   const safeContent = sanitizeHtml(rawContent, {
     allowedTags: sanitizeHtml.defaults.allowedTags.concat(['img', 'h1', 'h2', 'u']),
@@ -265,8 +265,8 @@ app.patch('/api/news/:id', requireAuth, allowRoles('super_admin', 'admin', 'edit
   if (!title || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || !category) return res.status(400).json({ success: false, message: 'Article title, slug or category is invalid.' })
   const publishAt = req.body.publishAt === undefined ? current.publish_at : (req.body.publishAt ? new Date(req.body.publishAt) : null)
   await pool.execute(
-    "UPDATE news_articles SET slug=?, title=?, category=?, excerpt=?, content=?, image_url=?, author_name=?, status=?, publish_at=?, published_at=IF(?='published', COALESCE(published_at, UTC_TIMESTAMP()), published_at), updated_by=? WHERE id=?",
-    [slug, title, category, value('excerpt', current.excerpt, 600), safeContent, value('imageUrl', current.image_url, 500), value('authorName', current.author_name, 160), status, publishAt, status, req.session.user.id, req.params.id]
+    "UPDATE news_articles SET slug=?, title=?, category=?, excerpt=?, content=?, image_url=?, author_name=?, featured=?, status=?, publish_at=?, published_at=IF(?='published', COALESCE(published_at, UTC_TIMESTAMP()), published_at), updated_by=? WHERE id=?",
+    [slug, title, category, value('excerpt', current.excerpt, 600), safeContent, value('imageUrl', current.image_url, 500), value('authorName', current.author_name, 160), featured, status, publishAt, status, req.session.user.id, req.params.id]
   )
   await writeAudit(req, 'news_updated', 'news_article', req.params.id, { status })
   res.json({ success: true })
