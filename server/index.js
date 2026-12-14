@@ -312,13 +312,90 @@ app.post('/api/jobs/:id/applications', publicLimiter, cvUpload.single('cv'), asy
     return res.status(404).json({ success: false, message: 'This vacancy is no longer accepting applications.' })
   }
   const ref = reference('JALHR')
-  await pool.execute(
+  const [application] = await pool.execute(
     `INSERT INTO job_applications
       (reference_code, job_id, applicant_name, email, phone, cover_letter, cv_storage_key, cv_original_name, cv_mime_type, cv_size_bytes, consent_at)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, UTC_TIMESTAMP())`,
     [ref, req.params.id, name, email, phone, clean(req.body.coverLetter, 5000) || null, path.basename(req.file.path), path.basename(req.file.originalname), req.file.mimetype, req.file.size]
   )
+  await pool.execute(
+    "INSERT INTO job_application_history (application_id, new_status, action_type, action_note) VALUES (?, 'submitted', 'status_change', 'Application received through the careers page.')",
+    [application.insertId]
+  )
   res.status(201).json({ success: true, reference: ref })
+}))
+
+app.post('/api/jobs', requireAuth, allowRoles('super_admin', 'admin', 'hr'), asyncRoute(async (req, res) => {
+  const title = clean(req.body.title, 180)
+  const department = clean(req.body.department, 120)
+  const description = clean(req.body.description, 10000)
+  const employmentType = ['full_time','part_time','contract','internship','locum'].includes(req.body.employmentType) ? req.body.employmentType : 'full_time'
+  if (!title || !department || !description) return res.status(400).json({ success: false, message: 'Job title, department and description are required.' })
+  const status = req.body.status === 'published' ? 'published' : 'draft'
+  const [result] = await pool.execute(
+    'INSERT INTO job_openings (title, department, employment_type, location, description, requirements, application_instructions, closes_at, status, created_by, published_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, IF(? = \'published\', UTC_TIMESTAMP(), NULL))',
+    [title, department, employmentType, clean(req.body.location, 180) || 'Nakuru, Kenya', description, clean(req.body.requirements, 10000) || null, clean(req.body.applicationInstructions, 3000) || null, req.body.closesAt || null, status, req.session.user.id, status]
+  )
+  await writeAudit(req, 'job_created', 'job_opening', result.insertId, { status })
+  res.status(201).json({ success: true, id: result.insertId })
+}))
+
+app.patch('/api/jobs/:id', requireAuth, allowRoles('super_admin', 'admin', 'hr'), asyncRoute(async (req, res) => {
+  const [rows] = await pool.execute('SELECT * FROM job_openings WHERE id = ?', [req.params.id])
+  if (!rows.length) return res.status(404).json({ success: false, message: 'Vacancy not found.' })
+  const job = rows[0]
+  const val = (key, old, max = 10000) => req.body[key] === undefined ? old : clean(req.body[key], max)
+  const title = val('title', job.title, 180)
+  const department = val('department', job.department, 120)
+  const description = val('description', job.description)
+  const employmentType = req.body.employmentType === undefined ? job.employment_type : req.body.employmentType
+  const status = ['draft','published','closed','archived'].includes(req.body.status) ? req.body.status : job.status
+  if (!['full_time','part_time','contract','internship','locum'].includes(employmentType) || !title || !department || !description) return res.status(400).json({ success: false, message: 'Invalid vacancy details.' })
+  await pool.execute(
+    "UPDATE job_openings SET title=?, department=?, employment_type=?, location=?, description=?, requirements=?, application_instructions=?, closes_at=?, status=?, published_at=IF(?='published', COALESCE(published_at, UTC_TIMESTAMP()), published_at) WHERE id=?",
+    [title, department, employmentType, val('location', job.location, 180), description, val('requirements', job.requirements), val('applicationInstructions', job.application_instructions, 3000), req.body.closesAt === undefined ? job.closes_at : req.body.closesAt || null, status, status, req.params.id]
+  )
+  await writeAudit(req, 'job_updated', 'job_opening', req.params.id, { status })
+  res.json({ success: true })
+}))
+
+app.get('/api/hr/applications', requireAuth, allowRoles('super_admin', 'admin', 'hr'), asyncRoute(async (_req, res) => {
+  const [applications] = await pool.execute(
+    'SELECT a.id, a.reference_code, a.applicant_name, a.email, a.phone, a.status, a.created_at, j.title AS job_title, j.department FROM job_applications a JOIN job_openings j ON j.id = a.job_id ORDER BY a.created_at DESC LIMIT 500'
+  )
+  res.json({ success: true, applications })
+}))
+
+app.patch('/api/hr/applications/:id/status', requireAuth, allowRoles('super_admin', 'admin', 'hr'), asyncRoute(async (req, res) => {
+  const allowed = ['submitted','under_review','shortlisted','interview_scheduled','interviewed','offered','hired','rejected','withdrawn']
+  const status = clean(req.body.status, 40)
+  if (!allowed.includes(status)) return res.status(400).json({ success: false, message: 'Invalid application status.' })
+  const connection = await pool.getConnection()
+  try {
+    await connection.beginTransaction()
+    const [rows] = await connection.execute('SELECT id, status FROM job_applications WHERE id = ? FOR UPDATE', [req.params.id])
+    if (!rows.length) { await connection.rollback(); return res.status(404).json({ success: false, message: 'Application not found.' }) }
+    await connection.execute('UPDATE job_applications SET status = ? WHERE id = ?', [status, req.params.id])
+    await connection.execute(
+      'INSERT INTO job_application_history (application_id, previous_status, new_status, action_type, action_note, performed_by) VALUES (?, ?, ?, \'status_change\', ?, ?)',
+      [req.params.id, rows[0].status, status, clean(req.body.note, 2000) || null, req.session.user.id]
+    )
+    await connection.commit()
+    await writeAudit(req, 'job_application_status_changed', 'job_application', req.params.id, { status })
+    res.json({ success: true, status })
+  } catch (error) {
+    await connection.rollback()
+    throw error
+  } finally { connection.release() }
+}))
+
+app.get('/api/hr/applications/:id/cv', requireAuth, allowRoles('super_admin', 'admin', 'hr'), asyncRoute(async (req, res) => {
+  const [rows] = await pool.execute('SELECT cv_storage_key, cv_original_name FROM job_applications WHERE id = ?', [req.params.id])
+  if (!rows.length) return res.status(404).json({ success: false, message: 'Application not found.' })
+  const filePath = path.join(privateUploadDir, path.basename(rows[0].cv_storage_key))
+  if (!fs.existsSync(filePath)) return res.status(404).json({ success: false, message: 'CV file is unavailable.' })
+  await writeAudit(req, 'job_cv_viewed', 'job_application', req.params.id)
+  res.download(filePath, path.basename(rows[0].cv_original_name))
 }))
 
 app.use((error, _req, res, _next) => {
