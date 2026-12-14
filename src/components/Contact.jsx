@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Ambulance, BusFront, CarFront, CheckCircle2, CircleX, Clock3, LoaderCircle, Mail, Map, MapPin, PhoneCall } from 'lucide-react'
+import { Ambulance, BusFront, CarFront, CircleCheck, CircleX, Clock, LoaderCircle, Mail, Map, MapPin, PhoneCall } from 'lucide-react'
 
 export default function Contact(){
   const [contactForm, setContactForm] = useState({
@@ -90,7 +90,7 @@ export default function Contact(){
 
             <div className="p-6 bg-white rounded-xl shadow">
               <h3 className="font-semibold text-jalaramBlue mb-4 flex items-center gap-2">
-                <Clock3 className="w-5 h-5" aria-hidden="true" /> Office Hours
+                <Clock className="w-5 h-5" aria-hidden="true" /> Office Hours
               </h3>
               <p className="text-sm text-gray-600 mb-2">Regular Hours:</p>
               <p className="text-sm font-medium">Monday - Saturday</p>
@@ -108,7 +108,7 @@ export default function Contact(){
               {submitStatus === 'success' && (
                 <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-xl">
                   <div className="flex items-center gap-3">
-                    <CheckCircle2 className="w-7 h-7 text-green-600 shrink-0" aria-hidden="true" />
+                    <CircleCheck className="w-7 h-7 text-green-600 shrink-0" aria-hidden="true" />
                     <div>
                       <h4 className="font-semibold text-green-800">Message Sent!</h4>
                       <p className="text-sm text-green-700">Thank you for contacting us. We'll get back to you soon.</p>
