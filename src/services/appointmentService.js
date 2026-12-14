@@ -1,7 +1,7 @@
 // Appointment Service for Jalaram Hospital
 // Manages real slot bookings, local persistence, status tracking, and staff dashboard integration.
 
-const STORAGE_KEY = 'jalaram_hospital_appointments_v1'
+const STORAGE_KEY = 'jalaram_hospital_appointments_v1'\nconst API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\\/$/, '')
 
 export const DOCTORS_LIST = [
   {
