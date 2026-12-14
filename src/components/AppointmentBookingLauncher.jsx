@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { CalendarDays, Clock3, ShieldCheck } from 'lucide-react'
+import { CalendarDays, Clock, ShieldCheck } from 'lucide-react'
 import BookAppointment from './BookAppointment'
 import Modal from './Modal'
 
@@ -16,7 +16,7 @@ export default function AppointmentBookingLauncher({ initialDepartment = '', ini
                 <h2 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">Request an appointment</h2>
                 <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base">Choose your preferred clinic, date and time. Our team will contact you to confirm availability.</p>
                 <div className="mt-5 flex flex-wrap gap-4 text-xs font-medium text-slate-500">
-                  <span className="inline-flex items-center gap-1.5"><Clock3 size={15}/> 24/7 emergency line available</span>
+                  <span className="inline-flex items-center gap-1.5"><Clock size={15}/> 24/7 emergency line available</span>
                   <span className="inline-flex items-center gap-1.5"><ShieldCheck size={15}/> Request reviewed by hospital staff</span>
                 </div>
               </div>
