@@ -15,7 +15,11 @@ const sanitizeHtml = require('sanitize-html')
 const app = express()
 const port = Number(process.env.PORT || 3001)
 const required = ['DB_HOST', 'DB_NAME', 'DB_USER', 'DB_PASSWORD', 'SESSION_SECRET', 'PRIVATE_UPLOAD_DIR']
-const missing = required.filter((key) => !process.env[key])\nif (process.env.SESSION_SECRET && Buffer.byteLength(process.env.SESSION_SECRET) < 32) {\n  console.error('SESSION_SECRET must contain at least 32 bytes.')\n  process.exit(1)\n}
+const missing = required.filter((key) => !process.env[key])
+if (process.env.SESSION_SECRET && Buffer.byteLength(process.env.SESSION_SECRET) < 32) {
+  console.error('SESSION_SECRET must contain at least 32 bytes.')
+  process.exit(1)
+}
 if (missing.length) {
   console.error(`Missing required environment variables: ${missing.join(', ')}`)
   process.exit(1)
@@ -65,6 +69,14 @@ app.use(session({
   }
 }))
 
+app.use((req, res, next) => {
+  if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method)) {
+    const origin = req.get('origin')
+    if (origin && !allowedOrigins.includes(origin)) return res.status(403).json({ success: false, message: 'Request origin is not allowed.' })
+  }
+  next()
+})
+
 const loginLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 8, standardHeaders: 'draft-7', legacyHeaders: false })
 const publicLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 30, standardHeaders: 'draft-7', legacyHeaders: false })
 const asyncRoute = (handler) => (req, res, next) => Promise.resolve(handler(req, res, next)).catch(next)
@@ -72,8 +84,18 @@ const requireAuth = (req, res, next) => {
   if (!req.session.user) return res.status(401).json({ success: false, message: 'Authentication required.' })
   next()
 }
+const allowRoles = (...roles) => (req, res, next) => {
+  if (!req.session.user || !roles.includes(req.session.user.role)) return res.status(403).json({ success: false, message: 'You do not have permission to perform this action.' })
+  next()
+}
 const clean = (value, max = 255) => String(value || '').trim().slice(0, max)
-const writeAudit = async (req, action, entityType, entityId, details = null) => {\n  await pool.execute(\n    'INSERT INTO ops_audit_log (staff_user_id, action, entity_type, entity_id, ip_address, user_agent, details) VALUES (?, ?, ?, ?, ?, ?, ?)',\n    [req.session.user?.id || null, action, entityType, entityId ? String(entityId) : null, req.ip, clean(req.get('user-agent'), 500), details ? JSON.stringify(details) : null]\n  )\n}\nconst reference = (prefix) => `${prefix}-${new Date().getFullYear()}-${crypto.randomBytes(4).toString('hex').toUpperCase()}`
+const writeAudit = async (req, action, entityType, entityId, details = null) => {
+  await pool.execute(
+    'INSERT INTO ops_audit_log (staff_user_id, action, entity_type, entity_id, ip_address, user_agent, details) VALUES (?, ?, ?, ?, ?, ?, ?)',
+    [req.session.user?.id || null, action, entityType, entityId ? String(entityId) : null, req.ip, clean(req.get('user-agent'), 500), details ? JSON.stringify(details) : null]
+  )
+}
+const reference = (prefix) => `${prefix}-${new Date().getFullYear()}-${crypto.randomBytes(4).toString('hex').toUpperCase()}`
 
 app.get('/api/health', asyncRoute(async (_req, res) => {
   await pool.query('SELECT 1')
