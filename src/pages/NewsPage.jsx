@@ -57,14 +57,14 @@ export default function NewsPage() {
       const result = await response.json().catch(() => ({}))
       if (!response.ok) throw new Error(result.message || 'Unable to open article.')
       const item = result.article
-      setSelectedArticle({ ...item, image: item.image_url, author: item.author_name, date: item.published_at, readTime: '3 min read' })
+      setSelectedArticle({ ...item, image: item.image_url || '/assets/hospital-about-hero.jpg', author: item.author_name || 'Jalaram Hospital', excerpt: item.excerpt || '', date: item.published_at, readTime: '3 min read' })
     } catch (error) {
       console.error('Unable to open article:', error)
       setSelectedArticle(article)
     }
   }
 
-  const categories = ['All', 'Public Health', 'Equipment Update', 'Community Health', 'Service Update', 'Staff Update']
+  const categories = ['All', ...new Set(articles.map((article) => article.category).filter(Boolean))]
 
   const filteredArticles = articles.filter(article => {
     const matchesCategory = selectedCategory === 'All' || article.category === selectedCategory
