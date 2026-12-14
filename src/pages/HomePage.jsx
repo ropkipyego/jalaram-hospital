@@ -12,6 +12,7 @@ import Departments from '../components/Departments'
 import AppointmentBookingLauncher from '../components/AppointmentBookingLauncher'
 import GoogleReviews from '../components/GoogleReviews'
 import News from '../components/News'
+import CareersPreview from '../components/CareersPreview'
 import FAQ from '../components/FAQ'
 import ContactBrief from '../components/ContactBrief'
 import Footer from '../components/Footer'
@@ -52,6 +53,7 @@ export default function HomePage() {
           <AppointmentBookingLauncher />
           <GoogleReviews />
           <News />
+          <CareersPreview />
           <FAQ />
           <ContactBrief />
         </main>
