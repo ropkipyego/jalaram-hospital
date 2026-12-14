@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react'
+import { Bone, Search, Pill, Wrench, PhoneCall, CheckCircle2 } from 'lucide-react'
 import SkipNavigation from '../components/SkipNavigation'
 import TopBar from '../components/TopBar'
 import Header from '../components/Header'
@@ -30,7 +31,7 @@ export default function OrthopedicsClinic() {
         <section className="bg-gradient-to-r from-jalaramBlue/10 to-jalaramRed/5 py-16">
           <div className="max-w-6xl mx-auto px-6">
             <div className="text-center">
-              <div className="text-6xl mb-6">🦴</div>
+              <Bone className="w-10 h-10 mb-6 text-white" />
               <h1 className="text-4xl md:text-5xl font-bold text-jalaramBlue mb-4">Orthopedics Clinic</h1>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto">
                 Specialized care for bone, joint, and musculoskeletal conditions with modern treatment approaches and rehabilitation services.
@@ -50,21 +51,21 @@ export default function OrthopedicsClinic() {
                 </p>
                 <div className="space-y-4">
                   <div className="flex items-start gap-3">
-                    <span className="text-jalaramBlue text-xl">✓</span>
+                    <CheckCircle2 className="w-5 h-5 text-jalaramBlue" />
                     <div>
                       <h3 className="font-semibold text-jalaramBlue">Comprehensive Diagnosis</h3>
                       <p className="text-gray-600 text-sm">Advanced imaging and diagnostic techniques for accurate assessment</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <span className="text-jalaramBlue text-xl">✓</span>
+                    <CheckCircle2 className="w-5 h-5 text-jalaramBlue" />
                     <div>
                       <h3 className="font-semibold text-jalaramBlue">Non-Surgical Treatments</h3>
                       <p className="text-gray-600 text-sm">Conservative treatment options including therapy and medication</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <span className="text-jalaramBlue text-xl">✓</span>
+                    <CheckCircle2 className="w-5 h-5 text-jalaramBlue" />
                     <div>
                       <h3 className="font-semibold text-jalaramBlue">Surgical Excellence</h3>
                       <p className="text-gray-600 text-sm">Advanced surgical procedures when conservative treatment isn't sufficient</p>
@@ -108,21 +109,21 @@ export default function OrthopedicsClinic() {
             <div className="grid md:grid-cols-3 gap-8">
               <div className="text-center bg-white p-6 rounded-xl shadow-sm">
                 <div className="bg-jalaramBlue/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-2xl">🔍</span>
+                  <Search className="w-7 h-7 text-jalaramBlue" />
                 </div>
                 <h3 className="font-semibold text-jalaramBlue mb-3">Accurate Diagnosis</h3>
                 <p className="text-gray-600 text-sm">Comprehensive examination, X-rays, MRI, and other diagnostic tools</p>
               </div>
               <div className="text-center bg-white p-6 rounded-xl shadow-sm">
                 <div className="bg-jalaramBlue/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-2xl">💊</span>
+                  <Pill className="w-7 h-7 text-jalaramBlue" />
                 </div>
                 <h3 className="font-semibold text-jalaramBlue mb-3">Conservative Care</h3>
                 <p className="text-gray-600 text-sm">Physical therapy, medications, injections, and lifestyle modifications</p>
               </div>
               <div className="text-center bg-white p-6 rounded-xl shadow-sm">
                 <div className="bg-jalaramBlue/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-2xl">🔧</span>
+                  <Wrench className="w-7 h-7 text-jalaramBlue" />
                 </div>
                 <h3 className="font-semibold text-jalaramBlue mb-3">Surgical Solutions</h3>
                 <p className="text-gray-600 text-sm">Minimally invasive and traditional surgical procedures when needed</p>
@@ -149,7 +150,7 @@ export default function OrthopedicsClinic() {
                 href="tel:+254726100462" 
                 className="inline-block px-8 py-4 border-2 border-white text-white rounded-lg font-semibold hover:bg-white hover:text-jalaramBlue transition-all duration-300 hover:shadow-2xl hover:shadow-white/20 animate-pulse hover:animate-none"
               >
-                📞 Call Now: +254 726100462
+                <PhoneCall className="w-4 h-4 inline mr-2" />Call Now: +254 726100462
 
               </a>
             </div>
