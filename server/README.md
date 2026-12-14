@@ -12,15 +12,15 @@ The API and React interfaces are the first implementation of the hospital operat
 - `GET /api/news`, `GET /api/news/:slug` — published articles.
 - `GET /api/manage/news`, `POST /api/news`, `PATCH /api/news/:id` — role-restricted news CMS API, including draft/review/publish and featured articles.
 - `GET /api/jobs`, `GET /api/manage/jobs`, `POST /api/jobs`, `PATCH /api/jobs/:id` — public vacancies and role-restricted HR vacancy management.
-- `POST /api/jobs/:id/applications` — public PDF CV application intake to private disk storage.
+- `POST /api/jobs/:id/applications` — public application intake; name, phone, email and consent are required, a short message is optional, and a PDF CV can be attached optionally to private disk storage.
 - `GET /api/hr/applications`, `PATCH /api/hr/applications/:id/status`, `GET /api/hr/applications/:id/cv` — HR application review, status workflow and permission-checked CV retrieval.
 
 ## Implemented React routes
 
 - `/staff` — staff sign-in and appointment queue.
 - `/staff/hr` — HR applications and CV review.
-- `/staff/content` — news article and job vacancy management.
-- `/careers` — public vacancies and application modal.
+- `/staff/content` — HR-only vacancy management (news/blog editing is not exposed in this workspace).
+- `/careers` — public vacancies and a short application form with an optional CV upload. The homepage also previews up to three current vacancies.
 - `/news` — reads published articles from the Node API when `VITE_API_BASE_URL` is configured; otherwise it retains the legacy browser-side fallback.
 
 The public appointment form also switches to the Node API when `VITE_API_BASE_URL` is configured. Without it, the existing PHP endpoint remains the fallback.
@@ -49,7 +49,7 @@ Do not put database passwords, session secrets or other credentials in Git, Reac
 1. Back up the approved MySQL database.
 2. Select that database in phpMyAdmin.
 3. Import `server/database/operations.sql`.
-4. Import `backend/database/jobs.sql`.
+4. Import `backend/database/jobs.sql` for a new recruitment schema. For an existing recruitment table, back it up and run `backend/database/jobs-optional-cv-migration.sql` once to allow applications without CV attachments.
 5. Do not import these schemas into production until the hospital approves the target database and backup.
 
 The new Node appointment tables use the `ops_` prefix and do not overwrite the legacy PHP `appointments` table. The two booking systems are not automatically synchronised.
