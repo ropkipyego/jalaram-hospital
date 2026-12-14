@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react'
+import { Hospital, ClipboardList, Bed, CalendarDays, Sparkles, Stethoscope, Zap, PhoneCall, CheckCircle2 } from 'lucide-react'
 import SkipNavigation from '../components/SkipNavigation'
 import TopBar from '../components/TopBar'
 import Header from '../components/Header'
@@ -30,7 +31,7 @@ export default function SurgeryClinic() {
         <section className="bg-gradient-to-r from-jalaramBlue/10 to-jalaramRed/5 py-16">
           <div className="max-w-6xl mx-auto px-6">
             <div className="text-center">
-              <div className="text-6xl mb-6">🏥</div>
+              <Hospital className="w-10 h-10 mb-6 text-white" />
               <h1 className="text-4xl md:text-5xl font-bold text-jalaramBlue mb-4">Surgery & General Surgery</h1>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto">
                 Advanced surgical procedures with modern sterile theatres and expert surgical specialists for optimal patient outcomes.
@@ -50,21 +51,21 @@ export default function SurgeryClinic() {
                 </p>
                 <div className="space-y-4">
                   <div className="flex items-start gap-3">
-                    <span className="text-jalaramBlue text-xl">✓</span>
+                    <CheckCircle2 className="w-5 h-5 text-jalaramBlue" />
                     <div>
                       <h3 className="font-semibold text-jalaramBlue">Modern Operating Theatres</h3>
                       <p className="text-gray-600 text-sm">Fully equipped sterile environments with advanced surgical technology</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <span className="text-jalaramBlue text-xl">✓</span>
+                    <CheckCircle2 className="w-5 h-5 text-jalaramBlue" />
                     <div>
                       <h3 className="font-semibold text-jalaramBlue">Expert Surgical Team</h3>
                       <p className="text-gray-600 text-sm">Experienced surgeons, anesthesiologists, and surgical nurses</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <span className="text-jalaramBlue text-xl">✓</span>
+                    <CheckCircle2 className="w-5 h-5 text-jalaramBlue" />
                     <div>
                       <h3 className="font-semibold text-jalaramBlue">Comprehensive Care</h3>
                       <p className="text-gray-600 text-sm">Pre-operative assessment through post-operative recovery</p>
@@ -108,28 +109,28 @@ export default function SurgeryClinic() {
             <div className="grid md:grid-cols-4 gap-6">
               <div className="text-center bg-white p-6 rounded-xl shadow-sm">
                 <div className="bg-jalaramBlue/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-2xl">📋</span>
+                  <ClipboardList className="w-7 h-7 text-jalaramBlue" />
                 </div>
                 <h3 className="font-semibold text-jalaramBlue mb-3">Pre-Operative Assessment</h3>
                 <p className="text-gray-600 text-sm">Comprehensive evaluation, medical clearance, and surgical planning</p>
               </div>
               <div className="text-center bg-white p-6 rounded-xl shadow-sm">
                 <div className="bg-jalaramBlue/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-2xl">🏥</span>
+                  <Hospital className="w-7 h-7 text-jalaramBlue" />
                 </div>
                 <h3 className="font-semibold text-jalaramBlue mb-3">Surgery Day</h3>
                 <p className="text-gray-600 text-sm">Expert surgical care in our modern, sterile operating theatres</p>
               </div>
               <div className="text-center bg-white p-6 rounded-xl shadow-sm">
                 <div className="bg-jalaramBlue/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-2xl">🛏️</span>
+                  <Bed className="w-7 h-7 text-jalaramBlue" />
                 </div>
                 <h3 className="font-semibold text-jalaramBlue mb-3">Recovery</h3>
                 <p className="text-gray-600 text-sm">Post-operative monitoring and pain management in comfortable rooms</p>
               </div>
               <div className="text-center bg-white p-6 rounded-xl shadow-sm">
                 <div className="bg-jalaramBlue/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-2xl">📅</span>
+                  <CalendarDays className="w-7 h-7 text-jalaramBlue" />
                 </div>
                 <h3 className="font-semibold text-jalaramBlue mb-3">Follow-Up Care</h3>
                 <p className="text-gray-600 text-sm">Regular check-ups to ensure proper healing and recovery</p>
@@ -149,17 +150,17 @@ export default function SurgeryClinic() {
             </div>
             <div className="grid md:grid-cols-3 gap-8">
               <div className="text-center">
-                <div className="text-4xl mb-4">🧼</div>
+                <Sparkles className="w-9 h-9 mb-4 text-jalaramBlue" />
                 <h3 className="font-semibold text-jalaramBlue mb-3">Sterile Environment</h3>
                 <p className="text-gray-600 text-sm">Strict infection control protocols and sterile operating conditions</p>
               </div>
               <div className="text-center">
-                <div className="text-4xl mb-4">👨‍⚕️</div>
+                <Stethoscope className="w-9 h-9 mb-4 text-jalaramBlue" />
                 <h3 className="font-semibold text-jalaramBlue mb-3">Expert Team</h3>
                 <p className="text-gray-600 text-sm">Highly trained surgeons and medical professionals</p>
               </div>
               <div className="text-center">
-                <div className="text-4xl mb-4">⚡</div>
+                <Zap className="w-9 h-9 mb-4 text-jalaramBlue" />
                 <h3 className="font-semibold text-jalaramBlue mb-3">Modern Equipment</h3>
                 <p className="text-gray-600 text-sm">State-of-the-art surgical instruments and monitoring systems</p>
               </div>
@@ -185,7 +186,7 @@ export default function SurgeryClinic() {
                 href="tel:+254726100462" 
                 className="inline-block px-8 py-4 border-2 border-white text-white rounded-lg font-semibold hover:bg-white hover:text-jalaramBlue transition-all animate-pulse hover:animate-none hover:shadow-lg"
               >
-                📞 Call Now: +254 726100462
+                <PhoneCall className="w-4 h-4 inline mr-2" />Call Now: +254 726100462
 
               </a>
             </div>
