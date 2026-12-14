@@ -20,7 +20,11 @@ if (process.env.SESSION_SECRET && Buffer.byteLength(process.env.SESSION_SECRET) 
   console.error('SESSION_SECRET must contain at least 32 bytes.')
   process.exit(1)
 }
-if (process.env.PRIVATE_UPLOAD_DIR && !path.isAbsolute(process.env.PRIVATE_UPLOAD_DIR)) {\n  console.error('PRIVATE_UPLOAD_DIR must be an absolute path outside the public web root.')\n  process.exit(1)\n}\nif (missing.length) {
+if (process.env.PRIVATE_UPLOAD_DIR && !path.isAbsolute(process.env.PRIVATE_UPLOAD_DIR)) {
+  console.error('PRIVATE_UPLOAD_DIR must be an absolute path outside the public web root.')
+  process.exit(1)
+}
+if (missing.length) {
   console.error(`Missing required environment variables: ${missing.join(', ')}`)
   process.exit(1)
 }
