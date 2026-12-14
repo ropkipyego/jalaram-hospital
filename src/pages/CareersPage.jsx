@@ -116,7 +116,7 @@ export default function CareersPage() {
       </main>
       <Footer />
 
-      <Modal open={Boolean(selectedJob)} onClose={closeModal} title={selectedJob ? `Apply: ${selectedJob.title}` : 'Job application'} description="Complete the form and attach your CV as a PDF." size="max-w-2xl">
+      <Modal open={Boolean(selectedJob)} onClose={() => { if (!submitting) closeModal() }} title={selectedJob ? `Apply: ${selectedJob.title}` : 'Job application'} description="Complete the form and attach your CV as a PDF." size="max-w-2xl">
         <form onSubmit={submitApplication} className="p-5 sm:p-7 space-y-5">
           {error && <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</div>}
           <div className="grid sm:grid-cols-2 gap-4">
