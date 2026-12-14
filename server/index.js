@@ -359,8 +359,10 @@ app.post('/api/jobs/:id/applications', publicLimiter, cvUpload.single('cv'), asy
     return res.status(404).json({ success: false, message: 'This vacancy is no longer accepting applications.' })
   }
   const ref = reference('JALHR')
+  const connection = await pool.getConnection()
   try {
-    const [application] = await pool.execute(
+    await connection.beginTransaction()
+    const [application] = await connection.execute(
       `INSERT INTO job_applications
         (reference_code, job_id, applicant_name, email, phone, cover_letter, cv_storage_key, cv_original_name, cv_mime_type, cv_size_bytes, consent_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, UTC_TIMESTAMP())`,
@@ -370,14 +372,18 @@ app.post('/api/jobs/:id/applications', publicLimiter, cvUpload.single('cv'), asy
         req.file ? req.file.mimetype : null,
         req.file ? req.file.size : null]
     )
-    await pool.execute(
+    await connection.execute(
       "INSERT INTO job_application_history (application_id, new_status, action_type, action_note) VALUES (?, 'submitted', 'status_change', 'Application received through the careers page.')",
       [application.insertId]
     )
+    await connection.commit()
     res.status(201).json({ success: true, reference: ref })
   } catch (error) {
+    await connection.rollback()
     removeUpload()
     throw error
+  } finally {
+    connection.release()
   }
 }))
 
