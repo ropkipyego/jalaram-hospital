@@ -1,4 +1,5 @@
 import React from 'react'
+import { Target, Eye, Gem, Stethoscope, Zap, HeartHandshake, Siren, PhoneCall } from 'lucide-react'
 import SkipNavigation from '../components/SkipNavigation'
 import TopBar from '../components/TopBar'
 import Header from '../components/Header'
@@ -85,7 +86,7 @@ export default function AboutPage() {
             
             <div className="grid md:grid-cols-3 gap-8">
               <div className="text-center bg-white p-8 rounded-2xl shadow-sm">
-                <div className="text-4xl mb-4">🎯</div>
+                <Target className="w-9 h-9 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold text-jalaramBlue mb-4">Our Mission</h3>
                 <p className="text-gray-600 leading-relaxed">
                   To provide exceptional healthcare services with compassion, integrity, and excellence, ensuring every patient receives personalized care in a safe and comfortable environment.
@@ -93,7 +94,7 @@ export default function AboutPage() {
               </div>
 
               <div className="text-center bg-white p-8 rounded-2xl shadow-sm">
-                <div className="text-4xl mb-4">👁️</div>
+                <Eye className="w-9 h-9 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold text-jalaramBlue mb-4">Our Vision</h3>
                 <p className="text-gray-600 leading-relaxed">
                   To be the leading healthcare provider in the region, recognized for our commitment to quality care, medical excellence, and community health improvement.
@@ -101,7 +102,7 @@ export default function AboutPage() {
               </div>
 
               <div className="text-center bg-white p-8 rounded-2xl shadow-sm">
-                <div className="text-4xl mb-4">💎</div>
+                <Gem className="w-9 h-9 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold text-jalaramBlue mb-4">Our Values</h3>
                 <ul className="text-gray-600 text-sm space-y-2">
                   <li>• Compassionate Care</li>
@@ -122,25 +123,25 @@ export default function AboutPage() {
             
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               <div className="text-center p-6 bg-white rounded-xl shadow-sm border border-gray-100">
-                <div className="text-3xl mb-4">👨‍⚕️</div>
+                <Stethoscope className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="font-semibold text-jalaramBlue mb-2">Expert Specialists</h3>
                 <p className="text-sm text-gray-600">Qualified medical professionals with years of experience in their respective fields.</p>
               </div>
 
               <div className="text-center p-6 bg-white rounded-xl shadow-sm border border-gray-100">
-                <div className="text-3xl mb-4">⚡</div>
+                <Zap className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="font-semibold text-jalaramBlue mb-2">Modern Technology</h3>
                 <p className="text-sm text-gray-600">State-of-the-art medical equipment and diagnostic tools for accurate treatment.</p>
               </div>
 
               <div className="text-center p-6 bg-white rounded-xl shadow-sm border border-gray-100">
-                <div className="text-3xl mb-4">❤️</div>
+                <HeartHandshake className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="font-semibold text-jalaramBlue mb-2">Patient-Centered Care</h3>
                 <p className="text-sm text-gray-600">Comprehensive care focused on patient needs, comfort, and satisfaction.</p>
               </div>
 
               <div className="text-center p-6 bg-white rounded-xl shadow-sm border border-gray-100">
-                <div className="text-3xl mb-4">🚨</div>
+                <Siren className="w-8 h-8 mb-4 text-jalaramRed" />
                 <h3 className="font-semibold text-jalaramBlue mb-2">24-Hour Emergency</h3>
                 <p className="text-sm text-gray-600">Round-the-clock emergency services with immediate response capabilities.</p>
               </div>
@@ -217,7 +218,7 @@ export default function AboutPage() {
                 href="tel:0726100462"
                 className="inline-block px-8 py-4 border-2 border-white text-white rounded-lg font-semibold hover:bg-white hover:text-jalaramBlue transition-colors animate-phone-glow"
               >
-                📞 Call Now: +254 726100462
+                <PhoneCall className="w-4 h-4 inline mr-2" />Call Now: +254 726100462
               </a>
             </div>
           </div>
