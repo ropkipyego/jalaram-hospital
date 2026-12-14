@@ -33,7 +33,6 @@ export default function CareersPage() {
   }, [])
 
   const closeModal = () => {
-    if (submitting) return
     setSelectedJob(null)
     setForm({ name: '', email: '', phone: '', coverLetter: '', consent: false, cv: null })
     setError('')
@@ -67,7 +66,8 @@ export default function CareersPage() {
       const result = await response.json().catch(() => ({}))
       if (!response.ok || !result.success) throw new Error(result.message || 'Application could not be submitted.')
       notify({ title: 'Application submitted', message: `Your reference is ${result.reference}. HR will review your application.`, type: 'success', duration: 10000 })
-      closeModal()
+      setSelectedJob(null)
+      setForm({ name: '', email: '', phone: '', coverLetter: '', consent: false, cv: null })
     } catch (err) {
       setError(err.message)
       notify({ title: 'Application not submitted', message: err.message, type: 'error', duration: 10000 })
