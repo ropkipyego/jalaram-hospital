@@ -91,7 +91,7 @@ export default function Header() {
     <header className="relative w-full bg-transparent">
       {/* HomePage owns sticky positioning and the shared glassmorphism surface. */}
       {/* Main Header */}
-      <div className="mx-auto flex min-h-[84px] w-full max-w-[1760px] items-center justify-between gap-3 px-4 sm:min-h-[92px] sm:px-6 lg:px-8 xl:min-h-[104px] xl:px-10 2xl:px-12">
+      <div className="mx-auto flex min-h-[88px] w-full max-w-[1760px] items-center justify-between gap-3 px-4 sm:min-h-[100px] sm:px-6 lg:px-8 xl:min-h-[112px] xl:px-10 2xl:px-12">
 
         {/* Hospital logo links back to the homepage. */}
         <button
@@ -104,9 +104,9 @@ export default function Header() {
             src="/assets/jalaram-logo-bqckground.png"
             alt="Jalaram Hospital"
             className={`
-              h-14 w-14
-              sm:h-16 sm:w-16
-              xl:h-[76px] xl:w-[76px]
+              h-[68px] w-[68px]
+              sm:h-[80px] sm:w-[80px]
+              xl:h-[96px] xl:w-[96px]
               object-contain
               transition-all duration-500
               group-hover:scale-105
@@ -283,26 +283,14 @@ export default function Header() {
             Book Appointment
           </a>
 
-          {/* Staff Portal */}
+          {/* Careers shortcut for public visitors. Staff access remains inside the private portal route. */}
           <button
             type="button"
-            onClick={() => goTo('/admin')}
-            className="
-              px-3 py-2.5
-              rounded-xl
-              bg-white/70
-              border border-gray-200/80
-              text-gray-600
-              hover:text-jalaramBlue
-              hover:border-blue-200
-              hover:bg-blue-50/70
-              hover:shadow-[0_4px_12px_rgba(0,70,150,0.08)]
-              text-xs font-semibold
-              transition-all duration-300
-            "
-            title="Hospital Staff Portal"
+            onClick={() => goTo('/careers')}
+            className="px-3 py-2.5 rounded-xl bg-white/70 border border-gray-200/80 text-jalaramBlue hover:border-blue-200 hover:bg-blue-50/70 text-xs font-semibold transition-all duration-300"
+            title="Explore careers at Jalaram"
           >
-            Staff
+            Careers
           </button>
         </div>
 
@@ -441,22 +429,7 @@ export default function Header() {
             </button>
           ))}
 
-          {/* Staff Portal */}
-          <button
-            type="button"
-            onClick={() => goTo('/admin')}
-            className="
-              block w-full text-left
-              py-3 px-3
-              rounded-xl
-              text-xs text-gray-500
-              hover:text-jalaramBlue
-              hover:bg-blue-50/70
-              transition-all duration-200
-            "
-          >
-            Staff & Content Portal
-          </button>
+
 
           {/* Mobile Action Buttons */}
           <div className="pt-4 space-y-3">
