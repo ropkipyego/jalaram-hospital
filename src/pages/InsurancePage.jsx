@@ -1,4 +1,5 @@
 import React from 'react'
+import { Hospital, PhoneCall, IdCard, CreditCard, ClipboardList, CalendarDays } from 'lucide-react'
 import SkipNavigation from '../components/SkipNavigation'
 import TopBar from '../components/TopBar'
 import Header from '../components/Header'
@@ -63,14 +64,14 @@ export default function InsurancePage() {
               </div>
             </div>
             <div className="bg-emerald-50 p-6 rounded-2xl text-center border border-emerald-100">
-              <div className="text-3xl mb-2">🏥</div>
+              <Hospital className="w-8 h-8 mb-2 text-jalaramBlue" />
               <h3 className="font-bold text-emerald-900 text-base mb-1">Insurance Desk Hotline</h3>
               <p className="text-xs text-gray-600 mb-4">Verify your benefit entitlement before or during your hospital visit.</p>
               <a
                 href="tel:+254726100462"
                 className="inline-block w-full py-3 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl text-xs sm:text-sm shadow-md transition-all"
               >
-                📞 Call: 0726 100 462
+                <PhoneCall className="w-4 h-4 inline mr-2" />Call: 0726 100 462
               </a>
             </div>
           </div>
@@ -111,17 +112,17 @@ export default function InsurancePage() {
             <h3 className="text-2xl font-bold text-gray-900 mb-6">Patient Insurance Checklist</h3>
             <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 text-sm text-gray-700">
               <div className="p-4 bg-slate-50 rounded-xl">
-                <span className="text-2xl mb-2 block">🪪</span>
+                <IdCard className="w-7 h-7 mb-2 text-jalaramBlue" />
                 <h4 className="font-bold text-gray-900 mb-1">1. Valid Identification</h4>
                 <p className="text-xs text-gray-600">Original Kenyan National ID card or passport. For children and minors, carry birth certificates.</p>
               </div>
               <div className="p-4 bg-slate-50 rounded-xl">
-                <span className="text-2xl mb-2 block">💳</span>
+                <CreditCard className="w-7 h-7 mb-2 text-jalaramBlue" />
                 <h4 className="font-bold text-gray-900 mb-1">2. Membership / SHA Details</h4>
                 <p className="text-xs text-gray-600">Physical insurance smartcard or digital membership number / SHA registration SMS confirmation.</p>
               </div>
               <div className="p-4 bg-slate-50 rounded-xl">
-                <span className="text-2xl mb-2 block">📋</span>
+                <ClipboardList className="w-7 h-7 mb-2 text-jalaramBlue" />
                 <h4 className="font-bold text-gray-900 mb-1">3. Pre-Authorization & Letters</h4>
                 <p className="text-xs text-gray-600">For planned elective surgery or specialized scans, our team assists with insurance pre-approval.</p>
               </div>
@@ -134,7 +135,7 @@ export default function InsurancePage() {
               onClick={() => navigateTo('/#book-appointment')}
               className="px-8 py-4 bg-jalaramBlue hover:bg-jalaramBlue/90 text-white font-extrabold rounded-xl shadow-lg transition-all text-sm"
             >
-              📅 Book Appointment Using Your Insurance
+              <CalendarDays className="w-4 h-4 inline mr-2" />Book Appointment Using Your Insurance
             </button>
           </div>
         </section>
