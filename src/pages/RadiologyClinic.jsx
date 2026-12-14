@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react'
+import { Microscope, Bone, HeartPulse, Brain, ScanLine, Tooth, Monitor, Zap, Stethoscope, PhoneCall, CalendarDays } from 'lucide-react'
 import SkipNavigation from '../components/SkipNavigation'
 import TopBar from '../components/TopBar'
 import Header from '../components/Header'
@@ -40,7 +41,7 @@ export default function RadiologyClinic() {
           <div className="relative z-10 h-full flex items-center">
             <div className="max-w-6xl mx-auto px-6 text-white">
               <div className="max-w-3xl">
-                <div className="text-6xl mb-6">🔬</div>
+                <Microscope className="w-10 h-10 mb-6 text-white" />
                 <h1 className="text-5xl font-bold mb-4">Radiology & Imaging</h1>
                 <p className="text-xl leading-relaxed">
                   Advanced diagnostic imaging services with state-of-the-art equipment and expert radiologists for accurate diagnosis and treatment planning.
@@ -62,7 +63,7 @@ export default function RadiologyClinic() {
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-3xl mb-4">🦴</div>
+                <Bone className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">X-Ray Imaging</h3>
                 <p className="text-gray-600">
                   Digital X-rays for bone fractures, chest imaging, and general diagnostic purposes with minimal radiation exposure.
@@ -70,7 +71,7 @@ export default function RadiologyClinic() {
               </div>
 
               <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-3xl mb-4">🫀</div>
+                <HeartPulse className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">Ultrasound</h3>
                 <p className="text-gray-600">
                   Non-invasive ultrasound imaging for pregnancy monitoring, abdominal scans, and cardiac evaluations.
@@ -78,7 +79,7 @@ export default function RadiologyClinic() {
               </div>
 
               <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-3xl mb-4">🧠</div>
+                <Brain className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">CT Scan</h3>
                 <p className="text-gray-600">
                   High-resolution computed tomography for detailed cross-sectional images of internal organs and structures.
@@ -89,7 +90,7 @@ export default function RadiologyClinic() {
             
 
               <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-3xl mb-4">🩻</div>
+                <ScanLine className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">Mammography</h3>
                 <p className="text-gray-600">
                   Specialized breast imaging for early detection of breast cancer and routine screening.
@@ -97,7 +98,7 @@ export default function RadiologyClinic() {
               </div>
 
               <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-3xl mb-4">🦷</div>
+                <Tooth className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">Dental X-Rays</h3>
                 <p className="text-gray-600">
                   Specialized dental imaging including panoramic and bitewing X-rays for oral health assessment.
@@ -153,7 +154,7 @@ export default function RadiologyClinic() {
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               <div className="bg-white rounded-lg shadow-md p-6 text-center">
                 <div className="w-24 h-24 bg-jalaramBlue/10 rounded-full mx-auto mb-4 flex items-center justify-center">
-                  <span className="text-2xl">💻</span>
+                  <Monitor className="w-7 h-7 text-jalaramBlue" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2">Digital Imaging</h3>
                 <p className="text-gray-600">
@@ -163,7 +164,7 @@ export default function RadiologyClinic() {
 
               <div className="bg-white rounded-lg shadow-md p-6 text-center">
                 <div className="w-24 h-24 bg-jalaramBlue/10 rounded-full mx-auto mb-4 flex items-center justify-center">
-                  <span className="text-2xl">⚡</span>
+                  <Zap className="w-7 h-7 text-jalaramBlue" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2">Fast Results</h3>
                 <p className="text-gray-600">
@@ -173,7 +174,7 @@ export default function RadiologyClinic() {
 
               <div className="bg-white rounded-lg shadow-md p-6 text-center">
                 <div className="w-24 h-24 bg-jalaramBlue/10 rounded-full mx-auto mb-4 flex items-center justify-center">
-                  <span className="text-2xl">👨‍⚕️</span>
+                  <Stethoscope className="w-7 h-7 text-jalaramBlue" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2">Expert Radiologists</h3>
                 <p className="text-gray-600">
@@ -232,7 +233,7 @@ export default function RadiologyClinic() {
                 href="tel:+254726100462"
                 className="bg-white text-jalaramBlue px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
               >
-                📞 Call: 0726100462
+                <PhoneCall className="w-4 h-4 inline mr-2" />Call: 0726100462
               </a>
               <button
                 onClick={() => {
@@ -243,7 +244,7 @@ export default function RadiologyClinic() {
                 }}
                 className="bg-jalaramRed text-white px-8 py-3 rounded-lg font-semibold hover:bg-red-700 transition-colors"
               >
-                📅 Book Appointment
+                <CalendarDays className="w-4 h-4 inline mr-2" />Book Appointment
               </button>
             </div>
           </div>
