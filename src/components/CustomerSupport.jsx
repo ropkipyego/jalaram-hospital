@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { CalendarDays, Clock3, MessageCircle, PhoneCall, Siren, Stethoscope, X } from 'lucide-react'
+import { CalendarDays, Clock, MessageCircle, PhoneCall, Siren, Stethoscope, X } from 'lucide-react'
 
 export default function CustomerSupport() {
   const [isAiChatOpen, setIsAiChatOpen] = useState(false)
@@ -164,7 +164,7 @@ export default function CustomerSupport() {
                     onClick={() => handleQuickAction('What are your hours?')}
                     className="bg-blue-50 hover:bg-blue-100 text-blue-700 px-3 py-2 rounded-lg text-xs border border-blue-200 transition-colors"
                   >
-                    <><Clock3 className="w-3.5 h-3.5 inline mr-1" aria-hidden="true" />Hours</>
+                    <><Clock className="w-3.5 h-3.5 inline mr-1" aria-hidden="true" />Hours</>
                   </button>
                   <button
                     onClick={() => handleQuickAction('How do I book an appointment?')}
