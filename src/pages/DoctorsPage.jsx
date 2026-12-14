@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import SkipNavigation from '../components/SkipNavigation'
-import TopBar from '../components/TopBar'
+{/*import TopBar from '../components/TopBar'*/}
+
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import { navigateTo } from '../components/Router'
@@ -27,7 +28,7 @@ export default function DoctorsPage() {
   return (
     <div className="min-h-screen flex flex-col bg-slate-50">
       <SkipNavigation />
-      <TopBar />
+     {/* <TopBar />*/}
       <Header />
 
       <main id="main-content" className="flex-grow">
