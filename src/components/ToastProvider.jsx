@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react'
-import { CheckCircle2, AlertCircle, Info, X } from 'lucide-react'
+import { CircleCheck, AlertCircle, Info, X } from 'lucide-react'
 
 const ToastContext = createContext(null)
 const TOAST_DURATION = 10000
@@ -10,7 +10,7 @@ function ToastItem({ item, onDismiss }) {
     return () => window.clearTimeout(timer)
   }, [item.id, item.duration, onDismiss])
 
-  const Icon = item.type === 'error' ? AlertCircle : item.type === 'info' ? Info : CheckCircle2
+  const Icon = item.type === 'error' ? AlertCircle : item.type === 'info' ? Info : CircleCheck
   const tone = item.type === 'error'
     ? 'border-red-200 bg-white text-red-800'
     : item.type === 'info'
