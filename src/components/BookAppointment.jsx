@@ -136,7 +136,7 @@ export default function BookAppointment({ initialDepartment = '', initialDoctor 
   }
 
   return (
-    <section id="book-appointment" className="py-16 bg-gradient-to-br from-blue-50/50 via-white to-red-50/30">
+    <section id="appointment-request-form" className="py-16 bg-gradient-to-br from-blue-50/50 via-white to-red-50/30">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-10">
           <span className="px-3 py-1 bg-jalaramBlue/10 text-jalaramBlue text-xs font-bold rounded-full uppercase tracking-wider inline-block mb-3">
