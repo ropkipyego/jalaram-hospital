@@ -14,7 +14,7 @@ const sanitizeHtml = require('sanitize-html')
 
 const app = express()
 const port = Number(process.env.PORT || 3001)
-const required = ['DB_HOST', 'DB_NAME', 'DB_USER', 'DB_PASSWORD', 'SESSION_SECRET']
+const required = ['DB_HOST', 'DB_NAME', 'DB_USER', 'DB_PASSWORD', 'SESSION_SECRET', 'PRIVATE_UPLOAD_DIR']
 const missing = required.filter((key) => !process.env[key])
 if (missing.length) {
   console.error(`Missing required environment variables: ${missing.join(', ')}`)
@@ -281,7 +281,7 @@ app.get('/api/jobs', asyncRoute(async (_req, res) => {
   res.json({ success: true, jobs })
 }))
 
-const privateUploadDir = path.resolve(process.env.PRIVATE_UPLOAD_DIR || path.join(__dirname, '..', 'private-uploads'))
+const privateUploadDir = path.resolve(process.env.PRIVATE_UPLOAD_DIR)
 fs.mkdirSync(privateUploadDir, { recursive: true, mode: 0o700 })
 const cvStorage = multer.diskStorage({
   destination: (_req, _file, callback) => callback(null, privateUploadDir),
@@ -299,7 +299,7 @@ const cvUpload = multer({
 })
 
 app.post('/api/jobs/:id/applications', publicLimiter, cvUpload.single('cv'), asyncRoute(async (req, res) => {
-  if (!req.file) return res.status(400).json({ success: false, message: 'A PDF CV is required.' })
+  if (!req.file) return res.status(400).json({ success: false, message: 'A PDF CV is required.' })\n  const fileHandle = await fs.promises.open(req.file.path, 'r')\n  const fileHeader = Buffer.alloc(5)\n  await fileHandle.read(fileHeader, 0, 5, 0)\n  await fileHandle.close()\n  if (fileHeader.toString('ascii') !== '%PDF-') {\n    fs.unlink(req.file.path, () => {})\n    return res.status(400).json({ success: false, message: 'The uploaded file is not a valid PDF.' })\n  }
   const name = clean(req.body.name, 180)
   const email = clean(req.body.email, 254).toLowerCase()
   const phone = clean(req.body.phone, 24)
