@@ -151,7 +151,8 @@ export default function StaffPortal() {
             <div><p className="font-bold leading-tight">Jalaram Staff Workspace</p><p className="text-xs text-slate-400 mt-1">{user.name} · {user.role.replaceAll('_', ' ')}</p></div>
           </div>
           {["super_admin", "admin", "hr"].includes(user.role) && <a href="/staff/hr" className="rounded-lg border border-white/20 px-3 py-2 text-sm hover:bg-white/10">Recruitment</a>}
-          {["super_admin", "admin", "editor", "hr"].includes(user.role) && <a href="/staff/content" className="rounded-lg border border-white/20 px-3 py-2 text-sm hover:bg-white/10">Content</a>}\n          <button onClick={handleLogout} className="inline-flex items-center gap-2 rounded-lg border border-white/20 px-3 py-2 text-sm hover:bg-white/10"><LogOut className="w-4 h-4" /> <span className="hidden sm:inline">Sign out</span></button>
+          {["super_admin", "admin", "editor", "hr"].includes(user.role) && <a href="/staff/content" className="rounded-lg border border-white/20 px-3 py-2 text-sm hover:bg-white/10">Content</a>}
+          <button onClick={handleLogout} className="inline-flex items-center gap-2 rounded-lg border border-white/20 px-3 py-2 text-sm hover:bg-white/10"><LogOut className="w-4 h-4" /> <span className="hidden sm:inline">Sign out</span></button>
         </div>
       </header>
 
