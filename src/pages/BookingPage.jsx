@@ -2,7 +2,7 @@ import React, { useEffect } from 'react'
 import SkipNavigation from '../components/SkipNavigation'
 import TopBar from '../components/TopBar'
 import Header from '../components/Header'
-import BookAppointment from '../components/BookAppointment'
+import AppointmentBookingLauncher from '../components/AppointmentBookingLauncher'
 import Footer from '../components/Footer'
 
 export default function BookingPage() {
@@ -27,7 +27,7 @@ export default function BookingPage() {
             </p>
           </div>
         </section>
-        <BookAppointment />
+        <AppointmentBookingLauncher />
       </main>
       <Footer />
     </div>
