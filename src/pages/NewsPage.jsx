@@ -7,6 +7,8 @@ import Footer from '../components/Footer'
 import { navigateTo } from '../components/Router'
 import blogService from '../services/blogService'
 
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '')
+
 export default function NewsPage() {
   const [articles, setArticles] = useState([])
   const [selectedArticle, setSelectedArticle] = useState(null)
@@ -24,18 +26,31 @@ export default function NewsPage() {
     meta.content = 'Official health updates, clinical announcements, medical articles, and community healthcare initiatives from Jalaram Hospital in Nakuru, Kenya.'
 
     // Load articles from service
-    const loadData = () => {
+    const loadData = async () => {
+      if (API_BASE) {
+        const response = await fetch(`${API_BASE}/api/news`)
+        const result = await response.json().catch(() => ({}))
+        if (!response.ok) throw new Error(result.message || 'Unable to load news.')
+        setArticles((result.articles || []).map((article) => ({
+          ...article,
+          image: article.image_url,
+          author: article.author_name,
+          date: article.published_at,
+          readTime: '3 min read',
+          content: ''
+        })))
+        return
+      }
       setArticles(blogService.getPublishedArticles())
     }
-    loadData()
+    loadData().catch((error) => console.error('Unable to load news:', error))
 
-    const unsubscribe = blogService.subscribe(() => {
-      loadData()
-    })
+    if (API_BASE) return undefined
+    const unsubscribe = blogService.subscribe(() => { loadData().catch((error) => console.error(error)) })
     return () => unsubscribe()
   }, [])
 
-  const categories = ['All', 'Public Health', 'Equipment Update', 'Community Health', 'Service Update', 'Staff Update']
+  const openArticle = async (article) => {\n    if (!API_BASE || !article.slug) { setSelectedArticle(article); return }\n    try {\n      const response = await fetch(`${API_BASE}/api/news/${encodeURIComponent(article.slug)}`)\n      const result = await response.json().catch(() => ({}))\n      if (!response.ok) throw new Error(result.message || 'Unable to open article.')\n      const item = result.article\n      setSelectedArticle({ ...item, image: item.image_url, author: item.author_name, date: item.published_at, readTime: '3 min read' })\n    } catch (error) {\n      console.error('Unable to open article:', error)\n      setSelectedArticle(article)\n    }\n  }\n\n  const categories = ['All', 'Public Health', 'Equipment Update', 'Community Health', 'Service Update', 'Staff Update']
 
   const filteredArticles = articles.filter(article => {
     const matchesCategory = selectedCategory === 'All' || article.category === selectedCategory
@@ -231,7 +246,7 @@ export default function NewsPage() {
           {selectedCategory === 'All' && !searchQuery && featuredArticles.length > 0 && (
             <div 
               className="mb-12 bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-gray-100 grid md:grid-cols-2 cursor-pointer group"
-              onClick={() => setSelectedArticle(featuredArticles[0])}
+              onClick={() => openArticle(featuredArticles[0])}
             >
               <div className="relative h-64 md:h-auto overflow-hidden">
                 <img 
@@ -287,7 +302,7 @@ export default function NewsPage() {
                 <div 
                   key={article.id} 
                   className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col group cursor-pointer"
-                  onClick={() => setSelectedArticle(article)}
+                  onClick={() => openArticle(article)}
                 >
                   <div className="relative h-48 overflow-hidden">
                     <img 
