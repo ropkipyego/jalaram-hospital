@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react'
 import appointmentService, { DEPARTMENTS_LIST, DOCTORS_LIST, TIME_SLOTS } from '../services/appointmentService'
 import { trackAppointmentSubmission } from '../services/gtmService'
+import { useToast } from './ToastProvider'
+import { AlertTriangle, MessageCircle, Printer, CalendarDays } from 'lucide-react'
 
-export default function BookAppointment({ initialDepartment = '', initialDoctor = '' }) {
+export default function BookAppointment({ initialDepartment = '', initialDoctor = '' }) {\n  const { notify } = useToast()
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -103,7 +105,7 @@ export default function BookAppointment({ initialDepartment = '', initialDoctor 
       setSubmitError('')
       trackAppointmentSubmission(formData)
       const confirmed = await appointmentService.bookAppointment(formData)
-      setConfirmedBooking(confirmed)
+      setConfirmedBooking(confirmed)\n      notify({ title: 'Appointment request received', message: `Reference ${confirmed.id} · Awaiting hospital confirmation.`, type: 'success', duration: 10000 })
       
       // Reset form
       setFormData({
@@ -120,7 +122,7 @@ export default function BookAppointment({ initialDepartment = '', initialDoctor 
       })
     } catch (err) {
       console.error('Failed to book appointment:', err)
-      setSubmitError(err.message || 'We could not submit your request. Please call +254 726 100 462.')
+      setSubmitError(err.message || 'We could not submit your request. Please call +254 726 100 462.')\n      notify({ title: 'Appointment request not sent', message: err.message || 'Please try again or call +254 726 100 462.', type: 'error', duration: 12000 })
     } finally {
       setIsSubmitting(false)
     }
@@ -148,7 +150,7 @@ export default function BookAppointment({ initialDepartment = '', initialDoctor 
 
         {/* 24/7 Emergency Alert Banner */}
         <div className="mb-8 p-4 bg-red-50 border-l-4 border-jalaramRed rounded-xl shadow-sm flex items-start gap-4">
-          <span className="text-3xl">🚨</span>
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-100 text-jalaramRed"><AlertTriangle size={23} aria-hidden="true" /></span>
           <div>
             <h4 className="font-bold text-jalaramRed text-base">Experiencing a Medical Emergency?</h4>
             <p className="text-xs sm:text-sm text-gray-700 mt-0.5">
@@ -196,13 +198,13 @@ export default function BookAppointment({ initialDepartment = '', initialDoctor 
                 onClick={() => openWhatsAppConfirmation(confirmedBooking)}
                 className="w-full sm:w-auto px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg text-sm flex items-center justify-center gap-2 shadow-md transition-all"
               >
-                <span>💬 WhatsApp Reminder & Details</span>
+                <><MessageCircle size={17} aria-hidden="true" /> WhatsApp Reminder & Details</>
               </button>
               <button
                 onClick={() => window.print()}
                 className="w-full sm:w-auto px-5 py-3 bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg text-sm transition-all"
               >
-                🖨️ Print Slip
+                <><Printer size={17} aria-hidden="true" /> Print Slip</>
               </button>
               <button
                 onClick={() => setConfirmedBooking(null)}
