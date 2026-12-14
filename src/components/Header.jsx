@@ -44,6 +44,7 @@ const mainLinks = [
   { name: 'Doctors', path: '/doctors' },
   { name: 'Insurance & SHA', path: '/insurance' },
   { name: 'News & Blog', path: '/news' },
+  { name: 'Careers', path: '/careers' },
   { name: 'Contact', path: '/contact' },
 ]
 
