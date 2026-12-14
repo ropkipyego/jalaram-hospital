@@ -1,6 +1,6 @@
 import React from 'react'
 import {
-  Activity, Baby, Bone, BriefcaseMedical, CheckCircle2, ClipboardList,
+  Activity, Baby, Bone, BriefcaseMedical, CircleCheck, ClipboardList,
   Cross, Ear, Microscope, Pill, ScanLine, ShieldPlus, Stethoscope, Syringe
 } from 'lucide-react'
 import { navigateTo } from './Router'
@@ -83,7 +83,7 @@ export default function Departments() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 bg-white p-8 rounded-3xl shadow-md border border-gray-100">
           {hospitalHighlights.map((feat) => (
             <div key={feat.title} className="flex flex-col items-start">
-              <CheckCircle2 className="w-6 h-6 text-emerald-600 mb-2" strokeWidth={1.8} aria-hidden="true" />
+              <CircleCheck className="w-6 h-6 text-emerald-600 mb-2" strokeWidth={1.8} aria-hidden="true" />
               <h4 className="font-bold text-gray-900 text-base mb-1">{feat.title}</h4>
               <p className="text-gray-500 text-xs leading-relaxed">{feat.desc}</p>
             </div>
