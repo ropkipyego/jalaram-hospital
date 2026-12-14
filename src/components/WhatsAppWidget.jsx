@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { CalendarDays, Hospital, AlertTriangle, Pill, ClipboardList, CreditCard, MessageCircle, X } from 'lucide-react'
 
 export default function WhatsAppWidget() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -6,32 +7,32 @@ export default function WhatsAppWidget() {
 
   const predefinedMessages = [
     {
-      icon: '📅',
+      icon: CalendarDays,
       title: 'Book Appointment',
       message: 'Hello! I would like to book an appointment at Jalaram Hospital. Could you please help me with the available slots?'
     },
     {
-      icon: '🏥',
+      icon: Hospital,
       title: 'General Inquiry',
       message: 'Hello! I have some questions about Jalaram Hospital services. Could you please assist me?'
     },
     {
-      icon: '🚨',
+      icon: AlertTriangle,
       title: 'Emergency',
       message: 'Hello! This is an emergency. I need immediate medical assistance. Please help!'
     },
     {
-      icon: '💊',
+      icon: Pill,
       title: 'Prescription',
       message: 'Hello! I need help with my prescription or medication. Could you please assist me?'
     },
     {
-      icon: '📋',
+      icon: ClipboardList,
       title: 'Test Results',
       message: 'Hello! I would like to inquire about my test results. Could you please help me?'
     },
     {
-      icon: '💰',
+      icon: CreditCard,
       title: 'Billing',
       message: 'Hello! I have questions about billing or insurance. Could you please assist me?'
     }
@@ -72,14 +73,12 @@ export default function WhatsAppWidget() {
               onClick={() => setIsMenuOpen(false)}
               className="text-gray-400 hover:text-gray-600"
             >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
+              <X className="w-5 h-5" aria-hidden="true" />
             </button>
           </div>
 
           <div className="text-sm text-gray-600 mb-4">
-            Hi there! 👋 How can we help you today?
+            Hi there! How can we help you today?
           </div>
 
           <div className="space-y-2">
@@ -90,7 +89,7 @@ export default function WhatsAppWidget() {
                 className="w-full text-left p-3 rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors group"
               >
                 <div className="flex items-center gap-3">
-                  <span className="text-lg">{msg.icon}</span>
+                  <msg.icon className="w-5 h-5 text-jalaramBlue shrink-0" strokeWidth={1.8} aria-hidden="true" />
                   <div>
                     <div className="font-medium text-gray-800 group-hover:text-green-600">
                       {msg.title}
@@ -109,7 +108,7 @@ export default function WhatsAppWidget() {
               onClick={sendCustomMessage}
               className="w-full bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-lg font-medium transition-colors"
             >
-              💬 Start Custom Chat
+              <><MessageCircle className="w-4 h-4 inline-block mr-2" aria-hidden="true" />Start Custom Chat</>
             </button>
           </div>
 
