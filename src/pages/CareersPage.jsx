@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { BriefcaseBusiness, CalendarDays, MapPin, Upload, Send, FileText } from 'lucide-react'
+import { BriefcaseBusiness, CalendarDays, MapPin, Send, FileText } from 'lucide-react'
 import SkipNavigation from '../components/SkipNavigation'
 import TopBar from '../components/TopBar'
 import Header from '../components/Header'
@@ -16,7 +16,7 @@ export default function CareersPage() {
   const [selectedJob, setSelectedJob] = useState(null)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
-  const [form, setForm] = useState({ name: '', email: '', phone: '', coverLetter: '', consent: false, cv: null })
+  const [form, setForm] = useState({ name: '', email: '', phone: '', message: '', consent: false, cv: null })
 
   useEffect(() => {
     let active = true
@@ -34,15 +34,15 @@ export default function CareersPage() {
 
   const closeModal = () => {
     setSelectedJob(null)
-    setForm({ name: '', email: '', phone: '', coverLetter: '', consent: false, cv: null })
+    setForm({ name: '', email: '', phone: '', message: '', consent: false, cv: null })
     setError('')
   }
 
   const submitApplication = async (event) => {
     event.preventDefault()
     if (!selectedJob) return
-    if (!form.cv || form.cv.type !== 'application/pdf') {
-      setError('Please attach your CV as a PDF file.')
+    if (form.cv && (form.cv.type !== 'application/pdf' || form.cv.size > 5 * 1024 * 1024)) {
+      setError('If attaching a CV, use a PDF file no larger than 5 MB.')
       return
     }
     if (!form.consent) {
@@ -55,9 +55,9 @@ export default function CareersPage() {
     payload.append('name', form.name)
     payload.append('email', form.email)
     payload.append('phone', form.phone)
-    payload.append('coverLetter', form.coverLetter)
+    payload.append('coverLetter', form.message)
     payload.append('consent', 'true')
-    payload.append('cv', form.cv)
+    if (form.cv) payload.append('cv', form.cv)
     try {
       const response = await fetch(`${API_BASE}/api/jobs/${selectedJob.id}/applications`, {
         method: 'POST',
@@ -67,7 +67,7 @@ export default function CareersPage() {
       if (!response.ok || !result.success) throw new Error(result.message || 'Application could not be submitted.')
       notify({ title: 'Application submitted', message: `Your reference is ${result.reference}. HR will review your application.`, type: 'success', duration: 10000 })
       setSelectedJob(null)
-      setForm({ name: '', email: '', phone: '', coverLetter: '', consent: false, cv: null })
+      setForm({ name: '', email: '', phone: '', message: '', consent: false, cv: null })
     } catch (err) {
       setError(err.message)
       notify({ title: 'Application not submitted', message: err.message, type: 'error', duration: 10000 })
@@ -116,7 +116,7 @@ export default function CareersPage() {
       </main>
       <Footer />
 
-      <Modal open={Boolean(selectedJob)} onClose={() => { if (!submitting) closeModal() }} title={selectedJob ? `Apply: ${selectedJob.title}` : 'Job application'} description="Complete the form and attach your CV as a PDF." size="max-w-2xl">
+      <Modal open={Boolean(selectedJob)} onClose={() => { if (!submitting) closeModal() }} title={selectedJob ? `Apply: ${selectedJob.title}` : 'Job application'} description="Send HR your contact details and a short note. A CV is optional." size="max-w-2xl">
         <form onSubmit={submitApplication} className="p-5 sm:p-7 space-y-5">
           {error && <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</div>}
           <div className="grid sm:grid-cols-2 gap-4">
@@ -124,10 +124,10 @@ export default function CareersPage() {
             <label className="block text-sm font-medium text-slate-700">Phone number *<input required type="tel" maxLength={24} value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-3" /></label>
           </div>
           <label className="block text-sm font-medium text-slate-700">Email address *<input required type="email" maxLength={254} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-3" /></label>
-          <label className="block text-sm font-medium text-slate-700">Cover letter<textarea rows={4} maxLength={5000} value={form.coverLetter} onChange={(e) => setForm({ ...form, coverLetter: e.target.value })} className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-3" placeholder="Briefly explain your interest and relevant experience." /></label>
-          <label className="block text-sm font-medium text-slate-700">CV (PDF, maximum 5 MB) *<span className="mt-1.5 flex items-center gap-2 rounded-xl border border-dashed border-slate-300 p-4 text-sm text-slate-600"><Upload className="w-5 h-5 text-jalaramBlue" /><input required type="file" accept="application/pdf,.pdf" onChange={(e) => setForm({ ...form, cv: e.target.files?.[0] || null })} /></span></label>
+          <label className="block text-sm font-medium text-slate-700">A short message (optional)<textarea rows={3} maxLength={2000} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-3" placeholder="Tell us briefly why you are interested in this role." /></label>
+          <label className="block text-sm font-medium text-slate-700">Attach CV (optional, PDF up to 5 MB)<span className="mt-1.5 flex items-center gap-2 rounded-xl border border-dashed border-slate-300 p-4 text-sm text-slate-600"><input type="file" accept="application/pdf,.pdf" onChange={(e) => setForm({ ...form, cv: e.target.files?.[0] || null })} /></span></label>
           {form.cv && <p className="text-xs text-slate-500 flex items-center gap-2"><FileText className="w-4 h-4" />{form.cv.name}</p>}
-          <label className="flex items-start gap-3 text-xs text-slate-600"><input type="checkbox" checked={form.consent} onChange={(e) => setForm({ ...form, consent: e.target.checked })} className="mt-0.5" /><span>I consent to Jalaram Hospital using the information and CV I provide to assess this application and contact me about recruitment. I understand that recruitment records are retained according to the hospital's privacy and retention policy.</span></label>
+          <label className="flex items-start gap-3 text-xs text-slate-600"><input type="checkbox" checked={form.consent} onChange={(e) => setForm({ ...form, consent: e.target.checked })} className="mt-0.5" /><span>I consent to Jalaram Hospital using the information I provide to assess this application and contact me about recruitment. I understand that recruitment records are retained according to the hospital's privacy and retention policy.</span></label>
           <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 pt-2"><button type="button" onClick={closeModal} disabled={submitting} className="rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700">Cancel</button><button type="submit" disabled={submitting} className="inline-flex items-center justify-center gap-2 rounded-xl bg-jalaramBlue px-5 py-3 text-sm font-semibold text-white disabled:opacity-60">{submitting ? 'Submitting…' : 'Submit application'} <Send className="w-4 h-4" /></button></div>
         </form>
       </Modal>
