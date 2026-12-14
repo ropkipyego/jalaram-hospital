@@ -1,4 +1,5 @@
 import React from 'react'
+import { CheckCircle2 } from 'lucide-react'
 import { navigateTo } from './Router'
 
 export default function About(){
@@ -80,7 +81,7 @@ export default function About(){
             <div className="absolute -bottom-6 -left-4 sm:left-6 bg-white p-5 rounded-2xl shadow-xl border border-gray-100 max-w-xs">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 bg-emerald-50 rounded-full flex items-center justify-center text-emerald-600 text-xl font-bold">
-                  ✓
+                  <CheckCircle2 className="w-5 h-5 text-emerald-600" aria-hidden="true" />
                 </div>
                 <div>
                   <div className="font-bold text-gray-900 text-sm">Registered & Accredited</div>
