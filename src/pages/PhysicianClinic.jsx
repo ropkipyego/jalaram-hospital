@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react'
+import { Stethoscope, PhoneCall, CheckCircle2, ClipboardList, Microscope, Pill } from 'lucide-react'
 import SkipNavigation from '../components/SkipNavigation'
 import TopBar from '../components/TopBar'
 import Header from '../components/Header'
