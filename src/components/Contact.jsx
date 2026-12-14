@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { CarFront, BusFront, Ambulance } from 'lucide-react'
 import { PhoneCall, Mail, MapPin, Map, Clock3, CheckCircle2, CircleX, LoaderCircle, Send } from 'lucide-react'
 
 export default function Contact(){
@@ -269,15 +270,15 @@ export default function Contact(){
             <div className="p-6 bg-gray-50">
               <div className="grid md:grid-cols-3 gap-4 text-center">
                 <div>
-                  <h4 className="font-semibold text-jalaramBlue mb-2">🚗 By Car</h4>
+                  <h4 className="font-semibold text-jalaramBlue mb-2"><CarFront className="w-4 h-4 inline mr-2" aria-hidden="true" />By Car</h4>
                   <p className="text-sm text-gray-600">Easy access from Nakuru-Nairobi Highway with ample parking</p>
                 </div>
                 <div>
-                  <h4 className="font-semibold text-jalaramBlue mb-2">🚌 Public Transport</h4>
+                  <h4 className="font-semibold text-jalaramBlue mb-2"><BusFront className="w-4 h-4 inline mr-2" aria-hidden="true" />Public Transport</h4>
                   <p className="text-sm text-gray-600">Accessible by matatu and bus services along the highway</p>
                 </div>
                 <div>
-                  <h4 className="font-semibold text-jalaramBlue mb-2">🚑 Emergency Access</h4>
+                  <h4 className="font-semibold text-jalaramBlue mb-2"><Ambulance className="w-4 h-4 inline mr-2" aria-hidden="true" />Emergency Access</h4>
                   <p className="text-sm text-gray-600">24/7 emergency vehicle access with dedicated entrance</p>
                 </div>
               </div>
