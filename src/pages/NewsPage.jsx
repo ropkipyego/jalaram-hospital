@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { ArrowLeft, Pencil, CalendarDays, Clock3, CalendarCheck, PhoneCall, Search, Newspaper } from 'lucide-react'
+import { ArrowLeft, Pencil, CalendarDays, Clock3, CalendarCheck, PhoneCall, Search, Newspaper, Search as SearchIcon, PencilLine } from 'lucide-react'
 import SkipNavigation from '../components/SkipNavigation'
 import TopBar from '../components/TopBar'
 import Header from '../components/Header'
@@ -183,7 +183,7 @@ export default function NewsPage() {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="w-full px-5 py-3.5 pl-12 rounded-xl text-gray-900 bg-white placeholder-gray-500 shadow-xl focus:ring-4 focus:ring-blue-400 focus:outline-none"
                 />
-                <span className="absolute left-4 top-3.5 text-gray-400 text-lg">🔍</span>
+                <SearchIcon className="absolute left-4 top-3.5 w-5 h-5 text-gray-400" aria-hidden="true" />
                 {searchQuery && (
                   <button 
                     onClick={() => setSearchQuery('')}
@@ -223,7 +223,7 @@ export default function NewsPage() {
               onClick={() => navigateTo('/admin')}
               className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-jalaramBlue/30 text-jalaramBlue rounded-lg text-xs sm:text-sm font-semibold hover:bg-jalaramBlue hover:text-white transition-all shadow-sm"
             >
-              ✍️ Staff Blog CMS (Create / Edit)
+              <><PencilLine className="w-4 h-4 inline mr-2" aria-hidden="true" />Staff Blog CMS (Create / Edit)</>
             </button>
           </div>
 
@@ -269,7 +269,7 @@ export default function NewsPage() {
           {/* Articles Grid */}
           {filteredArticles.length === 0 ? (
             <div className="text-center py-16 bg-white rounded-2xl border border-gray-200 p-8">
-              <span className="text-4xl mb-3 block">📰</span>
+              <Newspaper className="w-10 h-10 mb-3 mx-auto text-jalaramBlue" aria-hidden="true" />
               <h3 className="text-xl font-bold text-gray-800 mb-2">No Articles Found</h3>
               <p className="text-gray-500 text-sm mb-6">
                 No published articles match your current search criteria.
