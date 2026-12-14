@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import { CheckCircle2 } from 'lucide-react'
 import appointmentService, { DEPARTMENTS_LIST, DOCTORS_LIST, TIME_SLOTS } from '../services/appointmentService'
 import { trackAppointmentSubmission } from '../services/gtmService'
 import { useToast } from './ToastProvider'
@@ -170,7 +171,7 @@ export default function BookAppointment({ initialDepartment = '', initialDoctor 
         {confirmedBooking && (
           <div className="mb-10 bg-white border-2 border-green-500 rounded-2xl p-6 sm:p-8 shadow-2xl animate-fadeInUp">
             <div className="flex items-center gap-3 mb-4 text-green-700">
-              <span className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-xl font-bold">✓</span>
+              <span className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center"><CheckCircle2 className="w-6 h-6 text-green-700" aria-hidden="true" /></span>
               <div>
                 <h3 className="text-xl sm:text-2xl font-extrabold">Appointment Request Received</h3>
                 <p className="text-xs sm:text-sm text-gray-500">Your request has been sent to the hospital team. We will contact you to confirm the appointment.</p>
