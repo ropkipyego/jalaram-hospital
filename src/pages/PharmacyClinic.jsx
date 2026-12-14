@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react'
+import { Pill, ClipboardList, ShoppingBasket, Stethoscope, RefreshCw, Hospital, Siren, GraduationCap, PhoneCall, CalendarDays } from 'lucide-react'
 import SkipNavigation from '../components/SkipNavigation'
 import TopBar from '../components/TopBar'
 import Header from '../components/Header'
@@ -40,7 +41,7 @@ export default function PharmacyClinic() {
           <div className="relative z-10 h-full flex items-center">
             <div className="max-w-6xl mx-auto px-6 text-white">
               <div className="max-w-3xl">
-                <div className="text-6xl mb-6">💊</div>
+                <Pill className="w-10 h-10 mb-6 text-white" />
                 <h1 className="text-5xl font-bold mb-4">Pharmacy Services</h1>
                 <p className="text-xl leading-relaxed">
                   Full-service pharmacy with licensed pharmacists providing prescription medications, over-the-counter drugs, and comprehensive medication counseling.
@@ -62,7 +63,7 @@ export default function PharmacyClinic() {
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-3xl mb-4">📋</div>
+                <ClipboardList className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">Prescription Filling</h3>
                 <p className="text-gray-600">
                   Fast, accurate prescription filling with quality medications from trusted pharmaceutical companies.
@@ -70,7 +71,7 @@ export default function PharmacyClinic() {
               </div>
 
               <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-3xl mb-4">🛒</div>
+                <ShoppingBasket className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">Over-the-Counter Medications</h3>
                 <p className="text-gray-600">
                   Wide selection of OTC medications, vitamins, supplements, and health products.
@@ -78,7 +79,7 @@ export default function PharmacyClinic() {
               </div>
 
               <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-3xl mb-4">👨‍⚕️</div>
+                <Stethoscope className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">Medication Counseling</h3>
                 <p className="text-gray-600">
                   Professional consultation on proper medication use, side effects, and drug interactions.
@@ -86,7 +87,7 @@ export default function PharmacyClinic() {
               </div>
 
               <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-3xl mb-4">🔄</div>
+                <RefreshCw className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">Prescription Refills</h3>
                 <p className="text-gray-600">
                   Convenient prescription refill services with automatic refill reminders available.
@@ -94,7 +95,7 @@ export default function PharmacyClinic() {
               </div>
 
               <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-3xl mb-4">🏥</div>
+                <Hospital className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">Hospital Pharmacy</h3>
                 <p className="text-gray-600">
                   Inpatient pharmacy services ensuring proper medication management for hospitalized patients.
@@ -102,7 +103,7 @@ export default function PharmacyClinic() {
               </div>
 
               <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-3xl mb-4">🚨</div>
+                <Siren className="w-8 h-8 mb-4 text-jalaramRed" />
                 <h3 className="text-xl font-semibold mb-3">Emergency Medications</h3>
                 <p className="text-gray-600">
                   24/7 access to emergency medications and critical care pharmaceutical supplies.
@@ -162,7 +163,7 @@ export default function PharmacyClinic() {
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               <div className="bg-white rounded-lg shadow-md p-6 text-center">
                 <div className="w-24 h-24 bg-jalaramBlue/10 rounded-full mx-auto mb-4 flex items-center justify-center">
-                  <span className="text-2xl">👨‍⚕️</span>
+                  <Stethoscope className="w-7 h-7 text-jalaramBlue" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2">Licensed Pharmacists</h3>
                 <p className="text-gray-600">
@@ -172,7 +173,7 @@ export default function PharmacyClinic() {
 
               <div className="bg-white rounded-lg shadow-md p-6 text-center">
                 <div className="w-24 h-24 bg-jalaramBlue/10 rounded-full mx-auto mb-4 flex items-center justify-center">
-                  <span className="text-2xl">👩‍⚕️</span>
+                  <Stethoscope className="w-7 h-7 text-jalaramBlue" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2">Pharmacy Technicians</h3>
                 <p className="text-gray-600">
@@ -182,7 +183,7 @@ export default function PharmacyClinic() {
 
               <div className="bg-white rounded-lg shadow-md p-6 text-center">
                 <div className="w-24 h-24 bg-jalaramBlue/10 rounded-full mx-auto mb-4 flex items-center justify-center">
-                  <span className="text-2xl">🎓</span>
+                  <GraduationCap className="w-7 h-7 text-jalaramBlue" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2">Clinical Pharmacists</h3>
                 <p className="text-gray-600">
@@ -241,7 +242,7 @@ export default function PharmacyClinic() {
                 href="tel:+254726100462"
                 className="bg-white text-jalaramBlue px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
               >
-                📞 Call Pharmacy: 0726100462
+                <PhoneCall className="w-4 h-4 inline mr-2" />Call Pharmacy: 0726100462
               </a>
               <button
                 onClick={() => {
@@ -252,7 +253,7 @@ export default function PharmacyClinic() {
                 }}
                 className="bg-jalaramRed text-white px-8 py-3 rounded-lg font-semibold hover:bg-red-700 transition-colors"
               >
-                📅 Schedule Consultation
+                <CalendarDays className="w-4 h-4 inline mr-2" />Schedule Consultation
               </button>
             </div>
           </div>
