@@ -31,7 +31,7 @@ export default function ENTClinic() {
         
           <div className="max-w-6xl mx-auto px-6">
             <div className="text-center">
-              <div className="text-6xl mb-6">👂</div>
+              <div className="w-16 h-16 mb-6 rounded-2xl bg-white/15 flex items-center justify-center"><Ear className="w-9 h-9" /></div>
               <h1 className="text-4xl md:text-5xl font-bold text-jalaramBlue mb-4">ENT (Ear, Nose & Throat)</h1>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto">
                 Comprehensive ENT services for ear, nose, throat, and related head and neck conditions with expert specialists.
@@ -51,21 +51,21 @@ export default function ENTClinic() {
                 </p>
                 <div className="space-y-4">
                   <div className="flex items-start gap-3">
-                    <span className="text-jalaramBlue text-xl">✓</span>
+                    <CheckCircle2 className="w-5 h-5 text-jalaramBlue" aria-hidden="true" />
                     <div>
                       <h3 className="font-semibold text-jalaramBlue">Advanced Diagnostics</h3>
                       <p className="text-gray-600 text-sm">State-of-the-art equipment for accurate diagnosis</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <span className="text-jalaramBlue text-xl">✓</span>
+                    <CheckCircle2 className="w-5 h-5 text-jalaramBlue" aria-hidden="true" />
                     <div>
                       <h3 className="font-semibold text-jalaramBlue">Comprehensive Treatment</h3>
                       <p className="text-gray-600 text-sm">Medical and surgical treatment options</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <span className="text-jalaramBlue text-xl">✓</span>
+                    <CheckCircle2 className="w-5 h-5 text-jalaramBlue" aria-hidden="true" />
                     <div>
                       <h3 className="font-semibold text-jalaramBlue">Specialized Care</h3>
                       <p className="text-gray-600 text-sm">Expert treatment for complex ENT conditions</p>
@@ -117,7 +117,7 @@ export default function ENTClinic() {
                 className="inline-block px-8 py-4 border-2 border-white text-white rounded-lg font-semibold hover:bg-white hover:text-jalaramBlue transition-all duration-500 hover:shadow-2xl hover:shadow-white/30 animate-pulse hover:animate-none hover:scale-105"
               >
 
-                📞 Call Now: +254 726100462
+                <PhoneCall className="w-4 h-4 inline mr-2" aria-hidden="true" />Call Now: +254 726100462
               </a>
             </div>
           </div>
