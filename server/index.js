@@ -321,7 +321,9 @@ const cvUpload = multer({
   limits: { fileSize: 5 * 1024 * 1024, files: 1 },
   fileFilter: (_req, file, callback) => {
     if (file.mimetype !== 'application/pdf' || path.extname(file.originalname).toLowerCase() !== '.pdf') {
-      const error = new Error('CV must be a PDF file.')\n      error.statusCode = 400\n      return callback(error)
+      const error = new Error('CV must be a PDF file.')
+      error.statusCode = 400
+      return callback(error)
     }
     callback(null, true)
   }
