@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import { Baby, CheckCircle2, Milk, BabyIcon, Child, PhoneCall } from 'lucide-react'
 import SkipNavigation from '../components/SkipNavigation'
 import TopBar from '../components/TopBar'
 import Header from '../components/Header'
@@ -32,7 +33,7 @@ export default function PediatricsClinic() {
         <section className="bg-gradient-to-r from-jalaramBlue/10 to-jalaramRed/5 py-16">
           <div className="max-w-6xl mx-auto px-6">
             <div className="text-center">
-              <div className="text-6xl mb-6">👶</div>
+              <Baby className="w-10 h-10 mb-6 text-white" />
               <h1 className="text-4xl md:text-5xl font-bold text-jalaramBlue mb-4">Pediatrics Clinic</h1>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto">
                 Comprehensive healthcare for newborns, infants, and children with specialized pediatric care and family support.
@@ -52,21 +53,21 @@ export default function PediatricsClinic() {
                 </p>
                 <div className="space-y-4">
                   <div className="flex items-start gap-3">
-                    <span className="text-jalaramBlue text-xl">✓</span>
+                    <CheckCircle2 className="w-5 h-5 text-jalaramBlue" />
                     <div>
                       <h3 className="font-semibold text-jalaramBlue">Newborn & Infant Care</h3>
                       <p className="text-gray-600 text-sm">Specialized care for the youngest patients with gentle, expert attention</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <span className="text-jalaramBlue text-xl">✓</span>
+                    <CheckCircle2 className="w-5 h-5 text-jalaramBlue" />
                     <div>
                       <h3 className="font-semibold text-jalaramBlue">Growth Monitoring</h3>
                       <p className="text-gray-600 text-sm">Regular tracking of physical and developmental milestones</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <span className="text-jalaramBlue text-xl">✓</span>
+                    <CheckCircle2 className="w-5 h-5 text-jalaramBlue" />
                     <div>
                       <h3 className="font-semibold text-jalaramBlue">Family-Centered Care</h3>
                       <p className="text-gray-600 text-sm">Supporting both children and parents throughout the healthcare journey</p>
@@ -109,25 +110,25 @@ export default function PediatricsClinic() {
             <h2 className="text-3xl font-bold text-jalaramBlue text-center mb-12">Care for Every Stage of Childhood</h2>
             <div className="grid md:grid-cols-4 gap-6">
               <div className="text-center bg-white p-6 rounded-xl shadow-sm">
-                <div className="text-4xl mb-4">🍼</div>
+                <Milk className="w-9 h-9 mb-4 text-jalaramBlue" />
                 <h3 className="font-semibold text-jalaramBlue mb-2">Newborns</h3>
                 <p className="text-sm text-gray-600">0-3 months</p>
                 <p className="text-xs text-gray-500 mt-2">Initial health assessments, feeding support, growth monitoring</p>
               </div>
               <div className="text-center bg-white p-6 rounded-xl shadow-sm">
-                <div className="text-4xl mb-4">👶</div>
+                <Baby className="w-9 h-9 mb-4 text-jalaramBlue" />
                 <h3 className="font-semibold text-jalaramBlue mb-2">Infants</h3>
                 <p className="text-sm text-gray-600">3 months - 2 years</p>
                 <p className="text-xs text-gray-500 mt-2">Vaccinations, developmental milestones, nutrition guidance</p>
               </div>
               <div className="text-center bg-white p-6 rounded-xl shadow-sm">
-                <div className="text-4xl mb-4">🧒</div>
+                <Child className="w-9 h-9 mb-4 text-jalaramBlue" />
                 <h3 className="font-semibold text-jalaramBlue mb-2">Toddlers</h3>
                 <p className="text-sm text-gray-600">2-5 years</p>
                 <p className="text-xs text-gray-500 mt-2">Behavioral development, school readiness, health education</p>
               </div>
               <div className="text-center bg-white p-6 rounded-xl shadow-sm">
-                <div className="text-4xl mb-4">👦</div>
+                <Child className="w-9 h-9 mb-4 text-jalaramBlue" />
                 <h3 className="font-semibold text-jalaramBlue mb-2">Children</h3>
                 <p className="text-sm text-gray-600">5+ years</p>
                 <p className="text-xs text-gray-500 mt-2">School health, sports physicals, adolescent care</p>
@@ -225,7 +226,7 @@ export default function PediatricsClinic() {
                 href="tel:+254726100462" 
                 className="inline-block px-8 py-4 border-2 border-white text-white rounded-lg font-semibold hover:bg-white hover:text-jalaramBlue transition-colors animate-bounce"
               >
-                📞 Call Now: +254 726100462
+                <PhoneCall className="w-4 h-4 inline mr-2" />Call Now: +254 726100462
 
               </a>
             </div>
