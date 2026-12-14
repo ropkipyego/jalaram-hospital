@@ -9,3 +9,8 @@ build/
 
 # Private server-side credentials
 backend/config/config.php
+
+# Private recruitment documents and runtime logs
+private-uploads/
+server/private-uploads/
+*.log
