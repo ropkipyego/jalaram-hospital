@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { ArrowLeft, Pencil, CalendarDays, Clock3, CalendarCheck, PhoneCall, Search, Newspaper, Search as SearchIcon, PencilLine } from 'lucide-react'
+import { ArrowLeft, Pencil, CalendarDays, Clock3, CalendarCheck, PhoneCall, Search, Newspaper, Search, PencilLine } from 'lucide-react'
 import SkipNavigation from '../components/SkipNavigation'
 import TopBar from '../components/TopBar'
 import Header from '../components/Header'
@@ -183,7 +183,7 @@ export default function NewsPage() {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="w-full px-5 py-3.5 pl-12 rounded-xl text-gray-900 bg-white placeholder-gray-500 shadow-xl focus:ring-4 focus:ring-blue-400 focus:outline-none"
                 />
-                <SearchIcon className="absolute left-4 top-3.5 w-5 h-5 text-gray-400" aria-hidden="true" />
+                <Search className="absolute left-4 top-3.5 w-5 h-5 text-gray-400" aria-hidden="true" />
                 {searchQuery && (
                   <button 
                     onClick={() => setSearchQuery('')}
