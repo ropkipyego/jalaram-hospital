@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Baby, CheckCircle2, Milk, PhoneCall } from 'lucide-react'
+import { Baby, CircleCheck, Milk, PhoneCall } from 'lucide-react'
 import SkipNavigation from '../components/SkipNavigation'
 import TopBar from '../components/TopBar'
 import Header from '../components/Header'
@@ -53,21 +53,21 @@ export default function PediatricsClinic() {
                 </p>
                 <div className="space-y-4">
                   <div className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-jalaramBlue" />
+                    <CircleCheck className="w-5 h-5 text-jalaramBlue" />
                     <div>
                       <h3 className="font-semibold text-jalaramBlue">Newborn & Infant Care</h3>
                       <p className="text-gray-600 text-sm">Specialized care for the youngest patients with gentle, expert attention</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-jalaramBlue" />
+                    <CircleCheck className="w-5 h-5 text-jalaramBlue" />
                     <div>
                       <h3 className="font-semibold text-jalaramBlue">Growth Monitoring</h3>
                       <p className="text-gray-600 text-sm">Regular tracking of physical and developmental milestones</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-jalaramBlue" />
+                    <CircleCheck className="w-5 h-5 text-jalaramBlue" />
                     <div>
                       <h3 className="font-semibold text-jalaramBlue">Family-Centered Care</h3>
                       <p className="text-gray-600 text-sm">Supporting both children and parents throughout the healthcare journey</p>
