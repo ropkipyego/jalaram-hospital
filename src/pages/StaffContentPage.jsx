@@ -107,6 +107,7 @@ export default function StaffContentPage() {
 
   const canNews = ['super_admin','admin','editor'].includes(user.role)
   const canJobs = ['super_admin','admin','hr'].includes(user.role)
+  if (!canNews && !canJobs) return <main className="min-h-screen grid place-items-center bg-slate-50 p-6"><div className="text-center"><h1 className="text-xl font-bold text-slate-900">Access restricted</h1><p className="text-sm text-slate-600 mt-2">Your account cannot manage website content or vacancies.</p><a href="/staff" className="inline-block mt-5 text-jalaramBlue font-semibold">Return to staff workspace</a></div></main>
   const activeTab = tab === 'news' && !canNews ? 'jobs' : tab === 'jobs' && !canJobs ? 'news' : tab
   const list = activeTab === 'news' ? articles : jobs
 
