@@ -186,3 +186,17 @@ select:focus {
     transform: none !important;
   }
 }
+
+
+/* Shared toast feedback: the countdown remains visible for the full message lifetime. */
+@keyframes toastCountdown {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+.toast-countdown {
+  background: linear-gradient(90deg, #0b57d0 0%, #16a36a 100%);
+  animation-name: toastCountdown;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
