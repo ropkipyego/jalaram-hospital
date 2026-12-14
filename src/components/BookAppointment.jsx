@@ -4,7 +4,8 @@ import { trackAppointmentSubmission } from '../services/gtmService'
 import { useToast } from './ToastProvider'
 import { AlertTriangle, MessageCircle, Printer, CalendarDays } from 'lucide-react'
 
-export default function BookAppointment({ initialDepartment = '', initialDoctor = '' }) {\n  const { notify } = useToast()
+export default function BookAppointment({ initialDepartment = '', initialDoctor = '' }) {
+  const { notify } = useToast()
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -105,7 +106,8 @@ export default function BookAppointment({ initialDepartment = '', initialDoctor 
       setSubmitError('')
       trackAppointmentSubmission(formData)
       const confirmed = await appointmentService.bookAppointment(formData)
-      setConfirmedBooking(confirmed)\n      notify({ title: 'Appointment request received', message: `Reference ${confirmed.id} · Awaiting hospital confirmation.`, type: 'success', duration: 10000 })
+      setConfirmedBooking(confirmed)
+      notify({ title: 'Appointment request received', message: `Reference ${confirmed.id} · Awaiting hospital confirmation.`, type: 'success', duration: 10000 })
       
       // Reset form
       setFormData({
@@ -122,7 +124,8 @@ export default function BookAppointment({ initialDepartment = '', initialDoctor 
       })
     } catch (err) {
       console.error('Failed to book appointment:', err)
-      setSubmitError(err.message || 'We could not submit your request. Please call +254 726 100 462.')\n      notify({ title: 'Appointment request not sent', message: err.message || 'Please try again or call +254 726 100 462.', type: 'error', duration: 12000 })
+      setSubmitError(err.message || 'We could not submit your request. Please call +254 726 100 462.')
+      notify({ title: 'Appointment request not sent', message: err.message || 'Please try again or call +254 726 100 462.', type: 'error', duration: 12000 })
     } finally {
       setIsSubmitting(false)
     }
