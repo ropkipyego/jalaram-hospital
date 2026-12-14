@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react'
+import { Siren, Hospital, HeartPulse, Activity, Brain, Ambulance, Bed, PhoneCall, ShieldAlert } from 'lucide-react'
 import SkipNavigation from '../components/SkipNavigation'
 import TopBar from '../components/TopBar'
 import Header from '../components/Header'
@@ -40,7 +41,7 @@ export default function EmergencyClinic() {
           <div className="relative z-10 h-full flex items-center">
             <div className="max-w-6xl mx-auto px-6 text-white">
               <div className="max-w-3xl">
-                <div className="text-6xl mb-6">🚨</div>
+                <Siren className="w-10 h-10 mb-6 text-white" />
                 <h1 className="text-5xl font-bold mb-4">Emergency & Critical Care</h1>
                 <p className="text-xl leading-relaxed">
                   24/7 emergency medical services with advanced life support, critical care units, and experienced emergency physicians ready to handle any medical emergency.
@@ -54,12 +55,12 @@ export default function EmergencyClinic() {
         <section className="bg-red-600 text-white py-4">
           <div className="max-w-6xl mx-auto px-6">
             <div className="flex items-center justify-center gap-4 text-center">
-              <span className="text-2xl">🚨</span>
+              <Siren className="w-6 h-6 text-jalaramRed" />
               <div>
                 <div className="font-bold text-lg">MEDICAL EMERGENCY?</div>
                 <div className="text-sm">Call 0726100462 immediately or visit our Emergency Department</div>
               </div>
-              <span className="text-2xl">🚨</span>
+              <Siren className="w-6 h-6 text-jalaramRed" />
             </div>
           </div>
         </section>
@@ -76,7 +77,7 @@ export default function EmergencyClinic() {
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-3xl mb-4">🏥</div>
+                <Hospital className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">Emergency Department</h3>
                 <p className="text-gray-600">
                   Fully equipped emergency department with triage system to prioritize critical cases.
@@ -84,7 +85,7 @@ export default function EmergencyClinic() {
               </div>
 
               <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-3xl mb-4">🫀</div>
+                <HeartPulse className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">Critical Care Unit (ICU)</h3>
                 <p className="text-gray-600">
                   Intensive care unit with advanced monitoring and life support systems for critically ill patients.
@@ -92,7 +93,7 @@ export default function EmergencyClinic() {
               </div>
 
               <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-3xl mb-4">🏃‍♂️</div>
+                <Activity className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">Trauma Care</h3>
                 <p className="text-gray-600">
                   Specialized trauma team for accident victims and severe injury cases with immediate intervention.
@@ -100,7 +101,7 @@ export default function EmergencyClinic() {
               </div>
 
               <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-3xl mb-4">💓</div>
+                <HeartPulse className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">Cardiac Emergency</h3>
                 <p className="text-gray-600">
                   Rapid response for heart attacks, chest pain, and cardiac emergencies with ECG and cardiac monitoring.
@@ -108,7 +109,7 @@ export default function EmergencyClinic() {
               </div>
 
               <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-3xl mb-4">🧠</div>
+                <Brain className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">Stroke Care</h3>
                 <p className="text-gray-600">
                   Fast-track stroke protocol with immediate CT scanning and neurological assessment.
@@ -116,7 +117,7 @@ export default function EmergencyClinic() {
               </div>
 
               <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-3xl mb-4">🚑</div>
+                <Ambulance className="w-8 h-8 mb-4 text-jalaramRed" />
                 <h3 className="text-xl font-semibold mb-3">Ambulance Services</h3>
                 <p className="text-gray-600">
                   Emergency ambulance services with paramedics and advanced life support equipment.
@@ -179,7 +180,7 @@ export default function EmergencyClinic() {
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               <div className="bg-white rounded-lg shadow-md p-6 text-center">
                 <div className="w-24 h-24 bg-red-100 rounded-full mx-auto mb-4 flex items-center justify-center">
-                  <span className="text-2xl">🏥</span>
+                  <Hospital className="w-7 h-7 text-jalaramBlue" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2">ICU - Intensive Care</h3>
                 <p className="text-gray-600">
@@ -189,7 +190,7 @@ export default function EmergencyClinic() {
 
               <div className="bg-white rounded-lg shadow-md p-6 text-center">
                 <div className="w-24 h-24 bg-orange-100 rounded-full mx-auto mb-4 flex items-center justify-center">
-                  <span className="text-2xl">🛏️</span>
+                  <Bed className="w-7 h-7 text-jalaramBlue" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2">HDU - High Dependency</h3>
                 <p className="text-gray-600">
@@ -199,7 +200,7 @@ export default function EmergencyClinic() {
 
               <div className="bg-white rounded-lg shadow-md p-6 text-center">
                 <div className="w-24 h-24 bg-blue-100 rounded-full mx-auto mb-4 flex items-center justify-center">
-                  <span className="text-2xl">🚨</span>
+                  <Siren className="w-6 h-6 text-jalaramRed" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2">Casualty Department</h3>
                 <p className="text-gray-600">
@@ -222,21 +223,21 @@ export default function EmergencyClinic() {
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               <div className="bg-white/10 rounded-lg p-6 text-center">
-                <div className="text-4xl mb-4">📞</div>
+                <PhoneCall className="w-9 h-9 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-2">Emergency Hotline</h3>
                 <div className="text-2xl font-bold">0726100462</div>
                 <p className="text-sm opacity-80 mt-2">24/7 Emergency Line</p>
               </div>
 
               <div className="bg-white/10 rounded-lg p-6 text-center">
-                <div className="text-4xl mb-4">🚑</div>
+                <Ambulance className="w-9 h-9 mb-4 text-jalaramRed" />
                 <h3 className="text-xl font-semibold mb-2">Ambulance Service</h3>
                 <div className="text-2xl font-bold">0726100462</div>
                 <p className="text-sm opacity-80 mt-2">Emergency Transport</p>
               </div>
 
               <div className="bg-white/10 rounded-lg p-6 text-center">
-                <div className="text-4xl mb-4">🏥</div>
+                <Hospital className="w-9 h-9 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-2">Walk-in Emergency</h3>
                 <div className="text-lg font-bold">Open 24/7</div>
                 <p className="text-sm opacity-80 mt-2">No appointment needed</p>
@@ -245,7 +246,7 @@ export default function EmergencyClinic() {
 
             <div className="text-center mt-12">
               <div className="bg-white/20 rounded-lg p-6 max-w-2xl mx-auto">
-                <h3 className="text-xl font-semibold mb-4">🚨 In Case of Emergency</h3>
+                <h3 className="text-xl font-semibold mb-4"><ShieldAlert className="w-5 h-5 inline mr-2" />In Case of Emergency</h3>
                 <p className="text-lg">
                   For life-threatening emergencies, call <strong>0726100462</strong> immediately or come directly to our Emergency Department. We are located at Jalaram Hospital, Nakuru.
                 </p>
