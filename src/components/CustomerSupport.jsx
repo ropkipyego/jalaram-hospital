@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
-import { Siren } from 'lucide-react'
-import { MessageCircle, X, Clock3, CalendarDays, Stethoscope, PhoneCall } from 'lucide-react'
+import { CalendarDays, Clock3, MessageCircle, PhoneCall, Siren, Stethoscope, X } from 'lucide-react'
 
 export default function CustomerSupport() {
   const [isAiChatOpen, setIsAiChatOpen] = useState(false)
