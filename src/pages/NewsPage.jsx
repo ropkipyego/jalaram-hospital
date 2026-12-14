@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import { ArrowLeft, Pencil, CalendarDays, Clock3, CalendarCheck, PhoneCall, Search, Newspaper } from 'lucide-react'
 import SkipNavigation from '../components/SkipNavigation'
 import TopBar from '../components/TopBar'
 import Header from '../components/Header'
@@ -62,16 +63,14 @@ export default function NewsPage() {
                 onClick={() => setSelectedArticle(null)}
                 className="inline-flex items-center gap-2 text-jalaramBlue hover:text-jalaramRed font-semibold transition-colors"
               >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                </svg>
+                <ArrowLeft className="w-5 h-5" aria-hidden="true" />
                 Back to All Articles
               </button>
               <button
                 onClick={() => navigateTo('/admin')}
                 className="text-xs bg-slate-100 hover:bg-jalaramBlue hover:text-white px-3 py-1.5 rounded-md font-medium text-gray-700 transition-colors"
               >
-                ✏️ Edit or Add Articles
+                <><Pencil className="w-3.5 h-3.5 inline mr-1" aria-hidden="true" />Edit or Add Articles</>
               </button>
             </div>
 
@@ -93,7 +92,7 @@ export default function NewsPage() {
                 <span className="font-medium text-gray-900">{selectedArticle.author}</span>
               </div>
               <span>•</span>
-              <span>📅 {new Date(selectedArticle.date).toLocaleDateString('en-US', { 
+              <span><CalendarDays className="w-4 h-4 inline" aria-hidden="true" /> {new Date(selectedArticle.date).toLocaleDateString('en-US', { 
                 year: 'numeric', 
                 month: 'long', 
                 day: 'numeric' 
@@ -101,7 +100,7 @@ export default function NewsPage() {
               {selectedArticle.readTime && (
                 <>
                   <span>•</span>
-                  <span>⏱️ {selectedArticle.readTime}</span>
+                  <span><><Clock3 className="w-4 h-4 inline" aria-hidden="true" /> {selectedArticle.readTime}</></span>
                 </>
               )}
             </div>
@@ -134,13 +133,13 @@ export default function NewsPage() {
                     onClick={() => navigateTo('/#book-appointment')}
                     className="inline-block px-8 py-3.5 bg-jalaramBlue text-white rounded-lg font-semibold hover:bg-jalaramBlue/90 transition-all shadow-md text-center"
                   >
-                    📅 Book Appointment Online
+                    <><CalendarCheck className="w-4 h-4 inline mr-2" aria-hidden="true" />Book Appointment Online</>
                   </a>
                   <a 
                     href="tel:+254726100462" 
                     className="inline-block px-8 py-3.5 bg-jalaramRed text-white rounded-lg font-semibold hover:bg-red-700 transition-all shadow-md text-center"
                   >
-                    📞 Call: +254 726 100 462
+                    <><PhoneCall className="w-4 h-4 inline mr-2" aria-hidden="true" />Call: +254 726 100 462</>
                   </a>
                 </div>
               </div>
@@ -306,7 +305,7 @@ export default function NewsPage() {
                   <div className="p-6 flex-grow flex flex-col justify-between">
                     <div>
                       <div className="flex items-center gap-2 text-xs text-gray-500 mb-2">
-                        <span>📅 {new Date(article.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</span>
+                        <span><CalendarDays className="w-4 h-4 inline" aria-hidden="true" /> {new Date(article.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</span>
                         <span>•</span>
                         <span>{article.readTime}</span>
                       </div>
