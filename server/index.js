@@ -299,7 +299,15 @@ const cvUpload = multer({
 })
 
 app.post('/api/jobs/:id/applications', publicLimiter, cvUpload.single('cv'), asyncRoute(async (req, res) => {
-  if (!req.file) return res.status(400).json({ success: false, message: 'A PDF CV is required.' })\n  const fileHandle = await fs.promises.open(req.file.path, 'r')\n  const fileHeader = Buffer.alloc(5)\n  await fileHandle.read(fileHeader, 0, 5, 0)\n  await fileHandle.close()\n  if (fileHeader.toString('ascii') !== '%PDF-') {\n    fs.unlink(req.file.path, () => {})\n    return res.status(400).json({ success: false, message: 'The uploaded file is not a valid PDF.' })\n  }
+  if (!req.file) return res.status(400).json({ success: false, message: 'A PDF CV is required.' })
+  const fileHandle = await fs.promises.open(req.file.path, 'r')
+  const fileHeader = Buffer.alloc(5)
+  await fileHandle.read(fileHeader, 0, 5, 0)
+  await fileHandle.close()
+  if (fileHeader.toString('ascii') !== '%PDF-') {
+    fs.unlink(req.file.path, () => {})
+    return res.status(400).json({ success: false, message: 'The uploaded file is not a valid PDF.' })
+  }
   const name = clean(req.body.name, 180)
   const email = clean(req.body.email, 254).toLowerCase()
   const phone = clean(req.body.phone, 24)
