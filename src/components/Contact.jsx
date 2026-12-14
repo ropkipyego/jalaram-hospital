@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { PhoneCall, Mail, MapPin, Map, Clock3, CheckCircle2, CircleX, LoaderCircle, Send } from 'lucide-react'
 
 export default function Contact(){
   const [contactForm, setContactForm] = useState({
@@ -48,7 +49,7 @@ export default function Contact(){
           <div className="lg:col-span-1 space-y-6">
             <div className="p-6 bg-white rounded-xl shadow">
               <h3 className="font-semibold text-jalaramBlue mb-4 flex items-center gap-2">
-                <span>📞</span> Phone & Emergency
+                <PhoneCall className="w-5 h-5" aria-hidden="true" /> Phone & Emergency
               </h3>
               <p className="text-sm text-gray-600 mb-2">24-Hour Emergency Line:</p>
               <p className="text-lg font-semibold text-jalaramRed mb-3">
@@ -59,7 +60,7 @@ export default function Contact(){
 
             <div className="p-6 bg-white rounded-xl shadow">
               <h3 className="font-semibold text-jalaramBlue mb-4 flex items-center gap-2">
-                <span>✉️</span> Email
+                <Mail className="w-5 h-5" aria-hidden="true" /> Email
               </h3>
               <p className="text-sm text-gray-600 mb-2">General Inquiries:</p>
               <p className="text-lg">
@@ -69,7 +70,7 @@ export default function Contact(){
 
             <div className="p-6 bg-white rounded-xl shadow">
               <h3 className="font-semibold text-jalaramBlue mb-4 flex items-center gap-2">
-                <span>📍</span> Location
+                <MapPin className="w-5 h-5" aria-hidden="true" /> Location
               </h3>
               <p className="text-sm text-gray-600 mb-2">Address:</p>
               <p className="text-sm font-medium">Nakuru-Nairobi Highway</p>
@@ -82,14 +83,14 @@ export default function Contact(){
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-jalaramBlue hover:text-jalaramRed transition-colors text-sm"
                 >
-                  <span>🗺️</span> View on Google Maps
+                  <Map className="w-4 h-4" aria-hidden="true" /> View on Google Maps
                 </a>
               </div>
             </div>
 
             <div className="p-6 bg-white rounded-xl shadow">
               <h3 className="font-semibold text-jalaramBlue mb-4 flex items-center gap-2">
-                <span>🕒</span> Office Hours
+                <Clock3 className="w-5 h-5" aria-hidden="true" /> Office Hours
               </h3>
               <p className="text-sm text-gray-600 mb-2">Regular Hours:</p>
               <p className="text-sm font-medium">Monday - Saturday</p>
@@ -107,7 +108,7 @@ export default function Contact(){
               {submitStatus === 'success' && (
                 <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-xl">
                   <div className="flex items-center gap-3">
-                    <span className="text-2xl">✅</span>
+                    <CheckCircle2 className="w-7 h-7 text-green-600 shrink-0" aria-hidden="true" />
                     <div>
                       <h4 className="font-semibold text-green-800">Message Sent!</h4>
                       <p className="text-sm text-green-700">Thank you for contacting us. We'll get back to you soon.</p>
@@ -120,7 +121,7 @@ export default function Contact(){
               {submitStatus === 'error' && (
                 <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl">
                   <div className="flex items-center gap-3">
-                    <span className="text-2xl">❌</span>
+                    <CircleX className="w-7 h-7 text-red-600 shrink-0" aria-hidden="true" />
                     <div>
                       <h4 className="font-semibold text-red-800">Message Failed</h4>
                       <p className="text-sm text-red-700">Sorry, there was an error. Please try again or call us directly.</p>
@@ -223,10 +224,10 @@ export default function Contact(){
                   >
                     {isSubmitting ? (
                       <>
-                        <svg className="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
+                        <LoaderCircle className="animate-spin h-4 w-4" aria-hidden="true" />{/*
                           <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                           <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                        </svg>
+                        </svg>*/}
                         Sending...
                       </>
                     ) : (
