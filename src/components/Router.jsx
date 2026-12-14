@@ -11,6 +11,7 @@ import InsurancePage from '../pages/InsurancePage'
 import StaffPortal from '../pages/StaffPortal'
 import CareersPage from '../pages/CareersPage'
 import HRApplicationsPage from '../pages/HRApplicationsPage'
+import StaffContentPage from '../pages/StaffContentPage'
 import PhysicianClinic from '../pages/PhysicianClinic'
 import PediatricsClinic from '../pages/PediatricsClinic'
 import SurgeryClinic from '../pages/SurgeryClinic'
@@ -55,6 +56,7 @@ export default function Router() {
     '/news': NewsPage,
     '/careers': CareersPage,
     '/staff/hr': HRApplicationsPage,
+    '/staff/content': StaffContentPage,
     '/contact': ContactPage,
     '/doctors': DoctorsPage,
     '/insurance': InsurancePage,
