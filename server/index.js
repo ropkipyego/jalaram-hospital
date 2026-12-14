@@ -84,7 +84,7 @@ app.post('/api/auth/login', loginLimiter, asyncRoute(async (req, res) => {
   const password = String(req.body.password || '')
   if (!email || !password) return res.status(400).json({ success: false, message: 'Email and password are required.' })
   const [rows] = await pool.execute(
-    'SELECT id, full_name, email, password_hash, role, is_active FROM staff_users WHERE email = ? LIMIT 1',
+    'SELECT id, full_name, email, password_hash, role, department, is_active FROM staff_users WHERE email = ? LIMIT 1',
     [email]
   )
   const user = rows[0]
@@ -92,7 +92,7 @@ app.post('/api/auth/login', loginLimiter, asyncRoute(async (req, res) => {
     return res.status(401).json({ success: false, message: 'Invalid email or password.' })
   }
   await new Promise((resolve, reject) => req.session.regenerate((error) => error ? reject(error) : resolve()))
-  req.session.user = { id: user.id, name: user.full_name, email: user.email, role: user.role }
+  req.session.user = { id: user.id, name: user.full_name, email: user.email, role: user.role, department: user.department }
   res.json({ success: true, user: req.session.user })
 }))
 
@@ -162,6 +162,44 @@ app.patch('/api/appointments/:id/status', requireAuth, allowRoles('super_admin',
     )
     await connection.commit()
     res.json({ success: true, status })
+  } catch (error) {
+    await connection.rollback()
+    throw error
+  } finally { connection.release() }
+}))
+
+app.get('/api/appointments/:id/history', requireAuth, allowRoles('super_admin', 'admin', 'reception', 'department_staff'), asyncRoute(async (req, res) => {
+  const [appointment] = await pool.execute('SELECT id, department FROM ops_appointments WHERE id = ?', [req.params.id])
+  if (!appointment.length) return res.status(404).json({ success: false, message: 'Appointment not found.' })
+  if (req.session.user.role === 'department_staff' && appointment[0].department !== req.session.user.department) return res.status(403).json({ success: false, message: 'This request belongs to another department.' })
+  const [history] = await pool.execute(
+    'SELECT h.action_type, h.previous_status, h.new_status, h.note, h.follow_up_at, h.created_at, u.full_name AS performed_by FROM ops_appointment_history h LEFT JOIN staff_users u ON u.id = h.performed_by WHERE h.appointment_id = ? ORDER BY h.created_at DESC',
+    [req.params.id]
+  )
+  res.json({ success: true, history })
+}))
+
+app.post('/api/appointments/:id/activity', requireAuth, allowRoles('super_admin', 'admin', 'reception', 'department_staff'), asyncRoute(async (req, res) => {
+  const actionType = clean(req.body.actionType, 20)
+  if (!['call', 'note', 'follow_up'].includes(actionType)) return res.status(400).json({ success: false, message: 'Invalid activity type.' })
+  const note = clean(req.body.note, 2000)
+  const followUpAt = req.body.followUpAt ? new Date(req.body.followUpAt) : null
+  if (actionType === 'follow_up' && (!followUpAt || Number.isNaN(followUpAt.getTime()))) return res.status(400).json({ success: false, message: 'A valid follow-up date is required.' })
+  const connection = await pool.getConnection()
+  try {
+    await connection.beginTransaction()
+    const [rows] = await connection.execute('SELECT id, department FROM ops_appointments WHERE id = ? FOR UPDATE', [req.params.id])
+    if (!rows.length) { await connection.rollback(); return res.status(404).json({ success: false, message: 'Appointment not found.' }) }
+    if (req.session.user.role === 'department_staff' && rows[0].department !== req.session.user.department) { await connection.rollback(); return res.status(403).json({ success: false, message: 'This request belongs to another department.' }) }
+    if (actionType === 'call') await connection.execute('UPDATE ops_appointments SET contact_attempts = contact_attempts + 1 WHERE id = ?', [req.params.id])
+    if (actionType === 'follow_up') await connection.execute('UPDATE ops_appointments SET next_follow_up_at = ? WHERE id = ?', [followUpAt, req.params.id])
+    await connection.execute(
+      'INSERT INTO ops_appointment_history (appointment_id, action_type, note, performed_by, follow_up_at) VALUES (?, ?, ?, ?, ?)',
+      [req.params.id, actionType, note || null, req.session.user.id, actionType === 'follow_up' ? followUpAt : null]
+    )
+    await connection.commit()
+    await writeAudit(req, `appointment_${actionType}`, 'appointment', req.params.id)
+    res.status(201).json({ success: true })
   } catch (error) {
     await connection.rollback()
     throw error
