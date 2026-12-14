@@ -8,7 +8,7 @@ import NewsPage from '../pages/NewsPage'
 import ContactPage from '../pages/ContactPage'
 import DoctorsPage from '../pages/DoctorsPage'
 import InsurancePage from '../pages/InsurancePage'
-import AdminDashboard from '../pages/AdminDashboard'
+import StaffPortal from '../pages/StaffPortal'
 import PhysicianClinic from '../pages/PhysicianClinic'
 import PediatricsClinic from '../pages/PediatricsClinic'
 import SurgeryClinic from '../pages/SurgeryClinic'
@@ -54,8 +54,9 @@ export default function Router() {
     '/contact': ContactPage,
     '/doctors': DoctorsPage,
     '/insurance': InsurancePage,
-    '/admin': AdminDashboard,
-    '/dashboard': AdminDashboard,
+    '/staff': StaffPortal,
+    '/admin': StaffPortal,
+    '/dashboard': StaffPortal,
     '/physician-clinic': PhysicianClinic,
     '/pediatrics-clinic': PediatricsClinic,
     '/surgery-clinic': SurgeryClinic,
