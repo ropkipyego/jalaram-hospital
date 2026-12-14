@@ -1,8 +1,5 @@
 -- Jalaram Hospital Appointments Database Schema
--- Run this SQL in your cPanel phpMyAdmin or MySQL database
-
-CREATE DATABASE IF NOT EXISTS jalaram_hospital;
-USE jalaram_hospital;
+-- In phpMyAdmin, first select the database you created in cPanel, then import this file.
 
 -- Appointments table
 CREATE TABLE IF NOT EXISTS appointments (

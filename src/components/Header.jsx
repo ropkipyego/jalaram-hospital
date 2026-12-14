@@ -83,7 +83,7 @@ export default function Header() {
 
   const bookAppointment = (event) => {
     event.preventDefault()
-    goTo('/#book-appointment')
+    goTo('/book-appointment')
   }
 
   return (
@@ -262,7 +262,7 @@ export default function Header() {
 
           {/* Appointment Button */}
           <a
-            href="/#book-appointment"
+            href="/book-appointment"
             onClick={bookAppointment}
             className="
               flex items-center

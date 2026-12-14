@@ -9,7 +9,7 @@ import MedicalBackground from '../components/MedicalBackground'
 import Hero from '../components/Hero'
 import About from '../components/About'
 import Departments from '../components/Departments'
-import BookAppointment from '../components/BookAppointment'
+import AppointmentBookingLauncher from '../components/AppointmentBookingLauncher'
 import GoogleReviews from '../components/GoogleReviews'
 import News from '../components/News'
 import FAQ from '../components/FAQ'
@@ -49,7 +49,7 @@ export default function HomePage() {
           <Hero />
           <About />
           <Departments />
-          <BookAppointment />
+          <AppointmentBookingLauncher />
           <GoogleReviews />
           <News />
           <FAQ />

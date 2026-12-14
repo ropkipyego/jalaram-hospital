@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 
 // Import all pages
 import HomePage from '../pages/HomePage'
+import BookingPage from '../pages/BookingPage'
 import AboutPage from '../pages/AboutPage'
 import NewsPage from '../pages/NewsPage'
 import ContactPage from '../pages/ContactPage'
@@ -47,6 +48,7 @@ export default function Router() {
   // Route configuration
   const routes = {
     '/': HomePage,
+    '/book-appointment': BookingPage,
     '/about': AboutPage,
     '/news': NewsPage,
     '/contact': ContactPage,

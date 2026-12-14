@@ -4,6 +4,7 @@ import TopBar from '../components/TopBar'
 import Header from '../components/Header'
 import Contact from '../components/Contact'
 import Footer from '../components/Footer'
+import { PhoneCall, Siren, CalendarDays, MessageCircle, CarFront, BusFront } from 'lucide-react'
 
 export default function ContactPage() {
   return (
@@ -17,7 +18,7 @@ export default function ContactPage() {
         <section className="bg-gradient-to-r from-jalaramBlue/10 to-jalaramRed/5 py-16">
           <div className="max-w-6xl mx-auto px-6">
             <div className="text-center">
-              <div className="text-6xl mb-6">📞</div>
+              <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 text-jalaramBlue"><PhoneCall size={32} /></div>
               <h1 className="text-4xl md:text-5xl font-bold text-jalaramBlue mb-4">Contact Us</h1>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto">
                 Get in touch with Jalaram Hospital for appointments, inquiries, or emergency services. We're here to help 24/7.
@@ -36,7 +37,7 @@ export default function ContactPage() {
             
             <div className="grid md:grid-cols-3 gap-8">
               <div className="text-center bg-white p-8 rounded-2xl shadow-sm">
-                <div className="text-4xl mb-4">🚨</div>
+                <div className="mb-4 flex justify-center text-jalaramRed"><Siren size={32} /></div>
                 <h3 className="text-xl font-semibold text-jalaramBlue mb-3">Emergency Services</h3>
                 <p className="text-gray-600 mb-4">24/7 emergency care available</p>
                 <a 
@@ -49,11 +50,11 @@ export default function ContactPage() {
               </div>
 
               <div className="text-center bg-white p-8 rounded-2xl shadow-sm">
-                <div className="text-4xl mb-4">📅</div>
+                <div className="mb-4 flex justify-center text-jalaramBlue"><CalendarDays size={32} /></div>
                 <h3 className="text-xl font-semibold text-jalaramBlue mb-3">Book Appointment</h3>
                 <p className="text-gray-600 mb-4">Schedule your visit online</p>
                 <a 
-                  href="#book-appointment" 
+                  href="/book-appointment" 
                   className="inline-block px-6 py-3 bg-jalaramBlue text-white rounded-lg font-semibold hover:bg-jalaramBlue/90 transition-colors"
                 >
                   Book Online
@@ -61,7 +62,7 @@ export default function ContactPage() {
               </div>
 
               <div className="text-center bg-white p-8 rounded-2xl shadow-sm">
-                <div className="text-4xl mb-4">💬</div>
+                <div className="mb-4 flex justify-center text-jalaramBlue"><MessageCircle size={32} /></div>
                 <h3 className="text-xl font-semibold text-jalaramBlue mb-3">General Inquiries</h3>
                 <p className="text-gray-600 mb-4">Questions about our services</p>
                 <a 
@@ -85,21 +86,21 @@ export default function ContactPage() {
                 <h3 className="text-2xl font-semibold text-jalaramBlue mb-6">Directions</h3>
                 <div className="space-y-4">
                   <div className="flex items-start gap-3">
-                    <span className="text-jalaramBlue text-xl">🚗</span>
+                    <CarFront className="text-jalaramBlue" size={22} />
                     <div>
                       <h4 className="font-semibold text-jalaramBlue">By Car</h4>
                       <p className="text-gray-600 text-sm">Located on Nakuru-Nairobi Highway, Hyrax. Ample parking available on-site.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <span className="text-jalaramBlue text-xl">🚌</span>
+                    <BusFront className="text-jalaramBlue" size={22} />
                     <div>
                       <h4 className="font-semibold text-jalaramBlue">Public Transport</h4>
                       <p className="text-gray-600 text-sm">Accessible via matatu routes from Nakuru town. Ask for Hyrax stage.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <span className="text-jalaramBlue text-xl">🚕</span>
+                    <CarFront className="text-jalaramBlue" size={22} />
                     <div>
                       <h4 className="font-semibold text-jalaramBlue">Taxi/Uber</h4>
                       <p className="text-gray-600 text-sm">Available from Nakuru town center. Approximately 15-minute drive.</p>
@@ -144,7 +145,7 @@ export default function ContactPage() {
                     href="tel:0726100462"
                     className="inline-block px-6 py-3 bg-jalaramRed text-white rounded-lg font-semibold hover:bg-jalaramRed/90 transition-colors animate-phone-bounce"
                   >
-                    📞 0726100462
+                    0726100462
                   </a>
                 </div>
               </div>

@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react'
 import appointmentService, { DEPARTMENTS_LIST, DOCTORS_LIST, TIME_SLOTS } from '../services/appointmentService'
 import { trackAppointmentSubmission } from '../services/gtmService'
+import { useToast } from './ToastProvider'
+import { AlertTriangle, MessageCircle, Printer, CalendarDays } from 'lucide-react'
 
-export default function BookAppointment({ initialDepartment = '', initialDoctor = '' }) {
+export default function BookAppointment({ initialDepartment = '', initialDoctor = '' }) {\n  const { notify } = useToast()
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -19,6 +21,7 @@ export default function BookAppointment({ initialDepartment = '', initialDoctor 
   const [errors, setErrors] = useState({})
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [confirmedBooking, setConfirmedBooking] = useState(null)
+  const [submitError, setSubmitError] = useState('')
   const [bookedSlots, setBookedSlots] = useState([])
 
   // Load booked slots whenever date or doctor changes
@@ -68,7 +71,7 @@ export default function BookAppointment({ initialDepartment = '', initialDoctor 
     const today = new Date()
     today.setHours(0, 0, 0, 0)
     if (chosenDate < today) {
-      newErrors.preferredDate = 'Appointment date cannot be in the past'
+      newErrors.preferredDate = 'Preferred date cannot be in the past'
     }
 
     if (!formData.preferredTime) newErrors.preferredTime = 'Please select an appointment time slot'
@@ -99,9 +102,10 @@ export default function BookAppointment({ initialDepartment = '', initialDoctor 
     setIsSubmitting(true)
 
     try {
+      setSubmitError('')
       trackAppointmentSubmission(formData)
       const confirmed = await appointmentService.bookAppointment(formData)
-      setConfirmedBooking(confirmed)
+      setConfirmedBooking(confirmed)\n      notify({ title: 'Appointment request received', message: `Reference ${confirmed.id} · Awaiting hospital confirmation.`, type: 'success', duration: 10000 })
       
       // Reset form
       setFormData({
@@ -118,7 +122,7 @@ export default function BookAppointment({ initialDepartment = '', initialDoctor 
       })
     } catch (err) {
       console.error('Failed to book appointment:', err)
-      alert('Could not complete booking. Please call +254 726 100 462.')
+      setSubmitError(err.message || 'We could not submit your request. Please call +254 726 100 462.')\n      notify({ title: 'Appointment request not sent', message: err.message || 'Please try again or call +254 726 100 462.', type: 'error', duration: 12000 })
     } finally {
       setIsSubmitting(false)
     }
@@ -132,21 +136,21 @@ export default function BookAppointment({ initialDepartment = '', initialDoctor 
   }
 
   return (
-    <section id="book-appointment" className="py-16 bg-gradient-to-br from-blue-50/50 via-white to-red-50/30">
+    <section id="appointment-request-form" className="py-16 bg-gradient-to-br from-blue-50/50 via-white to-red-50/30">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-10">
           <span className="px-3 py-1 bg-jalaramBlue/10 text-jalaramBlue text-xs font-bold rounded-full uppercase tracking-wider inline-block mb-3">
-            Real-Time Slot Booking
+            Appointment Request
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-jalaramBlue">Book an Appointment Online</h2>
           <p className="mt-3 text-base sm:text-lg text-gray-600 max-w-2xl mx-auto">
-            Select your clinical department, preferred specialist, date, and live open slot for instant confirmed appointment booking.
+            Tell us which service you need and your preferred date and time. Our team will contact you to confirm availability.
           </p>
         </div>
 
         {/* 24/7 Emergency Alert Banner */}
         <div className="mb-8 p-4 bg-red-50 border-l-4 border-jalaramRed rounded-xl shadow-sm flex items-start gap-4">
-          <span className="text-3xl">🚨</span>
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-100 text-jalaramRed"><AlertTriangle size={23} aria-hidden="true" /></span>
           <div>
             <h4 className="font-bold text-jalaramRed text-base">Experiencing a Medical Emergency?</h4>
             <p className="text-xs sm:text-sm text-gray-700 mt-0.5">
@@ -165,8 +169,8 @@ export default function BookAppointment({ initialDepartment = '', initialDoctor 
             <div className="flex items-center gap-3 mb-4 text-green-700">
               <span className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-xl font-bold">✓</span>
               <div>
-                <h3 className="text-xl sm:text-2xl font-extrabold">Appointment Confirmed!</h3>
-                <p className="text-xs sm:text-sm text-gray-500">Your appointment has been registered in the hospital reception system.</p>
+                <h3 className="text-xl sm:text-2xl font-extrabold">Appointment Request Received</h3>
+                <p className="text-xs sm:text-sm text-gray-500">Your request has been sent to the hospital team. We will contact you to confirm the appointment.</p>
               </div>
             </div>
 
@@ -184,7 +188,7 @@ export default function BookAppointment({ initialDepartment = '', initialDoctor 
                 <p className="font-semibold text-gray-900">{confirmedBooking.department} • {confirmedBooking.doctor}</p>
               </div>
               <div>
-                <span className="text-xs text-gray-400 uppercase font-semibold">Scheduled Date & Time</span>
+                <span className="text-xs text-gray-400 uppercase font-semibold">Preferred Date & Time</span>
                 <p className="font-semibold text-jalaramRed font-mono">{confirmedBooking.preferredDate} at {confirmedBooking.preferredTime}</p>
               </div>
             </div>
@@ -194,13 +198,13 @@ export default function BookAppointment({ initialDepartment = '', initialDoctor 
                 onClick={() => openWhatsAppConfirmation(confirmedBooking)}
                 className="w-full sm:w-auto px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg text-sm flex items-center justify-center gap-2 shadow-md transition-all"
               >
-                <span>💬 WhatsApp Reminder & Details</span>
+                <><MessageCircle size={17} aria-hidden="true" /> WhatsApp Reminder & Details</>
               </button>
               <button
                 onClick={() => window.print()}
                 className="w-full sm:w-auto px-5 py-3 bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-lg text-sm transition-all"
               >
-                🖨️ Print Slip
+                <><Printer size={17} aria-hidden="true" /> Print Slip</>
               </button>
               <button
                 onClick={() => setConfirmedBooking(null)}
@@ -272,7 +276,7 @@ export default function BookAppointment({ initialDepartment = '', initialDoctor 
               {errors.phone ? (
                 <p className="text-red-500 text-xs mt-1">{errors.phone}</p>
               ) : (
-                <p className="text-gray-400 text-xs mt-1">SMS & WhatsApp confirmation will be sent here.</p>
+                <p className="text-gray-400 text-xs mt-1">Our team may contact you on this number.</p>
               )}
             </div>
 
@@ -362,13 +366,14 @@ export default function BookAppointment({ initialDepartment = '', initialDoctor 
           <div className="mb-6">
             <div className="flex items-center justify-between mb-2">
               <label className="block text-sm font-semibold text-gray-800">
-                Choose Time Slot <span className="text-red-500">*</span>
+                Preferred Time <span className="text-red-500">*</span>
               </label>
               <span className="text-xs text-gray-500">
                 Selected: <strong className="text-jalaramBlue">{formData.preferredTime}</strong>
               </span>
             </div>
             
+            <p className="text-xs text-gray-500 mb-3">Choose the time that suits you best. This is a preference, not live availability; our team will confirm the slot with you.</p>
             <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-2">
               {TIME_SLOTS.map((slot) => {
                 const isBooked = bookedSlots.includes(slot)
@@ -413,15 +418,21 @@ export default function BookAppointment({ initialDepartment = '', initialDoctor 
             />
           </div>
 
+          {submitError && (
+            <div role="alert" className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              {submitError}
+            </div>
+          )}
+
           <button
             type="submit"
             disabled={isSubmitting}
             className="w-full py-4 bg-jalaramBlue hover:bg-jalaramBlue/90 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 text-base flex items-center justify-center gap-2"
           >
             {isSubmitting ? (
-              <span>Confirming Appointment...</span>
+              <span>Submitting Request...</span>
             ) : (
-              <span>✓ Confirm Appointment Instantly</span>
+              <span>Send Appointment Request</span>
             )}
           </button>
         </form>

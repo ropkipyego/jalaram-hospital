@@ -6,3 +6,6 @@ build/
 *.tar.gz
 .env
 .DS_Store
+
+# Private server-side credentials
+backend/config/config.php

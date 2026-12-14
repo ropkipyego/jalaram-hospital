@@ -206,47 +206,24 @@ class AppointmentService {
     return this.getAllAppointments().filter(a => a.preferredDate === dateStr)
   }
 
-  getBookedSlots(dateStr, doctorName) {
-    const list = this.getAllAppointments()
-    return list
-      .filter(a => a.preferredDate === dateStr && a.status !== 'Cancelled' && (!doctorName || a.doctor === doctorName))
-      .map(a => a.preferredTime)
+  // Availability is not advertised until the hospital connects a live scheduling workflow.
+  getBookedSlots() {
+    return []
   }
 
   async bookAppointment(data) {
-    const appointments = this.getAllAppointments()
-    const randomSuffix = Math.floor(1000 + Math.random() * 9000)
-    const appointmentId = `JAL-${new Date().getFullYear()}-${randomSuffix}`
+    const response = await fetch('/backend/api/appointments.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    })
 
-    const newAppointment = {
-      id: appointmentId,
-      firstName: (data.firstName || '').trim(),
-      lastName: (data.lastName || '').trim(),
-      phone: (data.phone || '').trim(),
-      email: (data.email || '').trim(),
-      department: data.department || 'Physician Clinic',
-      doctor: data.doctor || 'First Available Specialist',
-      preferredDate: data.preferredDate || new Date().toISOString().split('T')[0],
-      preferredTime: data.preferredTime || '09:00 AM',
-      reason: data.reason || 'General medical consultation',
-      isEmergency: Boolean(data.isEmergency),
-      status: 'Confirmed',
-      createdAt: new Date().toISOString()
+    const result = await response.json().catch(() => ({}))
+    if (!response.ok || !result.success || !result.appointment) {
+      throw new Error(result.message || 'We could not submit your request. Please call the hospital.')
     }
 
-    const updated = [newAppointment, ...appointments]
-    this._save(updated)
-
-    // Attempt optional PHP backend sync if running on cPanel server
-    try {
-      fetch('/backend/api/appointments.php', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(newAppointment)
-      }).catch(() => {})
-    } catch (e) {}
-
-    return newAppointment
+    return result.appointment
   }
 
   updateStatus(id, newStatus) {
