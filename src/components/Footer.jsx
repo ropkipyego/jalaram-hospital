@@ -39,8 +39,8 @@ export default function Footer(){
               <li><button onClick={() => navigateTo('/doctors')} className="hover:text-jalaramRed transition-colors text-left text-yellow-400 font-medium">Meet Our Doctors</button></li>
               <li><button onClick={() => navigateTo('/insurance')} className="hover:text-jalaramRed transition-colors text-left text-emerald-400 font-medium">Insurance & SHA</button></li>
               <li><button onClick={() => navigateTo('/news')} className="hover:text-jalaramRed transition-colors text-left">News & Health Blog</button></li>
+              <li><button onClick={() => navigateTo('/careers')} className="hover:text-jalaramRed transition-colors text-left">Careers</button></li>
               <li><button onClick={() => navigateTo('/contact')} className="hover:text-jalaramRed transition-colors text-left">Contact Us</button></li>
-              <li><button onClick={() => navigateTo('/admin')} className="hover:text-jalaramRed transition-colors text-left text-xs text-gray-400 mt-2 block">Staff & Blog Admin</button></li>
             </ul>
           </div>
 
