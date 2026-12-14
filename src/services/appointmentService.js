@@ -1,7 +1,8 @@
 // Appointment Service for Jalaram Hospital
 // Manages real slot bookings, local persistence, status tracking, and staff dashboard integration.
 
-const STORAGE_KEY = 'jalaram_hospital_appointments_v1'\nconst API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\\/$/, '')
+const STORAGE_KEY = 'jalaram_hospital_appointments_v1'
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '')
 
 export const DOCTORS_LIST = [
   {
@@ -212,8 +213,10 @@ class AppointmentService {
   }
 
   async bookAppointment(data) {
-    const response = await fetch('/backend/api/appointments.php', {
+    const endpoint = API_BASE ? `${API_BASE}/api/appointments` : '/backend/api/appointments.php'
+    const response = await fetch(endpoint, {
       method: 'POST',
+      credentials: API_BASE ? 'include' : 'same-origin',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(data)
     })
