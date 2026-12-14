@@ -1,57 +1,74 @@
 # Jalaram Node.js Operations API
 
-This API is the foundation for the staff operations portal. It is separate from the public React website and does not use browser localStorage for staff or patient records.
+The API and React interfaces are the first implementation of the hospital operations platform. They are kept separate from the legacy PHP booking endpoint until the new flow has been configured and tested.
 
-## Current API surface
+## Implemented API routes
 
 - `GET /api/health` — database-backed health check.
-- `POST /api/auth/login`, `GET /api/auth/me`, `POST /api/auth/logout` — server-side MySQL sessions and bcrypt password verification.
-- `POST /api/appointments` — public appointment request with validation and a reference.
-- `GET /api/appointments` — authenticated appointment queue with optional department/status filters.
-- `PATCH /api/appointments/:id/status` — authenticated status update with immutable history entry.
-- `GET /api/news` — published news feed.
-- `GET /api/jobs` and `POST /api/jobs/:id/applications` — published vacancies and private PDF CV application intake.
+- `POST /api/auth/login`, `GET /api/auth/me`, `POST /api/auth/logout` — bcrypt password verification and MySQL-backed HTTP-only sessions.
+- `POST /api/appointments` — public appointment request intake.
+- `GET /api/appointments`, `PATCH /api/appointments/:id/status` — role-restricted queue and status workflow.
+- `GET /api/appointments/:id/history`, `POST /api/appointments/:id/activity` — appointment timeline, call notes and follow-up scheduling.
+- `GET /api/news`, `GET /api/news/:slug` — published articles.
+- `GET /api/manage/news`, `POST /api/news`, `PATCH /api/news/:id` — role-restricted news CMS API, including draft/review/publish and featured articles.
+- `GET /api/jobs`, `GET /api/manage/jobs`, `POST /api/jobs`, `PATCH /api/jobs/:id` — public vacancies and role-restricted HR vacancy management.
+- `POST /api/jobs/:id/applications` — public PDF CV application intake to private disk storage.
+- `GET /api/hr/applications`, `PATCH /api/hr/applications/:id/status`, `GET /api/hr/applications/:id/cv` — HR application review, status workflow and permission-checked CV retrieval.
 
-The API is a first implementation, not a completed HR/operations portal. Staff-side job management, article authoring endpoints, call/follow-up actions, role-permission enforcement beyond authentication, notification delivery, M-Pesa integration, and frontend portal screens still need implementation and testing before production use.
+## Implemented React routes
+
+- `/staff` — staff sign-in and appointment queue.
+- `/staff/hr` — HR applications and CV review.
+- `/staff/content` — news article and job vacancy management.
+- `/careers` — public vacancies and application modal.
+- `/news` — reads published articles from the Node API when `VITE_API_BASE_URL` is configured; otherwise it retains the legacy browser-side fallback.
+
+The public appointment form also switches to the Node API when `VITE_API_BASE_URL` is configured. Without it, the existing PHP endpoint remains the fallback.
 
 ## cPanel Node.js application
 
-Create a Node.js application in cPanel using a supported Node LTS runtime (prefer Node 20 or newer), with the repository root as the application root and startup file `server/index.js`. Install dependencies with `npm install`. Set environment variables in cPanel's application environment UI:
+Create a Node.js application in cPanel using a supported Node LTS runtime (Node 20.19+ or a supported newer LTS). Set the application root to the repository and startup file to `server/index.js`. Run `npm install`.
+
+Set these server-side environment variables in cPanel:
 
 - `NODE_ENV=production`
-- `PORT` (use the value supplied by cPanel; the application reads it automatically)
-- `DB_HOST`, `DB_PORT` (usually 3306), `DB_NAME`, `DB_USER`, `DB_PASSWORD`
-- `SESSION_SECRET` (generate a unique random secret of at least 32 random bytes)\n- `VITE_API_BASE_URL=https://api.jalaram.co.ke` when building the React site, so public bookings, staff portal and careers forms reach the Node API
-- `CORS_ORIGINS=https://jalaram.co.ke,https://www.jalaram.co.ke,https://portal.jalaram.co.ke`
-- `PRIVATE_UPLOAD_DIR` (absolute directory outside the public web root, e.g. `/home/CPANEL_USER/private/jalaram-cvs`)
+- `PORT` — use the value supplied by cPanel.
+- `DB_HOST`, `DB_PORT` (usually 3306), `DB_NAME`, `DB_USER`, `DB_PASSWORD`.
+- `SESSION_SECRET` — unique random secret of at least 32 bytes.
+- `CORS_ORIGINS=https://jalaram.co.ke,https://www.jalaram.co.ke,https://portal.jalaram.co.ke` (adjust only to the actual approved front-end origins).
+- `PRIVATE_UPLOAD_DIR` — absolute path outside the public web root, for example `/home/CPANEL_USER/private/jalaram-cvs`. This variable is required; the API will not start without it.
 
-Do not put secrets in Git, React/Vite variables, or chat. Do not expose the private upload directory through Apache.
+Set the following build-time variable when building the React frontend (it is a public API URL, not a secret):
+
+- `VITE_API_BASE_URL=https://api.jalaram.co.ke`
+
+Do not put database passwords, session secrets or other credentials in Git, React/Vite variables, or chat. Never expose the CV storage directory through Apache.
 
 ## Database setup
 
-1. Back up the target MySQL database.
-2. Select the approved database in phpMyAdmin.
+1. Back up the approved MySQL database.
+2. Select that database in phpMyAdmin.
 3. Import `server/database/operations.sql`.
-4. Import `backend/database/jobs.sql` to create recruitment tables.
-5. Do not import into the live database until the hospital has approved the database and backup.
+4. Import `backend/database/jobs.sql`.
+5. Do not import these schemas into production until the hospital approves the target database and backup.
 
-The new Node appointment tables use the `ops_` prefix. They do not overwrite the legacy PHP `appointments` table.
+The new Node appointment tables use the `ops_` prefix and do not overwrite the legacy PHP `appointments` table. The two booking systems are not automatically synchronised.
 
 ## Create the first administrator
 
-Temporarily set these environment variables in the cPanel app environment or a protected one-time shell session:
+Temporarily set these variables in a protected one-time shell session or cPanel application environment:
 
 - `INITIAL_STAFF_NAME`
 - `INITIAL_STAFF_EMAIL`
 - `INITIAL_STAFF_PASSWORD` (minimum 14 characters)
 - `INITIAL_STAFF_ROLE=super_admin`
 
-Run `node server/create-staff.js` once, then immediately remove `INITIAL_STAFF_PASSWORD` from the environment. The script refuses to overwrite an existing email.
+Run `node server/create-staff.js` once, then remove `INITIAL_STAFF_PASSWORD` from the environment. The script refuses to overwrite an existing email.
 
-## Important deployment/security notes
+## Production readiness — not yet approved
 
-- Keep the Node API behind HTTPS. Configure the cPanel reverse proxy/subdomain so the public API is reachable at the approved API hostname.
-- The API uses HTTP-only session cookies and a MySQL-backed session store. Do not replace this with Express's in-memory session store.
-- The current API is not yet approved for handling real patient data. Complete the remaining permission checks, CSRF protections, audit coverage, notification reliability, file malware scanning/retention policy, and end-to-end tests first.
-- The legacy PHP appointment endpoint remains the website's current integration until the Node API and React client are tested together. Do not switch the public form prematurely.
-- Never use the public appointment form for emergencies. Call +254 726 100 462 or attend the hospital.
+Do not use this implementation for live patient or recruitment records yet. Remaining work includes end-to-end tests against a disposable database, full audit coverage, reliable email/SMS and reminder delivery, M-Pesa payment handling, CV malware scanning and retention automation, content image uploads, and final privacy/security review. The appointment activity API exists, but the staff interface does not yet expose every call/follow-up action.
+
+The legacy PHP booking endpoint remains active unless the frontend is built with `VITE_API_BASE_URL` and the Node database is prepared. Do not switch production traffic until the API hostname, CORS, database, sessions, private CV storage and rollback path have been tested.
+
+Never use the public appointment form for emergencies. Call +254 726 100 462 or attend the hospital.
