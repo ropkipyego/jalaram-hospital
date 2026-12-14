@@ -191,7 +191,7 @@ export default function NewsPage() {
                 Hospital News, Insights & Health Advice
               </span>
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4 leading-tight">
-                Jalaram Health News & Blog
+                Jalaram Hospital News
               </h1>
               <p className="text-base sm:text-lg text-blue-100 max-w-2xl mx-auto">
                 Official announcements, expert health guides, clinical updates, and health campaigns from Jalaram Hospital & Saint Christopher Specialized Cure.
