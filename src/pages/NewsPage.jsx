@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { ArrowLeft, Pencil, CalendarDays, Clock, CalendarCheck, PhoneCall, Search, Newspaper, PencilLine } from 'lucide-react'
+import { ArrowLeft, CalendarDays, Clock, CalendarCheck, PhoneCall, Search, Newspaper } from 'lucide-react'
 import SkipNavigation from '../components/SkipNavigation'
 import TopBar from '../components/TopBar'
 import Header from '../components/Header'
@@ -94,12 +94,6 @@ export default function NewsPage() {
               >
                 <ArrowLeft className="w-5 h-5" aria-hidden="true" />
                 Back to All Articles
-              </button>
-              <button
-                onClick={() => navigateTo('/admin')}
-                className="text-xs bg-slate-100 hover:bg-jalaramBlue hover:text-white px-3 py-1.5 rounded-md font-medium text-gray-700 transition-colors"
-              >
-                <><Pencil className="w-3.5 h-3.5 inline mr-1" aria-hidden="true" />Edit or Add Articles</>
               </button>
             </div>
 
@@ -247,13 +241,6 @@ export default function NewsPage() {
               ))}
             </div>
 
-            {/* Staff Blog Management Link */}
-            <button
-              onClick={() => navigateTo('/admin')}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-jalaramBlue/30 text-jalaramBlue rounded-lg text-xs sm:text-sm font-semibold hover:bg-jalaramBlue hover:text-white transition-all shadow-sm"
-            >
-              <><PencilLine className="w-4 h-4 inline mr-2" aria-hidden="true" />Staff Blog CMS (Create / Edit)</>
-            </button>
           </div>
 
           {/* Featured Article Banner */}
