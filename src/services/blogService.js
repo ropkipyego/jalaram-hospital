@@ -1,141 +1,110 @@
 // Blog Service for Jalaram Hospital
-// Provides persistent storage in localStorage with fallback to default 2026 health articles.
-// Allows users & hospital staff to Create, Read, Update, Delete, and Publish blogs dynamically.
+// Local fallback content is based on public hospital social-feed announcements.
+// The Node.js CMS remains the source of truth whenever VITE_API_BASE_URL is configured.
 
 const STORAGE_KEY = 'jalaram_hospital_blogs_v2'
+const LEGACY_SEED_IDS = new Set(['blog-1', 'blog-2', 'blog-3', 'blog-4', 'blog-5'])
 
 export const DEFAULT_BLOG_ARTICLES = [
   {
-    id: 'blog-1',
-    title: 'SHA (Social Health Authority) Healthcare Access Guide at Jalaram Hospital',
-    slug: 'sha-healthcare-access-guide-jalaram',
-    date: '2026-10-15',
-    category: 'Public Health',
-    author: 'Hospital Administration & Insurance Desk',
-    readTime: '4 min read',
-    image: '/assets/hospital-about-hero.jpg',
+    id: 'social-2026-10-12-receptionist',
+    title: 'Jalaram Hospital Shares Receptionist Recruitment Announcement',
+    slug: 'receptionist-recruitment-announcement-october-2026',
+    date: '2026-10-12',
+    category: 'Hospital Updates',
+    author: 'Jalaram Hospital',
+    readTime: '2 min read',
+    image: '/assets/hospital-reception.jpg',
     featured: true,
     status: 'published',
-    excerpt: 'A step-by-step patient walkthrough on utilizing your Social Health Authority (SHA) coverage for outpatient, inpatient, and emergency services at Jalaram Hospital, Nakuru.',
+    excerpt: 'Jalaram St. Christopher Specialized Hospital shared a recruitment announcement for a patient-focused receptionist to support the hospital’s front-office team.',
     content: `
-      <p>As Kenya transitions to the <strong>Social Health Authority (SHA)</strong>, Jalaram Hospital (Saint Christopher Specialized Cure Hospital) is fully prepared to provide seamless, high-quality care to all registered beneficiaries.</p>
-      
-      <h3>What SHA Covers at Jalaram Hospital:</h3>
-      <ul>
-        <li><strong>Primary Healthcare Fund:</strong> Outpatient consultations, basic laboratory investigations, and essential prescription medications.</li>
-        <li><strong>Social Health Insurance Fund (SHIF):</strong> Inpatient ward admissions, surgical interventions, pediatric care, and maternity delivery services.</li>
-        <li><strong>Emergency Chronic Illness Fund:</strong> Immediate emergency casualty stabilization, trauma resuscitation, and critical care in our 24/7 Casualty & ICU.</li>
-      </ul>
-
-      <h3>What to Bring for Your SHA Visit:</h3>
-      <ol>
-        <li>Original Kenyan National Identity Card (or birth certificate for dependents).</li>
-        <li>Your active SHA registration confirmation (SMS or SHA portal membership number).</li>
-        <li>Any previous medical records, prescriptions, or referral slips if applicable.</li>
-      </ol>
-
-      <p>Our dedicated <strong>Insurance & SHA Help Desk</strong> is stationed right at our main reception entrance on the Nakuru-Nairobi Highway in Hyrax. Our officers are on standby 24/7 to assist with biometric verification and benefit authorization. You can reach the desk directly at <strong>+254 726 100 462</strong>.</p>
+      <p>Jalaram St. Christopher Specialized Hospital shared a recruitment announcement on 12 October 2026 for a friendly, professional and patient-focused receptionist.</p>
+      <p>The notice highlighted the importance of strong communication, customer service, computer skills and a professional approach. Previous experience in a hospital or medical centre was listed as an advantage.</p>
+      <p><strong>Please note:</strong> This article records the announcement shared on the hospital’s public social feed. It does not confirm that the position is still open. Visit our <a href="/careers">Careers page</a> or contact the hospital to confirm current vacancies and application deadlines.</p>
+      <p>Jalaram Hospital remains committed to welcoming patients with care and professionalism.</p>
     `
   },
   {
-    id: 'blog-2',
-    title: 'New High-Resolution 128-Slice CT Scan & Diagnostic Imaging Center',
-    slug: 'new-ct-scan-imaging-center',
-    date: '2026-09-28',
-    category: 'Equipment Update',
-    author: 'Dr. Joseph Mwangi (Head of Radiology)',
-    readTime: '3 min read',
-    image: '/assets/radiology-hero.jpg',
-    featured: true,
-    status: 'published',
-    excerpt: 'Jalaram Hospital expands its radiology wing with high-speed multislice CT imaging, color doppler ultrasound, and digital radiography for instant clinical diagnoses.',
-    content: `
-      <p>Prompt and accurate diagnosis is the cornerstone of effective healthcare. Jalaram Hospital is pleased to announce the commissioning of our upgraded <strong>High-Resolution Diagnostic Imaging Suite</strong>.</p>
-      
-      <h3>Key Diagnostic Capabilities:</h3>
-      <ul>
-        <li><strong>Cranial & Brain CT:</strong> Rapid detection of stroke, trauma, vascular anomalies, and neurological emergencies.</li>
-        <li><strong>Chest & Abdominal Scans:</strong> Detailed multi-planar imaging for oncology staging, internal injuries, and pulmonary conditions.</li>
-        <li><strong>Musculoskeletal & Orthopedic Imaging:</strong> 3D bone reconstructions for precise fracture reduction and joint replacements.</li>
-        <li><strong>4D Obstetric Ultrasound:</strong> Real-time fetal monitoring and detailed developmental assessments for expectant mothers.</li>
-      </ul>
-
-      <p>Our certified radiographers and consultant radiologists provide same-day digital reporting. For referring clinicians and patients, digital copies are delivered securely via cloud access or immediate film/CD printout.</p>
-    `
-  },
-  {
-    id: 'blog-3',
-    title: 'Comprehensive Oncology Care & Early Cancer Screening Initiatives',
-    slug: 'comprehensive-oncology-care-cancer-screening',
-    date: '2026-09-10',
-    category: 'Community Health',
-    author: 'Dr. Wanda (Consultant Oncologist)',
-    readTime: '5 min read',
-    image: '/assets/oncology-video-poster.jpg',
-    featured: false,
-    status: 'published',
-    excerpt: 'Empowering families across Nakuru with early detection, modern chemotherapy suites, and compassionate palliative oncological care.',
-    content: `
-      <p>Cancer detected early is cancer that can be defeated. The Oncology Clinic at Jalaram Hospital continues to champion accessible cancer screening across Nakuru County and the Great Rift Valley.</p>
-
-      <h3>Available Screening Packages:</h3>
-      <ul>
-        <li><strong>Breast Health:</strong> Clinical examinations, ultrasound, and diagnostic mammography guidance.</li>
-        <li><strong>Cervical Cancer:</strong> Pap smear, HPV testing, and Visual Inspection with Acetic Acid (VIA/VILI).</li>
-        <li><strong>Prostate Screening:</strong> Total PSA blood test and physician urological review for men aged 40 and above.</li>
-        <li><strong>Colorectal & GI Screening:</strong> Stool occult blood testing and high-definition video endoscopy.</li>
-      </ul>
-
-      <p>Our dedicated day-care Chemotherapy Suite is designed with patient comfort in mind, featuring recliner infusion beds, dedicated oncology nursing, and comprehensive pain management protocols.</p>
-    `
-  },
-  {
-    id: 'blog-4',
-    title: 'Extended Pediatrics & Newborn Clinic Hours for Working Parents',
-    slug: 'extended-pediatrics-newborn-clinic-hours',
-    date: '2026-08-25',
-    category: 'Service Update',
-    author: 'Dr. Stella (Lead Pediatrician)',
+    id: 'social-2026-09-14-painless-labour',
+    title: 'Understanding Painless Labour: An Introduction for Expectant Mothers',
+    slug: 'understanding-painless-labour-jalaram-hospital',
+    date: '2026-09-14',
+    category: 'Maternity Care',
+    author: 'Jalaram Hospital Maternity Team',
     readTime: '3 min read',
     image: '/assets/pediatrics-video-poster.jpg',
     featured: false,
     status: 'published',
-    excerpt: 'To accommodate working parents, our child wellness clinics and vaccination centers now operate late evenings with weekend pediatrician coverage.',
+    excerpt: 'A patient-education update introducing painless labour and encouraging expectant mothers to discuss pain-management options with a qualified maternity professional.',
     content: `
-      <p>Balancing work schedules and children's healthcare needs should never be a dilemma. Jalaram Hospital has officially extended outpatient pediatrics clinic hours.</p>
-
-      <h3>New Pediatrics Schedule:</h3>
-      <ul>
-        <li><strong>Monday to Friday:</strong> 7:30 AM to 8:00 PM (Consultant clinics & immunization).</li>
-        <li><strong>Saturdays:</strong> 8:00 AM to 6:00 PM.</li>
-        <li><strong>Sundays & Public Holidays:</strong> 9:00 AM to 4:00 PM (Emergency pediatrics is 24/7).</li>
-      </ul>
-
-      <p>All KEPI (Kenya Expanded Programme on Immunization) vaccines as well as specialized optional childhood vaccines (Rotavirus, Pneumococcal, Chickenpox, HPV) are kept in continuous cold-chain storage and available on demand.</p>
+      <p>Jalaram Hospital shared maternity-care information about painless labour in September 2026. The update invited expectant mothers to learn about available labour pain-management options.</p>
+      <p>Every pregnancy and birth is different. The suitability, benefits and possible risks of any pain-management option should be discussed with a qualified maternity professional after an individual assessment.</p>
+      <p>Expectant mothers can contact Jalaram Hospital to ask about maternity consultations, available services and what to expect during delivery.</p>
+      <p><strong>For enquiries:</strong> Call <a href="tel:+254726100462">+254 726 100 462</a> or visit the hospital at Hyrax, along the Nairobi–Nakuru Highway, Nakuru.</p>
     `
   },
   {
-    id: 'blog-5',
-    title: 'Advancements in Minimally Invasive & Laparoscopic Surgery',
-    slug: 'minimally-invasive-laparoscopic-surgery',
-    date: '2026-08-05',
-    category: 'Staff Update',
-    author: 'Surgical Department',
-    readTime: '4 min read',
-    image: '/assets/surgery.jpg',
+    id: 'social-2026-09-06-maternity-care',
+    title: 'Jalaram Hospital Highlights Its Maternity Care Services',
+    slug: 'jalaram-hospital-maternity-care-services',
+    date: '2026-09-06',
+    category: 'Maternity Care',
+    author: 'Jalaram Hospital',
+    readTime: '3 min read',
+    image: '/assets/hospital-about-hero.jpg',
     featured: false,
     status: 'published',
-    excerpt: 'Smaller incisions, less post-operative pain, and faster recovery times with state-of-the-art laparoscopic equipment at Jalaram Hospital.',
+    excerpt: 'A hospital update highlighting maternity support, delivery care and mother-and-baby services at Jalaram St. Christopher Specialized Hospital in Nakuru.',
     content: `
-      <p>Modern surgery is all about precision and rapid patient recovery. Our theatre complex now performs routine laparoscopic (keyhole) procedures for appendicitis, gallstones, hernias, and gynecological interventions.</p>
-
-      <p>Patients benefit from reduced hospital stays, minimal scarring, and quick return to work and daily activities. Consultations are available throughout the week through our General Surgery Clinic.</p>
+      <p>Jalaram St. Christopher Specialized Hospital highlighted its maternity-care services in a public update shared on 6 September 2026.</p>
+      <p>The announcement focused on supporting mothers through delivery and providing care for both mother and baby. Patients are encouraged to speak with the maternity team about antenatal reviews, delivery planning, available services and the care pathway that best fits their needs.</p>
+      <p>Service availability, eligibility and fees can change. Please contact the hospital directly for current information rather than relying on prices or offers in older social-media posts.</p>
+      <p><strong>For maternity enquiries:</strong> Call <a href="tel:+254726100462">+254 726 100 462</a>. Jalaram Hospital is located at Hyrax, Nairobi–Nakuru Highway, Nakuru.</p>
+    `
+  },
+  {
+    id: 'social-2026-07-16-radiographer',
+    title: 'Jalaram Shares a Radiographer Recruitment Notice',
+    slug: 'radiographer-recruitment-notice-july-2026',
+    date: '2026-07-16',
+    category: 'Hospital Updates',
+    author: 'Jalaram Hospital',
+    readTime: '2 min read',
+    image: '/assets/radiology-hero.jpg',
+    featured: false,
+    status: 'published',
+    excerpt: 'A recruitment notice shared by Jalaram highlighted diagnostic imaging experience across CT, X-ray, ultrasound and Doppler services.',
+    content: `
+      <p>On 16 July 2026, Jalaram St. Christopher Specialized Hospital shared a recruitment notice for a radiographer to support its diagnostic imaging services.</p>
+      <p>The post referenced experience with CT, X-ray, ultrasound and Doppler imaging, alongside the relevant professional licence and clinical experience.</p>
+      <p>This is a record of a past recruitment announcement, not confirmation of a current vacancy. Please check the <a href="/careers">Careers page</a> or contact the hospital to verify whether any related position is currently available.</p>
+    `
+  },
+  {
+    id: 'social-2026-04-28-community-expo',
+    title: 'Jalaram Thanks Visitors at the Kingdom Seekers Business Expo',
+    slug: 'jalaram-kingdom-seekers-business-expo-april-2026',
+    date: '2026-04-28',
+    category: 'Community',
+    author: 'Jalaram Hospital',
+    readTime: '2 min read',
+    image: '/assets/hospital-building.jpg',
+    featured: false,
+    status: 'published',
+    excerpt: 'Jalaram shared a thank-you message to visitors who connected with the hospital team at the Kingdom Seekers Business Expo.',
+    content: `
+      <p>Following the Kingdom Seekers Business Expo, Jalaram Hospital shared a message of appreciation to everyone who visited its booth and connected with the team.</p>
+      <p>The hospital described the event as an opportunity to build relationships, meet members of the community and strengthen its commitment to service.</p>
+      <p>Thank you to everyone who took time to meet the Jalaram team. We look forward to continuing to serve Nakuru and the surrounding communities.</p>
     `
   }
 ]
 
 export const AVAILABLE_BLOG_IMAGES = [
   { label: 'Hospital Hero / Building', value: '/assets/hospital-about-hero.jpg' },
+  { label: 'Hospital Reception', value: '/assets/hospital-reception.jpg' },
+  { label: 'Hospital Building Exterior', value: '/assets/hospital-building.jpg' },
   { label: 'Surgical Theatre', value: '/assets/surgery.jpg' },
   { label: 'Radiology / CT Scan', value: '/assets/radiology-hero.jpg' },
   { label: 'Pediatrics / Child Health', value: '/assets/pediatrics-video-poster.jpg' },
@@ -144,9 +113,7 @@ export const AVAILABLE_BLOG_IMAGES = [
   { label: 'Emergency Trauma Ward', value: '/assets/emergency-hero.jpg' },
   { label: 'Dental Clinic', value: '/assets/dental-hero.jpg' },
   { label: 'Clinical Laboratory', value: '/assets/laboratory-hero.jpg' },
-  { label: 'Pharmacy Services', value: '/assets/pharmacy-hero.jpg' },
-  { label: 'Hospital Building Exterior', value: '/assets/hospital-building.jpg' },
-  { label: 'Hospital Reception & Triage', value: '/assets/hospital-reception.jpg' }
+  { label: 'Pharmacy Services', value: '/assets/pharmacy-hero.jpg' }
 ]
 
 class BlogService {
@@ -155,11 +122,24 @@ class BlogService {
     this.initialize()
   }
 
+  migrateStoredArticles(parsed) {
+    const retained = parsed.filter((article) => !LEGACY_SEED_IDS.has(String(article.id)))
+    const existingIds = new Set(retained.map((article) => String(article.id)))
+    const additions = DEFAULT_BLOG_ARTICLES.filter((article) => !existingIds.has(String(article.id)))
+    return [...additions, ...retained]
+  }
+
   initialize() {
     try {
       const stored = localStorage.getItem(STORAGE_KEY)
       if (!stored) {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_BLOG_ARTICLES))
+        return
+      }
+      const parsed = JSON.parse(stored)
+      if (Array.isArray(parsed)) {
+        const migrated = this.migrateStoredArticles(parsed)
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated))
       }
     } catch (e) {
       console.warn('LocalStorage unavailable for blogService initialization:', e)
@@ -171,9 +151,7 @@ class BlogService {
       const stored = localStorage.getItem(STORAGE_KEY)
       if (stored) {
         const parsed = JSON.parse(stored)
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          return parsed
-        }
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed
       }
     } catch (e) {
       console.error('Error reading blogs from localStorage:', e)
@@ -182,12 +160,12 @@ class BlogService {
   }
 
   getPublishedArticles() {
-    return this.getAllArticles().filter(a => a.status !== 'draft')
+    return this.getAllArticles().filter((article) => article.status === 'published')
   }
 
   getArticleById(id) {
     const articles = this.getAllArticles()
-    return articles.find(a => String(a.id) === String(id) || a.slug === id) || null
+    return articles.find((article) => String(article.id) === String(id) || article.slug === id) || null
   }
 
   createArticle(data) {
@@ -208,39 +186,28 @@ class BlogService {
       readTime: data.readTime || '3 min read',
       image: data.image || '/assets/hospital-about-hero.jpg',
       featured: Boolean(data.featured),
-      status: data.status || 'published',
+      status: data.status || 'draft',
       excerpt: data.excerpt || '',
       content: data.content || '<p>New article content...</p>'
     }
 
-    const updated = [newArticle, ...articles]
-    this._save(updated)
+    this._save([newArticle, ...articles])
     return newArticle
   }
 
   updateArticle(id, updatedFields) {
     const articles = this.getAllArticles()
-    const index = articles.findIndex(a => String(a.id) === String(id))
-    if (index === -1) {
-      throw new Error(`Article with ID ${id} not found`)
-    }
+    const index = articles.findIndex((article) => String(article.id) === String(id))
+    if (index === -1) throw new Error(`Article with ID ${id} not found`)
 
-    const current = articles[index]
-    const updated = {
-      ...current,
-      ...updatedFields,
-      id: current.id // Ensure ID remains immutable
-    }
-
+    const updated = { ...articles[index], ...updatedFields, id: articles[index].id }
     articles[index] = updated
     this._save(articles)
     return updated
   }
 
   deleteArticle(id) {
-    const articles = this.getAllArticles()
-    const filtered = articles.filter(a => String(a.id) !== String(id))
-    this._save(filtered)
+    this._save(this.getAllArticles().filter((article) => String(article.id) !== String(id)))
     return true
   }
 
@@ -251,28 +218,19 @@ class BlogService {
 
   subscribe(callback) {
     this.listeners.push(callback)
-    return () => {
-      this.listeners = this.listeners.filter(l => l !== callback)
-    }
+    return () => { this.listeners = this.listeners.filter((listener) => listener !== callback) }
   }
 
   _notify() {
     const articles = this.getAllArticles()
-    this.listeners.forEach(cb => {
-      try {
-        cb(articles)
-      } catch (e) {
-        console.error('Error in blog subscriber:', e)
-      }
+    this.listeners.forEach((callback) => {
+      try { callback(articles) } catch (e) { console.error('Error in blog subscriber:', e) }
     })
   }
 
   _save(articles) {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(articles))
-    } catch (e) {
-      console.error('Failed to save blogs to localStorage:', e)
-    }
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(articles)) }
+    catch (e) { console.error('Failed to save blogs to localStorage:', e) }
     this._notify()
   }
 }
