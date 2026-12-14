@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { Search } from 'lucide-react'
 
 const faqs = [
   {
@@ -123,7 +124,7 @@ export default function FAQ() {
           ))
         ) : (
           <div className="text-center py-8">
-            <div className="text-6xl mb-4">🔍</div>
+            <Search className="w-10 h-10 mb-4 text-jalaramBlue" aria-hidden="true" />
             <h3 className="text-xl font-semibold text-gray-600 mb-2">No FAQs found</h3>
             <p className="text-gray-500">Try searching with different keywords or browse all questions below.</p>
             <button
