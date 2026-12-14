@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import { Ribbon, Microscope, Pill, Zap, Dna, Target, Handshake, Stethoscope, PhoneCall, CalendarDays } from 'lucide-react'
 import SkipNavigation from '../components/SkipNavigation'
 import TopBar from '../components/TopBar'
 import Header from '../components/Header'
@@ -43,7 +44,7 @@ export default function OncologyClinic() {
           <div className="relative z-10 h-full flex items-center">
             <div className="max-w-6xl mx-auto px-6 text-white">
               <div className="max-w-3xl">
-                <div className="text-6xl mb-6">🎗️</div>
+                <Ribbon className="w-10 h-10 mb-6 text-white" />
                 <h1 className="text-5xl font-bold mb-4">Oncology Clinic</h1>
                 <p className="text-xl leading-relaxed">
                   Comprehensive cancer care with advanced treatment options, compassionate support, and personalized treatment plans for every patient's journey.
@@ -69,7 +70,7 @@ export default function OncologyClinic() {
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-3xl mb-4">🔬</div>
+                <Microscope className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">Cancer Diagnosis</h3>
                 <p className="text-gray-600">
                   Advanced diagnostic imaging, biopsies, and laboratory tests for accurate cancer detection and staging.
@@ -77,7 +78,7 @@ export default function OncologyClinic() {
               </div>
 
               <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-3xl mb-4">💊</div>
+                <Pill className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">Chemotherapy</h3>
                 <p className="text-gray-600">
                   Modern chemotherapy treatments administered by experienced oncology nurses in comfortable infusion suites.
@@ -85,7 +86,7 @@ export default function OncologyClinic() {
               </div>
 
               <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-3xl mb-4">⚡</div>
+                <Zap className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">Radiation Therapy</h3>
                 <p className="text-gray-600">
                   Precise radiation treatments using advanced technology to target cancer cells while protecting healthy tissue.
@@ -93,7 +94,7 @@ export default function OncologyClinic() {
               </div>
 
               <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-3xl mb-4">🧬</div>
+                <Dna className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">Immunotherapy</h3>
                 <p className="text-gray-600">
                   Cutting-edge immunotherapy treatments that harness the body's immune system to fight cancer.
@@ -101,7 +102,7 @@ export default function OncologyClinic() {
               </div>
 
               <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-3xl mb-4">🎯</div>
+                <Target className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">Targeted Therapy</h3>
                 <p className="text-gray-600">
                   Personalized treatments that target specific cancer cell characteristics for more effective results.
@@ -109,7 +110,7 @@ export default function OncologyClinic() {
               </div>
 
               <div className="bg-white rounded-lg shadow-md p-6">
-                <div className="text-3xl mb-4">🤝</div>
+                <Handshake className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">Supportive Care</h3>
                 <p className="text-gray-600">
                   Comprehensive support services including pain management, nutrition counseling, and psychological support.
@@ -240,7 +241,7 @@ export default function OncologyClinic() {
               <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
                 <div className="bg-white rounded-lg shadow-lg p-8 text-center border-t-4 border-jalaramBlue">
                   <div className="w-32 h-32 bg-gradient-to-br from-jalaramBlue/20 to-jalaramRed/20 rounded-full mx-auto mb-6 flex items-center justify-center">
-                    <span className="text-4xl">👩‍⚕️</span>
+                    <Stethoscope className="w-9 h-9 text-jalaramBlue" />
                   </div>
                   <h4 className="text-2xl font-bold text-gray-900 mb-2">Dr. Dulcie Wanda </h4>
                   <p className="text-jalaramBlue font-semibold mb-3">Lead Medical Oncologist</p>
@@ -257,7 +258,7 @@ export default function OncologyClinic() {
 
                 <div className="bg-white rounded-lg shadow-lg p-8 text-center border-t-4 border-jalaramRed">
                   <div className="w-32 h-32 bg-gradient-to-br from-jalaramRed/20 to-jalaramBlue/20 rounded-full mx-auto mb-6 flex items-center justify-center">
-                    <span className="text-4xl">👨‍⚕️</span>
+                    <Stethoscope className="w-9 h-9 text-jalaramBlue" />
                   </div>
                   <h4 className="text-2xl font-bold text-gray-900 mb-2">Dr. Linda, RN</h4>
                   <p className="text-jalaramRed font-semibold mb-3"> Oncology Clinician</p>
@@ -278,7 +279,7 @@ export default function OncologyClinic() {
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               <div className="bg-white rounded-lg shadow-md p-6 text-center">
                 <div className="w-24 h-24 bg-jalaramBlue/10 rounded-full mx-auto mb-4 flex items-center justify-center">
-                  <span className="text-2xl">👨‍⚕️</span>
+                  <Stethoscope className="w-7 h-7 text-jalaramBlue" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2">Medical Oncologists</h3>
                 <p className="text-gray-600">
@@ -288,7 +289,7 @@ export default function OncologyClinic() {
 
               <div className="bg-white rounded-lg shadow-md p-6 text-center">
                 <div className="w-24 h-24 bg-jalaramBlue/10 rounded-full mx-auto mb-4 flex items-center justify-center">
-                  <span className="text-2xl">👩‍⚕️</span>
+                  <Stethoscope className="w-7 h-7 text-jalaramBlue" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2">Radiation Oncologists</h3>
                 <p className="text-gray-600">
@@ -298,7 +299,7 @@ export default function OncologyClinic() {
 
               <div className="bg-white rounded-lg shadow-md p-6 text-center">
                 <div className="w-24 h-24 bg-jalaramBlue/10 rounded-full mx-auto mb-4 flex items-center justify-center">
-                  <span className="text-2xl">👨‍⚕️</span>
+                  <Stethoscope className="w-7 h-7 text-jalaramBlue" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2">Surgical Oncologists</h3>
                 <p className="text-gray-600">
@@ -323,7 +324,7 @@ export default function OncologyClinic() {
                 href="tel:+254726100462"
                 className="bg-white text-jalaramBlue px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
               >
-                📞 Call: 0726100462
+                <PhoneCall className="w-4 h-4 inline mr-2" />Call: 0726100462
               </a>
               <button
                 onClick={() => {
@@ -334,7 +335,7 @@ export default function OncologyClinic() {
                 }}
                 className="bg-jalaramRed text-white px-8 py-3 rounded-lg font-semibold hover:bg-red-700 transition-colors"
               >
-                📅 Book Appointment
+                <CalendarDays className="w-4 h-4 inline mr-2" />Book Appointment
               </button>
             </div>
           </div>
