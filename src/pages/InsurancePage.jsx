@@ -1,5 +1,5 @@
 import React from 'react'
-import { Hospital, PhoneCall, IdCard, CreditCard, ClipboardList, CalendarDays } from 'lucide-react'
+import { Hospital, PhoneCall, IdCard, CreditCard, ClipboardList, CalendarDays, CheckCircle2 } from 'lucide-react'
 import SkipNavigation from '../components/SkipNavigation'
 import TopBar from '../components/TopBar'
 import Header from '../components/Header'
@@ -58,9 +58,9 @@ export default function InsurancePage() {
                 Whether you need outpatient doctor visits, maternity delivery, pediatric vaccinations, diagnostic laboratory tests, or emergency hospitalization, your SHA cover is recognized at Jalaram Hospital. Our biometric verification desk is open 24/7.
               </p>
               <div className="flex flex-wrap gap-2 text-xs font-semibold text-gray-700">
-                <span className="bg-gray-100 px-3 py-1.5 rounded-lg">✓ Primary Healthcare Fund</span>
-                <span className="bg-gray-100 px-3 py-1.5 rounded-lg">✓ SHIF Inpatient Cover</span>
-                <span className="bg-gray-100 px-3 py-1.5 rounded-lg">✓ Emergency Trauma Fund</span>
+                <span className="bg-gray-100 px-3 py-1.5 rounded-lg"><CheckCircle2 className="w-4 h-4 inline mr-1 text-emerald-600" />Primary Healthcare Fund</span>
+                <span className="bg-gray-100 px-3 py-1.5 rounded-lg"><CheckCircle2 className="w-4 h-4 inline mr-1 text-emerald-600" />SHIF Inpatient Cover</span>
+                <span className="bg-gray-100 px-3 py-1.5 rounded-lg"><CheckCircle2 className="w-4 h-4 inline mr-1 text-emerald-600" />Emergency Trauma Fund</span>
               </div>
             </div>
             <div className="bg-emerald-50 p-6 rounded-2xl text-center border border-emerald-100">
