@@ -14,7 +14,7 @@ export const DEFAULT_BLOG_ARTICLES = [
     category: 'Hospital Updates',
     author: 'Jalaram Hospital',
     readTime: '2 min read',
-    image: '/assets/hospital-reception.jpg',
+    image: 'https://img5.findhealthclinics.org/275/000/1656024792750002.jpg',
     featured: true,
     status: 'published',
     excerpt: 'Jalaram St. Christopher Specialized Hospital shared a recruitment announcement for a patient-focused receptionist to support the hospital’s front-office team.',
@@ -22,7 +22,7 @@ export const DEFAULT_BLOG_ARTICLES = [
       <p>Jalaram St. Christopher Specialized Hospital shared a recruitment announcement on 12 October 2026 for a friendly, professional and patient-focused receptionist.</p>
       <p>The notice highlighted the importance of strong communication, customer service, computer skills and a professional approach. Previous experience in a hospital or medical centre was listed as an advantage.</p>
       <p><strong>Please note:</strong> This article records the announcement shared on the hospital’s public social feed. It does not confirm that the position is still open. Visit our <a href="/careers">Careers page</a> or contact the hospital to confirm current vacancies and application deadlines.</p>
-      <p>Jalaram Hospital remains committed to welcoming patients with care and professionalism.</p>
+      <p>The recruitment artwork shared by the hospital invites qualified applicants to send a CV and cover letter to admin@jalaram.co.ke. Please contact the hospital to confirm whether applications are still being accepted.</p>
     `
   },
   {
@@ -33,7 +33,7 @@ export const DEFAULT_BLOG_ARTICLES = [
     category: 'Maternity Care',
     author: 'Jalaram Hospital Maternity Team',
     readTime: '3 min read',
-    image: '/assets/pediatrics-video-poster.jpg',
+    image: 'https://img3.findhealthclinics.org/540/539/1629470845405397.jpg',
     featured: false,
     status: 'published',
     excerpt: 'A patient-education update introducing painless labour and encouraging expectant mothers to discuss pain-management options with a qualified maternity professional.',
@@ -52,7 +52,7 @@ export const DEFAULT_BLOG_ARTICLES = [
     category: 'Maternity Care',
     author: 'Jalaram Hospital',
     readTime: '3 min read',
-    image: '/assets/hospital-about-hero.jpg',
+    image: 'https://img5.findhealthclinics.org/057/132/1577811540571328.jpg',
     featured: false,
     status: 'published',
     excerpt: 'A hospital update highlighting maternity support, delivery care and mother-and-baby services at Jalaram St. Christopher Specialized Hospital in Nakuru.',
@@ -71,14 +71,14 @@ export const DEFAULT_BLOG_ARTICLES = [
     category: 'Hospital Updates',
     author: 'Jalaram Hospital',
     readTime: '2 min read',
-    image: '/assets/radiology-hero.jpg',
+    image: 'https://img5.findhealthclinics.org/057/132/1577811540571328.jpg',
     featured: false,
     status: 'published',
     excerpt: 'A recruitment notice shared by Jalaram highlighted diagnostic imaging experience across CT, X-ray, ultrasound and Doppler services.',
     content: `
       <p>On 16 July 2026, Jalaram St. Christopher Specialized Hospital shared a recruitment notice for a radiographer to support its diagnostic imaging services.</p>
       <p>The post referenced experience with CT, X-ray, ultrasound and Doppler imaging, alongside the relevant professional licence and clinical experience.</p>
-      <p>This is a record of a past recruitment announcement, not confirmation of a current vacancy. Please check the <a href="/careers">Careers page</a> or contact the hospital to verify whether any related position is currently available.</p>
+      <p>The hospital's recruitment artwork lists CT Scan, X-Ray, Ultrasound and Doppler imaging, a valid radiography licence and at least two years of experience. It describes the opportunity as full-time / locum. Please contact the hospital to confirm whether applications are still being accepted.</p>
     `
   },
   {
@@ -89,12 +89,12 @@ export const DEFAULT_BLOG_ARTICLES = [
     category: 'Community',
     author: 'Jalaram Hospital',
     readTime: '2 min read',
-    image: '/assets/hospital-building.jpg',
+    image: 'https://img3.findhealthclinics.org/061/817/1510676420618174.jpg',
     featured: false,
     status: 'published',
     excerpt: 'Jalaram shared a thank-you message to visitors who connected with the hospital team at the Kingdom Seekers Business Expo.',
     content: `
-      <p>Following the Kingdom Seekers Business Expo, Jalaram Hospital shared a message of appreciation to everyone who visited its booth and connected with the team.</p>
+      <p>Following the Kingdom Seekers Business Expo, Jalaram Hospital shared a message of appreciation to everyone who visited its booth and connected with the team. The photograph accompanying this update shows the hospital team engaging with visitors at the event.</p>
       <p>The hospital described the event as an opportunity to build relationships, meet members of the community and strengthen its commitment to service.</p>
       <p>Thank you to everyone who took time to meet the Jalaram team. We look forward to continuing to serve Nakuru and the surrounding communities.</p>
     `
