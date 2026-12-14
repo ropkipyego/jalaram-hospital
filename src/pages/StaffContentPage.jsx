@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { BriefcaseBusiness, FileText, Plus, Save } from 'lucide-react'
 import Modal from '../components/Modal'
 
-const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\\/$/, '')
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '')
 const api = async (path, options = {}) => {
   const response = await fetch(`${API_BASE}${path}`, {
     credentials: 'include',
