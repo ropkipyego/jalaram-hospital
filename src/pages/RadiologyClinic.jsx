@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import { Microscope, Bone, HeartPulse, Brain, ScanLine, Tooth, Monitor, Zap, Stethoscope, PhoneCall, CalendarDays } from 'lucide-react'
+import { Microscope, Bone, HeartPulse, Brain, ScanLine, Toothbrush, Monitor, Zap, Stethoscope, PhoneCall, CalendarDays } from 'lucide-react'
 import SkipNavigation from '../components/SkipNavigation'
 import TopBar from '../components/TopBar'
 import Header from '../components/Header'
@@ -98,7 +98,7 @@ export default function RadiologyClinic() {
               </div>
 
               <div className="bg-white rounded-lg shadow-md p-6">
-                <Tooth className="w-8 h-8 mb-4 text-jalaramBlue" />
+                <Toothbrush className="w-8 h-8 mb-4 text-jalaramBlue" />
                 <h3 className="text-xl font-semibold mb-3">Dental X-Rays</h3>
                 <p className="text-gray-600">
                   Specialized dental imaging including panoramic and bitewing X-rays for oral health assessment.
