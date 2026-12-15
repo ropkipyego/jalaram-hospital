@@ -6,7 +6,7 @@ The API and React interfaces are the first implementation of the hospital operat
 
 - `GET /api/health` — database-backed health check.
 - `POST /api/auth/login`, `GET /api/auth/me`, `POST /api/auth/logout` — bcrypt password verification and MySQL-backed HTTP-only sessions.
-- `POST /api/appointments` — public appointment request intake.
+- `POST /api/appointments` — public appointment request intake; persists the selected department, preferred specialist, requested date/time, reason and emergency flag. A request remains `new` until hospital staff review it.
 - `GET /api/appointments`, `PATCH /api/appointments/:id/status` — role-restricted queue and status workflow.
 - `GET /api/appointments/:id/history`, `POST /api/appointments/:id/activity` — appointment timeline, call notes and follow-up scheduling.
 - `GET /api/news`, `GET /api/news/:slug` — published articles.
@@ -73,3 +73,8 @@ Do not use this implementation for live patient or recruitment records yet. Rema
 The legacy PHP booking endpoint remains active unless the frontend is built with `VITE_API_BASE_URL` and the Node database is prepared. Do not switch production traffic until the API hostname, CORS, database, sessions, private CV storage and rollback path have been tested.
 
 Never use the public appointment form for emergencies. Call +254 726 100 462 or attend the hospital.
+
+
+### Appointment schema compatibility
+
+Fresh databases should import the updated `server/database/operations.sql`, which includes the `doctor` and `is_emergency` columns on `ops_appointments`. If an operations schema was imported before those two columns were added, back up the database and run `server/database/appointment-booking-fields-migration.sql` exactly once before starting the updated API. Do not run that migration against a fresh schema.
