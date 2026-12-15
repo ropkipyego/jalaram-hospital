@@ -147,17 +147,33 @@ app.post('/api/appointments', publicLimiter, asyncRoute(async (req, res) => {
     return res.status(400).json({ success: false, message: 'Enter a valid email address.' })
   }
   const ref = reference('JAL')
+  const doctor = clean(req.body.doctor, 160) || 'First Available Specialist'
+  const isEmergency = req.body.isEmergency === true || req.body.isEmergency === 'true' ? 1 : 0
   const [result] = await pool.execute(
     `INSERT INTO ops_appointments
-      (reference_code, first_name, last_name, email, phone, department, preferred_date, preferred_time, reason, status)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'new')`,
-    [ref, firstName, lastName, email || null, phone, department, preferredDate, preferredTime || null, clean(req.body.reason, 1000) || null]
+      (reference_code, first_name, last_name, email, phone, department, doctor, preferred_date, preferred_time, reason, is_emergency, status)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new')`,
+    [ref, firstName, lastName, email || null, phone, department, doctor, preferredDate, preferredTime || null, clean(req.body.reason, 1000) || null, isEmergency]
   )
   await pool.execute(
     'INSERT INTO ops_appointment_history (appointment_id, action_type, new_status, note) VALUES (?, ?, ?, ?)',
     [result.insertId, 'created', 'new', 'Appointment request submitted through the website.']
   )
-  res.status(201).json({ success: true, appointment: { id: ref, reference: ref, status: 'new' } })
+  res.status(201).json({
+    success: true,
+    appointment: {
+      id: ref,
+      reference: ref,
+      firstName,
+      lastName,
+      department,
+      doctor,
+      preferredDate,
+      preferredTime: preferredTime || '',
+      status: 'new',
+      isEmergency: Boolean(isEmergency)
+    }
+  })
 }))
 
 app.get('/api/appointments', requireAuth, asyncRoute(async (req, res) => {
@@ -167,7 +183,7 @@ app.get('/api/appointments', requireAuth, asyncRoute(async (req, res) => {
   const params = []
   if (department) { where.push('department = ?'); params.push(department) }
   if (status) { where.push('status = ?'); params.push(status) }
-  const sql = `SELECT id, reference_code, first_name, last_name, email, phone, department, preferred_date, preferred_time, status, created_at
+  const sql = `SELECT id, reference_code, first_name, last_name, email, phone, department, doctor, preferred_date, preferred_time, is_emergency, status, created_at
     FROM ops_appointments ${where.length ? 'WHERE ' + where.join(' AND ') : ''} ORDER BY created_at DESC LIMIT 300`
   const [rows] = await pool.execute(sql, params)
   res.json({ success: true, appointments: rows })
