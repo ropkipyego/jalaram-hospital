@@ -100,7 +100,7 @@ export default function StaffPortal() {
     const query = search.trim().toLowerCase()
     const matchesSearch = !query || [
       appointment.reference_code, appointment.first_name, appointment.last_name,
-      appointment.phone, appointment.department
+      appointment.phone, appointment.department, appointment.doctor
     ].some((value) => String(value || '').toLowerCase().includes(query))
     return matchesStatus && matchesSearch
   })
@@ -190,6 +190,7 @@ export default function StaffPortal() {
                     <div className="flex flex-wrap items-center gap-2"><span className="font-bold text-slate-900">{item.first_name} {item.last_name || ''}</span><span className="text-xs rounded-full bg-slate-100 px-2.5 py-1 text-slate-600">{item.reference_code}</span><span className="text-xs text-slate-500">{item.status.replaceAll('_', ' ')}</span></div>
                     <p className="text-sm text-slate-600 mt-1">{item.phone}{item.email ? ` · ${item.email}` : ''}</p>
                     <p className="text-sm text-slate-700 mt-1">{item.department} · {String(item.preferred_date).slice(0, 10)}{item.preferred_time ? ` · ${item.preferred_time}` : ''}</p>
+                    <p className="text-sm text-slate-600 mt-1">Preferred specialist: {item.doctor || 'First Available Specialist'}{Boolean(item.is_emergency) && <span className="ml-2 inline-flex rounded-full bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-700">Emergency flag</span>}</p>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     <label className="sr-only" htmlFor={`status-${item.id}`}>Update status for {item.reference_code}</label>
