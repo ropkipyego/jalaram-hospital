@@ -39,9 +39,9 @@ export default function News() {
               All Articles →
             </button>
             <button
-              onClick={() => navigateTo('/admin')}
+              onClick={() => navigateTo('/staff/blog')}
               className="text-xs text-gray-500 hover:text-jalaramBlue px-2.5 py-1 rounded border border-gray-200 bg-white"
-              title="Staff Blog Editor"
+              title="Staff news and blog editor"
             >
               <PencilLine className="w-4 h-4 inline mr-2" aria-hidden="true" />Manage Blogs
             </button>

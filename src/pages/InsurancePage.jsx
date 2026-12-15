@@ -1,7 +1,8 @@
 import React from 'react'
 import { Hospital, PhoneCall, IdCard, CreditCard, ClipboardList, CalendarDays, CheckCircle2 } from 'lucide-react'
 import SkipNavigation from '../components/SkipNavigation'
-import TopBar from '../components/TopBar'
+{/*import TopBar from '../components/TopBar'*/}
+
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import { navigateTo } from '../components/Router'
@@ -25,7 +26,7 @@ export default function InsurancePage() {
   return (
     <div className="min-h-screen flex flex-col bg-slate-50">
       <SkipNavigation />
-      <TopBar />
+      {/*<TopBar />*/}
       <Header />
 
       <main id="main-content" className="flex-grow">
@@ -36,10 +37,11 @@ export default function InsurancePage() {
               SHA & Private Insurance Coverage
             </span>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4">
-              Accepted Insurance Providers
+              Major Insurance Providers coming soon
             </h1>
             <p className="text-base sm:text-lg text-emerald-100 max-w-2xl mx-auto">
-              Jalaram Hospital (Saint Christopher Specialized Cure) is fully accredited with the Social Health Authority (SHA) and all major Kenyan private insurers for direct cashless treatment.
+              Jalaram Saint Christopher Hospital is currently in the process of credentialing and onboarding with major insurance providers 
+              .While we finalize these patnerships, we are pleased to offer transparent self-pay rates and  can provide intemized receipts for you to submit to your insurance company.
             </p>
           </div>
         </section>
@@ -83,6 +85,8 @@ export default function InsurancePage() {
             <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">Recognized Insurance Schemes & Corporate Covers</h2>
             <p className="text-sm text-gray-600 mt-2">Direct cashless billing available at reception and discharge</p>
           </div>
+
+          {/*}
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
             {insurancePartners.map((insurer) => (

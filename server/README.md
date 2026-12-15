@@ -19,7 +19,8 @@ The API and React interfaces are the first implementation of the hospital operat
 
 - `/staff` — staff sign-in and appointment queue.
 - `/staff/hr` — HR applications and CV review.
-- `/staff/content` — HR-only vacancy management (news/blog editing is not exposed in this workspace).
+- `/staff/content` — HR-only vacancy management.
+- `/staff/blog` — authenticated news/blog management for super admins, admins, and editors, using the news CMS API.
 - `/careers` — public vacancies and a short application form with an optional CV upload. The homepage also previews up to three current vacancies.
 - `/news` — reads published articles from the Node API when `VITE_API_BASE_URL` is configured; otherwise it retains the legacy browser-side fallback.
 

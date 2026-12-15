@@ -6,6 +6,10 @@ import AppointmentBookingLauncher from '../components/AppointmentBookingLauncher
 import Footer from '../components/Footer'
 
 export default function BookingPage() {
+  const searchParams = new URLSearchParams(window.location.search)
+  const initialDepartment = searchParams.get('department') || ''
+  const initialDoctor = searchParams.get('doctor') || ''
+
   useEffect(() => {
     document.title = 'Book an Appointment | Jalaram Hospital'
   }, [])
@@ -27,7 +31,7 @@ export default function BookingPage() {
             </p>
           </div>
         </section>
-        <AppointmentBookingLauncher />
+        <AppointmentBookingLauncher initialDepartment={initialDepartment} initialDoctor={initialDoctor} />
       </main>
       <Footer />
     </div>

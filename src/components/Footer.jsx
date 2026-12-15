@@ -48,14 +48,16 @@ export default function Footer(){
           <div>
             <h5 className="font-semibold mb-4">Our Services</h5>
             <ul className="space-y-2 text-sm text-black-300">
-              <li>Physician Clinic</li>
-              <li>Pediatrics</li>
-              <li>Surgery</li>
-              <li>Orthopedics</li>
-              <li>ENT</li>
-              <li>Gynecology & Obstetrics</li>
-              <li>Endoscopy</li>
-              <li>Laboratory</li>
+              <li><button onClick={() => navigateTo('/physician-clinic')} className="hover:text-jalaramRed transition-colors text-left">Physician Clinic</button></li>
+              <li><button onClick={() => navigateTo('/pediatrics-clinic')} className="hover:text-jalaramRed transition-colors text-left">Pediatrics</button></li>
+              <li><button onClick={() => navigateTo('/surgery-clinic')} className="hover:text-jalaramRed transition-colors text-left">Surgery</button></li>
+              <li><button onClick={() => navigateTo('/orthopedics-clinic')} className="hover:text-jalaramRed transition-colors text-left">Orthopedics</button></li>
+              <li><button onClick={() => navigateTo('/ent-clinic')} className="hover:text-jalaramRed transition-colors text-left">ENT</button></li>
+              <li><button onClick={() => navigateTo('/gynecology-clinic')} className="hover:text-jalaramRed transition-colors text-left">Gynecology & Obstetrics</button></li>
+              <li><button onClick={() => navigateTo('/radiology-clinic')} className="hover:text-jalaramRed transition-colors text-left">Radiology & Imaging</button></li>
+              <li><button onClick={() => navigateTo('/laboratory-clinic')} className="hover:text-jalaramRed transition-colors text-left">Laboratory</button></li>
+              <li><button onClick={() => navigateTo('/emergency-clinic')} className="hover:text-jalaramRed transition-colors text-left">Emergency & Critical Care</button></li>
+              <li><button onClick={() => navigateTo('/pharmacy-clinic')} className="hover:text-jalaramRed transition-colors text-left">Pharmacy</button></li>
             </ul>
           </div>
           

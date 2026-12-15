@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Ambulance, BusFront, CarFront, CircleCheck, CircleX, Clock, LoaderCircle, Mail, Map, MapPin, PhoneCall } from 'lucide-react'
+import { Ambulance, BusFront, CarFront, CircleX, Clock, Mail, Map, MapPin, PhoneCall } from 'lucide-react'
 
 export default function Contact(){
   const [contactForm, setContactForm] = useState({
@@ -9,24 +9,28 @@ export default function Contact(){
     service: '',
     message: ''
   })
-  const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState(null)
 
-  const handleContactSubmit = async (e) => {
+  const handleContactSubmit = (e) => {
     e.preventDefault()
-    setIsSubmitting(true)
     setSubmitStatus(null)
 
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1500))
-      console.log('Contact form data:', contactForm)
-      setSubmitStatus('success')
+      const subject = `Website enquiry from ${contactForm.name.trim()}`
+      const body = [
+        `Name: ${contactForm.name.trim()}`,
+        `Phone: ${contactForm.phone.trim() || 'Not provided'}`,
+        `Email: ${contactForm.email.trim()}`,
+        `Service needed: ${contactForm.service || 'General inquiry'}`,
+        '',
+        contactForm.message.trim()
+      ].join('\n')
+      window.location.href = `mailto:info@jalaram.co.ke?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+      setSubmitStatus('draft')
       setContactForm({ name: '', phone: '', email: '', service: '', message: '' })
     } catch (error) {
+      console.error('Unable to open an email draft:', error)
       setSubmitStatus('error')
-    } finally {
-      setIsSubmitting(false)
     }
   }
 
@@ -104,14 +108,14 @@ export default function Contact(){
             <div className="p-8 bg-white rounded-xl shadow">
               <h3 className="text-xl font-semibold text-jalaramBlue mb-6">Send us a Message</h3>
 
-              {/* Success Message */}
-              {submitStatus === 'success' && (
-                <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-xl">
+              {/* Email compose status */}
+              {submitStatus === 'draft' && (
+                <div role="status" className="mb-6 p-4 bg-blue-50 border border-blue-200 rounded-xl">
                   <div className="flex items-center gap-3">
-                    <CircleCheck className="w-7 h-7 text-green-600 shrink-0" aria-hidden="true" />
+                    <Mail className="w-7 h-7 text-jalaramBlue shrink-0" aria-hidden="true" />
                     <div>
-                      <h4 className="font-semibold text-green-800">Message Sent!</h4>
-                      <p className="text-sm text-green-700">Thank you for contacting us. We'll get back to you soon.</p>
+                      <h4 className="font-semibold text-blue-900">Email draft opened</h4>
+                      <p className="text-sm text-blue-800">Review and send the message in your email app. If it did not open, email info@jalaram.co.ke directly.</p>
                     </div>
                   </div>
                 </div>
@@ -141,7 +145,6 @@ export default function Contact(){
                       onChange={handleContactChange}
                       className="w-full border border-gray-300 rounded-md p-3 focus:ring-2 focus:ring-jalaramBlue focus:border-transparent"
                       placeholder="Your full name"
-                      disabled={isSubmitting}
                       required
                     />
                   </div>
@@ -154,7 +157,6 @@ export default function Contact(){
                       onChange={handleContactChange}
                       className="w-full border border-gray-300 rounded-md p-3 focus:ring-2 focus:ring-jalaramBlue focus:border-transparent"
                       placeholder="+254 7XX XXX XXX"
-                      disabled={isSubmitting}
                     />
                   </div>
                 </div>
@@ -168,7 +170,6 @@ export default function Contact(){
                     onChange={handleContactChange}
                     className="w-full border border-gray-300 rounded-md p-3 focus:ring-2 focus:ring-jalaramBlue focus:border-transparent"
                     placeholder="your.email@example.com"
-                    disabled={isSubmitting}
                     required
                   />
                 </div>
@@ -180,7 +181,6 @@ export default function Contact(){
                     value={contactForm.service}
                     onChange={handleContactChange}
                     className="w-full border border-gray-300 rounded-md p-3 focus:ring-2 focus:ring-jalaramBlue focus:border-transparent"
-                    disabled={isSubmitting}
                   >
                     <option value="">Select a service</option>
                     <option value="appointment">Book Appointment</option>
@@ -207,7 +207,6 @@ export default function Contact(){
                     className="w-full border border-gray-300 rounded-md p-3 focus:ring-2 focus:ring-jalaramBlue focus:border-transparent"
                     rows="5"
                     placeholder="Please describe your inquiry or appointment request..."
-                    disabled={isSubmitting}
                     required
                   ></textarea>
                 </div>
@@ -215,24 +214,9 @@ export default function Contact(){
                 <div className="flex gap-4">
                   <button
                     type="submit"
-                    disabled={isSubmitting}
-                    className={`px-8 py-3 rounded-md font-medium transition-colors flex items-center gap-2 ${
-                      isSubmitting
-                        ? 'bg-gray-400 text-white cursor-not-allowed'
-                        : 'bg-jalaramBlue text-white hover:bg-jalaramBlue/90'
-                    }`}
+                    className="px-8 py-3 rounded-md font-medium transition-colors flex items-center gap-2 bg-jalaramBlue text-white hover:bg-jalaramBlue/90"
                   >
-                    {isSubmitting ? (
-                      <>
-                        <LoaderCircle className="animate-spin h-4 w-4" aria-hidden="true" />{/*
-                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                        </svg>*/}
-                        Sending...
-                      </>
-                    ) : (
-                      'Send Message'
-                    )}
+                    Open Email Draft
                   </button>
                   <a
                     href="tel:0726100462"

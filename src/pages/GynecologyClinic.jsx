@@ -179,7 +179,7 @@ export default function GynecologyClinic() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a 
-                href="#book-appointment" 
+                href="/book-appointment"
                 className="inline-block px-8 py-4 bg-white text-jalaramBlue rounded-lg font-semibold hover:bg-gray-100 transition-colors"
               >
                 Book Women's Health Appointment

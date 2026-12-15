@@ -18,12 +18,11 @@ export default function DoctorsPage() {
     : DOCTORS_LIST.filter(d => d.specialty === selectedSpecialty || d.department.includes(selectedSpecialty))
 
   const handleBookWithDoctor = (doc) => {
-    // Navigate to homepage book appointment section with prefill
-    navigateTo(`/#book-appointment`)
-    setTimeout(() => {
-      const element = document.getElementById('book-appointment')
-      if (element) element.scrollIntoView({ behavior: 'smooth' })
-    }, 100)
+    const params = new URLSearchParams({
+      department: doc.department,
+      doctor: doc.name
+    })
+    navigateTo(`/book-appointment?${params.toString()}`)
   }
 
   return (

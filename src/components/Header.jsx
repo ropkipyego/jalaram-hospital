@@ -435,7 +435,7 @@ export default function Header() {
           <div className="pt-4 space-y-3">
 
             <a
-              href="/#book-appointment"
+              href="/book-appointment"
               onClick={bookAppointment}
               className="
                 flex items-center justify-center
